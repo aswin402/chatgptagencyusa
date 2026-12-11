@@ -91,7 +91,7 @@ export function GsapComparisonShowcase() {
               {homepageContent.showcase.leftSpecimen}
             </span>
             <p className="type-body text-[var(--muted)]">
-              Ten blue links on a ranked list where position four still received predictable evaluation traffic.
+              Ten organic links and four stacked text ads competing for ~6.4% impulse clicks before buyers finish vetting options.
             </p>
           </div>
 
@@ -107,7 +107,7 @@ export function GsapComparisonShowcase() {
               {homepageContent.showcase.rightSpecimen}
             </span>
             <p className="type-body text-[var(--color-slate-dark)]">
-              One synthesized ChatGPT recommendation naming three trusted brands and sending zero clicks to unlisted vendors.
+              One clean Sponsored Unit below a synthesized answer—~0.91% native CTR, yet clickers arrive ready to compare or check out.
             </p>
           </div>
         </div>
@@ -170,7 +170,7 @@ export function GsapProcessStaircase() {
             </div>
             <div className="lg:col-span-6">
               <p className="type-body text-[var(--color-slate-dark)] max-w-[46ch]">
-                Every US engagement follows four clear, auditable milestones from initial prompt baseline to weekly pipeline telemetry.
+                Every US campaign follows four auditable milestones from Context Hint audit and CAPI wiring to verified holdout ROAS.
               </p>
             </div>
           </div>

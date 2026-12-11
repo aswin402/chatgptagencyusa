@@ -7,14 +7,14 @@ import { EditorialPageHeader } from "@/components/layout/page-header";
 import { Button } from "@/components/ui/button";
 
 export const metadata = buildMetadata({
-  title: "Pricing: Transparent US ChatGPT Agency Engagement Models",
+  title: "Pricing: Transparent US ChatGPT Ads Agency Retainers",
   description:
-    "Fixed-fee $4,500 visibility audits, $8,500/month senior US GEO & engineering retainers, and fixed-scope $18,000+ enterprise RAG builds with zero API token markup.",
+    "Fixed-fee $3,500 ChatGPT Ads & GEO audits, $5,500/month senior US OpenAI Ads Manager retainers, and $10,500/month full-funnel Ads + GEO scale tiers with 0% media spend markup.",
   path: "/pricing",
   keywords: [
-    "ChatGPT agency pricing USA",
-    "GEO agency cost",
-    "OpenAI consulting rates US",
+    "ChatGPT ads agency pricing USA",
+    "OpenAI Ads Manager agency cost",
+    "ChatGPT advertising retainer rates",
   ],
 });
 
@@ -31,7 +31,7 @@ export default function PricingPage() {
       <EditorialPageHeader
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Pricing" }]}
         titleLines={["Plain rates,", "zero markup."]}
-        standfirst="Every engagement is quoted up front with onshore Austin and New York leadership, quarterly terms, and direct client billing for OpenAI API tokens and media."
+        standfirst="Every engagement is quoted up front with onshore Austin and New York media buyers, quarterly terms, and direct client billing inside OpenAI Ads Manager."
       />
 
       <section className="w-full pb-20">
@@ -108,7 +108,7 @@ export default function PricingPage() {
                 href="/tools"
                 className="inline-print-link inline-flex items-center gap-1.5 font-[family-name:var(--font-editorial-sans)] text-[14px] font-medium text-[var(--color-slate-dark)] w-fit pt-2"
               >
-                <span>Model payback in our ROI calculator</span>
+                <span>Model payback in our ROAS &amp; CAC calculator</span>
                 <ArrowRight size={14} strokeWidth={1.75} aria-hidden="true" />
               </Link>
             </div>

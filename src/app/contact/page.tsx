@@ -8,9 +8,9 @@ import { EditorialPageHeader } from "@/components/layout/page-header";
 import { ContactForm } from "@/components/contact/contact-form";
 
 export const metadata = buildMetadata({
-  title: "Contact: Book a 10-Day AI Visibility Audit or Scoping Call",
+  title: "Contact: Book a 10-Day ChatGPT Ads Audit or Media Scoping Call",
   description:
-    "Connect directly with ChatGPT Agency USA principals in Austin and New York to scope a ChatGPT SEO audit, ChatGPT Ads test, or private OpenAI RAG build.",
+    "Connect directly with ChatGPT Ads Agency USA principals in Austin and New York to scope OpenAI Ads Manager campaigns, shopping feeds, CAPI tracking, or Paid + GEO audits.",
   path: "/contact",
 });
 
@@ -28,8 +28,8 @@ export default function ContactPage() {
 
       <EditorialPageHeader
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Contact" }]}
-        titleLines={["Talk directly to", "an architect."]}
-        standfirst="No SDR qualification loops. Send your domain and objective, and Claire Callahan replies within one US business day with initial retrieval notes."
+        titleLines={["Talk directly to", "a media buyer."]}
+        standfirst="No SDR qualification loops. Send your domain and target CAC, and Claire Callahan replies within one US business day with initial Context Hint and policy notes."
       />
 
       <section className="w-full pb-24 md:pb-32">
@@ -53,7 +53,7 @@ export default function ContactPage() {
                   Managing Partner · Austin, TX
                 </p>
                 <p className="type-small text-[var(--color-slate-dark)] pt-2">
-                  Before our first 30-minute call, we test five commercial prompts for your category and inspect your live robots.txt so the meeting starts with real evidence.
+                  Before our first 30-minute call, we test five buyer prompts in your vertical, check OpenAI policy eligibility, and review your feed and landing speed so the call starts with real data.
                 </p>
               </div>
             </div>

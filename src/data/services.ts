@@ -36,340 +36,321 @@ export interface ServiceOffering {
 
 export const services: ServiceOffering[] = [
   {
-    slug: "chatgpt-seo-geo",
-    name: "ChatGPT SEO & GEO",
-    shortName: "ChatGPT SEO",
-    serviceType: "Generative Engine Optimization",
-    headline: "Win brand citations inside ChatGPT answers",
+    slug: "chatgpt-ads-management",
+    name: "ChatGPT Ads Management",
+    shortName: "Ads Management",
+    serviceType: "OpenAI Ads Manager Execution",
+    headline: "Scale profitable Sponsored Units in ChatGPT",
     summary:
-      "We engineer your technical crawl posture, entity structure, and third-party consensus so ChatGPT Search, Perplexity, and Claude recommend your brand on commercial buyer prompts.",
-    audience: "US B2B SaaS, mid-market commerce, and multi-location service brands losing pipeline to zero-click AI answers.",
-    startingPrice: "$6,500 / month",
-    typicalTimeline: "First measured citation lift in 30–60 days",
-    heroImage: "workSaasTower",
-    problemStatement:
-      "Ranking fourth on Google no longer saves a sales quarter when half your buyers ask ChatGPT to build their vendor shortlist. Most agency retainers still chase keyword volume while OAI-SearchBot hits JavaScript walls, thin comparison pages, and inconsistent third-party reviews.",
-    engineeringApproach:
-      "We start with a 150-prompt commercial fan-out matrix mapped to how your actual buyers phrase constraints, integrations, and budgets. Next, we inspect server logs for GPTBot and OAI-SearchBot hits, deploy valid JSON-LD graphs and llms.txt manifests, rewrite product comparison pages with extractable tables, and run targeted digital PR on sources LLMs actually cite.",
-    deliverables: [
-      {
-        title: "Commercial prompt fan-out matrix",
-        detail: "150–300 verified buyer prompts across ChatGPT Search, Perplexity, Claude, and Google AI Overviews, tracked weekly for citation share and sentiment.",
-      },
-      {
-        title: "Bot crawlability and llms.txt architecture",
-        detail: "Server-side rendering fixes, clean robots.txt rules for OAI-SearchBot, machine-readable llms.txt index, and log-level bot telemetry.",
-      },
-      {
-        title: "Entity consolidation and JSON-LD @graph",
-        detail: "Organization, Product, FAQPage, and Person markup synchronized strictly to visible page copy so retrieval engines resolve your brand unambiguously.",
-      },
-      {
-        title: "Citation-grade editorial & comparison pages",
-        detail: "Human-researched guides, benchmark tables, pricing breakdowns, and head-to-head pages structured for clean RAG chunk extraction.",
-      },
-      {
-        title: "Off-page consensus & review seeding",
-        detail: "Earned mentions across trade publications, documentation hubs, analyst directories, and buyer communities that ground ChatGPT recommendations.",
-      },
-    ],
-    stack: ["Next.js SSR", "Schema.org JSON-LD", "llms.txt", "OpenAI Search Telemetry", "Log Analytics", "Peec / Custom Prompt Evals"],
-    outcomes: [
-      { whole: "42", decimal: ".8", caption: "percent median lift in brand share-of-voice across commercial ChatGPT prompts at 90 days (benchmark model)" },
-      { whole: "3", decimal: ".4", caption: "times higher demo conversion rate from AI-referred sessions compared to generic blog traffic" },
-      { whole: "100", caption: "percent visibility into OAI-SearchBot and PerplexityBot crawl behavior from week two" },
-    ],
-    faqs: [
-      {
-        question: "Can you guarantee a #1 recommendation in ChatGPT?",
-        answer:
-          "No, and you should walk away from any agency that promises one. ChatGPT responses vary by user memory, location, and live retrieval sampling. We measure probabilistic share-of-voice across repeated prompt runs and tie citation share directly to qualified pipeline.",
-      },
-      {
-        question: "Does allowing OAI-SearchBot force us to let OpenAI train on our content?",
-        answer:
-          "No. OpenAI separates OAI-SearchBot (live search indexing and citations) from GPTBot (model training). We configure robots.txt cleanly so your legal team keeps full control over training permissions without vanishing from ChatGPT Search.",
-      },
-      {
-        question: "How does GEO interact with our existing Google SEO program?",
-        answer:
-          "Clean technical HTML, unambiguous entity schema, original statistics, and earned third-party authority help both Google and generative answer engines. GEO adds prompt fan-out coverage, extractable answer formatting, and citation telemetry that traditional SEO retainers ignore.",
-      },
-    ],
-    relatedWorkSlugs: ["meridian-cloud-geo", "harbor-health-citations"],
-    relatedBlogSlugs: [
-      "how-chatgpt-search-chooses-which-brands-to-cite",
-      "geo-vs-traditional-seo-playbook-us-brands",
-      "llms-txt-and-gptbot-technical-guide",
-    ],
-    seoKeywords: [
-      "ChatGPT SEO agency USA",
-      "Generative Engine Optimization agency",
-      "GEO agency United States",
-      "AI search visibility consulting",
-    ],
-  },
-  {
-    slug: "chatgpt-advertising",
-    name: "ChatGPT Advertising",
-    shortName: "ChatGPT Ads",
-    serviceType: "Conversational Paid Acquisition",
-    headline: "Acquire buyers inside live ChatGPT threads",
-    summary:
-      "We plan, test, and scale conversational ad placements inside OpenAI's ad inventory using troubleshooting-matched creative and strict incrementality measurement.",
-    audience: "Growth-stage US consumer brands and B2B software teams watching Meta and Google search CPCs climb faster than LTV.",
-    startingPrice: "$5,500 / month + direct media",
-    typicalTimeline: "Campaign architecture live in 14 days",
+      "End-to-end OpenAI Ads Manager strategy, Context Hint architecture, second-price CPC/CPM/Target CPA bidding, and native creative testing built specifically for conversational threads.",
+    audience: "US B2B SaaS, D2C consumer brands, and national service companies looking to capture high-intent conversational demand before CPCs saturate.",
+    startingPrice: "$4,500 / month + direct media",
+    typicalTimeline: "First campaigns live in 14 days",
     heroImage: "workCommerceStill",
     problemStatement:
-      "Porting five-word Google Ads headlines into conversational AI placements burns budget fast. Inside ChatGPT, users arrive mid-problem with nuanced constraints, generic promotional banners break trust and attract curiosity clicks that never convert.",
+      "Porting short Google Ads keyword lists and promotional banners into OpenAI Ads Manager wastes test budget fast. Inside ChatGPT, ads match natural-language conversation context—and buyers ignore hollow slogans after an LLM just walked them through their exact constraints.",
     engineeringApproach:
-      "We map mid-funnel troubleshooting threads to intent clusters, write conversational ad hooks that answer the user's exact constraint, pair each cluster with a dedicated fast-loading comparison landing page, and run holdout lift tests so you see real incremental CAC.",
+      "We organize ad groups around verified buyer Context Hints (problems, integrations, price floors, and switching objections), write tight 16–24 character benefit headlines and 32–48 character constraint descriptions inside OpenAI's 50/100-character specs, and tune Target CPC and Target CPA bids against CRM-verified pipeline.",
     deliverables: [
       {
-        title: "Conversational intent & prompt taxonomy",
-        detail: "Structured mapping of problem-aware and vendor-comparing prompts separated from low-intent research queries.",
+        title: "Context Hint taxonomy & ad-group architecture",
+        detail: "Structured natural-language Context Hints separating commercial vendor comparisons and troubleshooting threads from low-intent research queries.",
       },
       {
-        title: "Thread-native creative architecture",
-        detail: "Plain-spoken offers, specification highlights, and side-by-side proof matched to the buyer's exact stage in the conversation.",
+        title: "Native Sponsored Unit creative testing",
+        detail: "Iterative matrices of 16–24 char headlines (50 max), 32–48 char descriptions (100 max), and clean landscape/1:1 visual assets tailored to each prompt cluster.",
       },
       {
-        title: "Friction-free conversion landing pages",
-        detail: "Sub-second Next.js pages continuing the thread's exact question with clear pricing, integrations, and instant booking or checkout.",
+        title: "Second-price bid & budget governance",
+        detail: "Disciplined pacing across CPM ($25–$60 reach), Target CPC ($3–$25+ by vertical), and Target CPA conversion campaigns with weekly margin checks.",
       },
       {
-        title: "Multi-channel budget split & holdout testing",
-        detail: "Disciplined 15–20% test allocations alongside Meta and Google Search with server-side attribution and weekly CAC reconciliation.",
+        title: "Policy eligibility & tier-split strategy",
+        detail: "Clean navigation of Free/Go adult audience rules and topic exclusions, paired with organic GEO briefs to cover ad-free Plus, Pro, and Enterprise users.",
       },
     ],
-    stack: ["OpenAI Ad Placements", "Server-Side Conversion API", "Next.js Landing Pages", "GA4 & CRM Attribution", "Holdout Lift Analysis"],
+    stack: ["OpenAI Ads Manager", "Context Hint Matrices", "Target CPC / Target CPA", "OpenAI Pixel & CAPI", "HubSpot / Salesforce Sync"],
     outcomes: [
-      { whole: "28", decimal: ".5", caption: "percent lower blended cost per qualified lead on conversational mid-funnel clusters (modeled benchmark)" },
-      { whole: "14", caption: "calendar days from initial account audit and landing-page build to first live placement" },
-      { whole: "100", caption: "percent transparent ad spend billed directly on your own payment method with zero hidden markup" },
+      { whole: "14", caption: "days from initial audit and tracking setup to live Sponsored Unit delivery" },
+      { whole: "31", caption: "percent modeled reduction in cost per qualified demo versus fatigued non-brand Google Search" },
+      { whole: "0", caption: "percent media spend markup—your OpenAI Ads billing runs directly on your own corporate card" },
     ],
     faqs: [
       {
-        question: "How much monthly ad spend do we need before testing ChatGPT Ads?",
+        question: "What monthly media budget should we allocate for a serious ChatGPT Ads test?",
         answer:
-          "We recommend starting with $10,000 to $25,000 per month in dedicated test spend (usually reallocated from your least efficient 15% of non-brand search or paid social) so statistical significance arrives inside 45 days.",
+          "While OpenAI Ads Manager supports a $25/day US self-serve floor, we recommend $5,000 to $15,000/month in direct media (typically reallocated from your least efficient 15% of non-brand search or paid social) to gather statistically valid Target CPA data within 45 days.",
       },
       {
-        question: "Do you take a percentage cut of media spend?",
+        question: "Can you run ChatGPT Ads alongside our existing Google and Meta agencies?",
         answer:
-          "No. We charge a flat monthly engineering and strategy retainer up to agreed spend bands. You pay the ad platform directly so our incentives stay tied to net contribution margin, not inflated spend.",
+          "Yes. We run cleanly inside your OpenAI Ads Manager account and coordinate UTM taxonomy, GA4 channels, and multi-touch attribution (Triple Whale, Northbeam, or CRM) so your cross-channel reporting stays unified.",
       },
       {
-        question: "How do you prove ChatGPT Ads aren't cannibalizing organic traffic?",
+        question: "How quickly do Context Hint changes impact ad matching?",
         answer:
-          "We pair UTM and referrer instrumentation with matched-market or prompt-cluster holdouts and CRM self-reported attribution so you see incremental pipeline rather than platform-claimed view-through numbers.",
+          "Creative and Context Hint updates typically exit review and begin shifting delivery mix within 24 to 72 hours, letting us run structured two-week testing sprints.",
       },
     ],
-    relatedWorkSlugs: ["kestrel-commerce-chatgpt-ads", "meridian-cloud-geo"],
+    relatedWorkSlugs: ["meridian-cloud-chatgpt-ads", "veritas-fintech-paid-geo"],
     relatedBlogSlugs: [
-      "chatgpt-advertising-early-economics-and-creative",
-      "prompt-fan-out-research-framework",
+      "openai-ads-manager-complete-guide-2026",
+      "context-hints-vs-keywords-chatgpt-ads",
+      "chatgpt-ad-creative-specs-and-copy-math",
     ],
     seoKeywords: [
-      "ChatGPT advertising agency USA",
-      "OpenAI ads agency",
-      "conversational search ads management",
+      "ChatGPT ads management agency USA",
+      "OpenAI Ads Manager agency",
+      "ChatGPT Sponsored Units management",
+      "Context Hints advertising agency",
     ],
   },
   {
-    slug: "custom-gpt-development",
-    name: "Custom GPTs & Enterprise RAG",
-    shortName: "Custom GPTs",
-    serviceType: "Enterprise AI Software Engineering",
-    headline: "Private GPT systems grounded in your data",
+    slug: "chatgpt-shopping-product-feeds",
+    name: "ChatGPT Shopping & Product Feeds",
+    shortName: "Shopping Feeds",
+    serviceType: "Conversational Retail Catalog Engineering",
+    headline: "Turn Shopify feeds into ChatGPT shopping ROAS",
     summary:
-      "We engineer production Custom GPTs, Business Agents, and hybrid RAG architectures backed by OpenAI Zero Data Retention agreements and measurable accuracy evals.",
-    audience: "US legal, financial, SaaS, and operations teams that need cited, auditable internal assistants or customer-facing OpenAI Business Agents.",
-    startingPrice: "$18,000 fixed pilot",
-    typicalTimeline: "Production pilot shipped in 3–5 weeks",
+      "We concentrate spend on your top 15–25 high-margin SKUs and rewrite product feed attributes around real buyer use cases, sizing, and objections for ChatGPT Shopping placements.",
+    audience: "US e-commerce and D2C Shopify brands scaling past $25k–$400k+/month seeking profitable customer acquisition outside rising Meta CPMs.",
+    startingPrice: "$4,000 / month + direct media",
+    typicalTimeline: "Optimized feed and campaigns live in 10 days",
+    heroImage: "heroFacade",
+    problemStatement:
+      "Dumping an entire 10,000-SKU store feed into OpenAI Ads Manager starves the delivery algorithm of conversion signal and serves generic product titles that miss how shoppers describe their actual problem inside ChatGPT.",
+    engineeringApproach:
+      "Modeled on top-performing US retail cohorts (including Newegg's 3x–7x seasonal windows and Loop's 5.1x feed scaling), we isolate your top 15–25 margin SKUs, rewrite titles and descriptions with explicit use-case fit, durability, dimensions, and warranty proof, and run always-on plus promotional CPC layers.",
+    deliverables: [
+      {
+        title: "Top 15–25 SKU margin concentration",
+        detail: "Contribution-margin audit selecting the exact hero SKUs that generate fast learning signal without diluting daily spend.",
+      },
+      {
+        title: "Use-case & objection feed rewriting",
+        detail: "Custom supplemental feeds rewriting product copy around real prompt phrasing (e.g., flat-feet marathon gear, induction-safe stainless specs)—driving 40–60% conversion lift over raw feeds.",
+      },
+      {
+        title: "Visual 1:1 & hero asset standardization",
+        detail: "Clean high-contrast product visuals, verified pricing, live inventory sync, and clear CTA mapping from Shopify or Google Merchant Center exports.",
+      },
+      {
+        title: "Always-on + seasonal promo bidding",
+        detail: "Baseline evergreen product-feed campaigns paired with aggressive promotional CPC pushes during US retail peaks.",
+      },
+    ],
+    stack: ["OpenAI Product Feeds", "Shopify Storefront API", "Supplemental Feed Rules", "OpenAI Pixel & CAPI", "Triple Whale / GA4"],
+    outcomes: [
+      { whole: "4", decimal: ".8", caption: "x average blended ROAS observed across 90-day US Shopify product-feed test cohorts" },
+      { whole: "50", caption: "percent midpoint conversion lift from use-case feed rewriting vs. default store descriptions" },
+      { whole: "10", caption: "calendar days from Shopify catalog audit to live concentrated SKU shopping delivery" },
+    ],
+    faqs: [
+      {
+        question: "Why not put our whole Shopify catalog into ChatGPT Shopping Ads?",
+        answer:
+          "Spreading $5k–$25k/month across thousands of SKUs prevents OpenAI's bidding models from gathering enough conversion events per item. Concentrating on your top 15–25 highest-margin, highest-review products accelerates learning and improves blended ROAS.",
+      },
+      {
+        question: "Can we reuse our existing Google Merchant Center feed?",
+        answer:
+          "We can use it as the structural base for pricing, availability, and GTINs, then layer a ChatGPT-specific supplemental feed that rewrites descriptions around conversational buyer constraints rather than keyword-stuffed shopping titles.",
+      },
+    ],
+    relatedWorkSlugs: ["kestrel-commerce-chatgpt-ads", "harbor-home-shopping-scale"],
+    relatedBlogSlugs: [
+      "chatgpt-shopping-product-feeds-playbook",
+      "openai-ads-manager-complete-guide-2026",
+    ],
+    seoKeywords: [
+      "ChatGPT shopping ads agency",
+      "ChatGPT product feed optimization",
+      "Shopify ChatGPT ads agency USA",
+    ],
+  },
+  {
+    slug: "chatgpt-ads-tracking-attribution",
+    name: "OpenAI Pixel, CAPI & Attribution",
+    shortName: "Pixel & CAPI",
+    serviceType: "Ad Measurement & Incrementality Engineering",
+    headline: "Prove incremental pipeline from every ChatGPT click",
+    summary:
+      "Server-side OpenAI Conversions API (CAPI), OpenAI Pixel implementation, HubSpot/Salesforce offline conversion feedback loops, and matched-market holdout testing.",
+    audience: "Performance marketers, RevOps leaders, and CFOs who refuse to scale an emerging ad channel on unverified platform-reported clicks.",
+    startingPrice: "$6,500 fixed setup",
+    typicalTimeline: "Production tracking shipped in 14 days",
     heroImage: "workEnterpriseBoardroom",
     problemStatement:
-      "Uploading fifty PDFs into a default Custom GPT creates a polite demo that hallucinates clauses in week two. Enterprise deployments fail without document-level access control, deterministic citation links, hybrid search ranking, and automated regression tests.",
+      "Conversational buyers frequently click a Sponsored Unit during research on mobile, discuss it with their team, and return days later via direct or branded search. Without server-side CAPI, clean UTM parameters, and holdout testing, ChatGPT Ads look either wildly understated in GA4 or suspiciously inflated inside the ad console.",
     engineeringApproach:
-      "Our Austin and New York engineers build typed ingestion pipelines, hybrid dense-plus-lexical retrieval with reranking, role-based access filtering before prompt assembly, OpenAI Responses API structured outputs, and golden-set evaluation suites that block any prompt change that degrades citation accuracy.",
+      "Our Austin and New York engineers deploy deduplicated OpenAI Pixel plus server-side CAPI events (ViewContent, Lead, QualifiedDemo, Purchase), wire automated CRM stage feedback from HubSpot or Salesforce so Target CPA bids optimize toward qualified pipeline—not junk leads—and set up geo or prompt-cluster holdout splits.",
     deliverables: [
       {
-        title: "Zero Data Retention & security architecture",
-        detail: "Direct OpenAI Enterprise / ZDR API setup, PII redaction middleware, RBAC document filtering, and audit logging ready for SOC 2 or HIPAA review.",
+        title: "OpenAI Pixel & server-side CAPI pipeline",
+        detail: "Event-deduplicated browser + server tracking resistant to ad blockers and Safari ITP, passing hashed conversion match keys cleanly.",
       },
       {
-        title: "Hybrid RAG ingestion & chunking pipeline",
-        detail: "Structure-aware parsing for PDFs, tables, Confluence, Notion, SharePoint, and Postgres with semantic + BM25 retrieval and inline source citations.",
+        title: "CRM offline conversion loop (HubSpot / Salesforce)",
+        detail: "Automated webhooks pushing SQL, Demo Held, and Closed-Won events back into OpenAI Ads Manager so automated Target CPA optimizes on real revenue.",
       },
       {
-        title: "Evaluation harness & hallucination guardrails",
-        detail: "100+ real domain test cases scored automatically on groundedness, refusal behavior, latency, and token cost before production cutover.",
+        title: "UTM hygiene & multi-touch reconciliation",
+        detail: "Standardized campaign/ad-group/context-hint UTM naming reconciled weekly against GA4, Triple Whale, or your internal BI warehouse.",
       },
       {
-        title: "Full source code & team handoff",
-        detail: "Clean TypeScript or Python repository deployed inside your own AWS, GCP, or Azure VPC with zero vendor lock-in.",
+        title: "Matched-market incrementality holdout design",
+        detail: "45-day US geographic or cluster holdout protocol measuring true net-new lift above organic ChatGPT Search and branded Google traffic.",
       },
     ],
-    stack: ["OpenAI Responses API", "TypeScript / Python", "pgvector / Qdrant", "Next.js", "OpenTelemetry Evals", "AWS / Azure VPC"],
+    stack: ["OpenAI Pixel", "OpenAI Conversions API (CAPI)", "Server-Side GTM / Edge Workers", "HubSpot & Salesforce APIs", "GA4 / BigQuery"],
     outcomes: [
-      { whole: "98", decimal: ".4", caption: "percent verified source-citation groundedness across golden evaluation suites prior to launch" },
-      { whole: "4", caption: "weeks median from kickoff architecture review to secure internal pilot in your VPC" },
-      { whole: "0", caption: "training retention on proprietary client prompts under OpenAI API Zero Data Retention terms" },
+      { whole: "99", decimal: ".2", caption: "percent verified server-side event match & deduplication integrity before scaling spend" },
+      { whole: "14", caption: "days to deploy end-to-end Pixel, CAPI, UTM governance, and CRM offline conversion sync" },
+      { whole: "100", caption: "percent client-owned tracking code and BigQuery / CRM attribution tables" },
     ],
     faqs: [
       {
-        question: "Do we need fine-tuning, or is RAG enough?",
+        question: "Why do we need Conversions API (CAPI) if we already installed the OpenAI Pixel?",
         answer:
-          "Over 85% of enterprise knowledge problems belong on hybrid RAG, not fine-tuning. RAG keeps facts current the minute a document changes and lets the model cite exact page numbers. We only recommend fine-tuning for strict tone, narrow classification, or ultra-low-latency structured extraction.",
+          "Browser pixels drop 15–30% of iOS and privacy-browser conversions and cannot report downstream B2B CRM milestones like Qualified Demo or Closed-Won. Server-side CAPI feeds complete, deduplicated revenue signals directly into OpenAI's bidding engine.",
       },
       {
-        question: "Who owns the code and OpenAI API keys?",
+        question: "Can we buy the CAPI & attribution build without a monthly media retainer?",
         answer:
-          "You own 100% of the repository, prompt templates, evaluation datasets, and cloud infrastructure. API keys live inside your own OpenAI organization so token invoices go directly to you with zero agency markup.",
-      },
-      {
-        question: "How do you keep employees from seeing restricted documents through the bot?",
-        answer:
-          "We enforce permission filtering inside the retrieval query layer using your existing SSO identity provider before any chunk ever reaches the LLM context window.",
+          "Yes. Many in-house US growth teams hire us for the fixed-fee tracking and holdout architecture first, then manage day-to-day bids internally or bring us on later to scale creative and feeds.",
       },
     ],
-    relatedWorkSlugs: ["alderson-legal-rag", "meridian-cloud-geo"],
+    relatedWorkSlugs: ["meridian-cloud-chatgpt-ads", "kestrel-commerce-chatgpt-ads"],
     relatedBlogSlugs: [
-      "rag-vs-fine-tuning-enterprise-openai-guide",
-      "zero-data-retention-openai-enterprise-security",
+      "openai-pixel-capi-incrementality-attribution",
+      "how-to-vet-chatgpt-ads-agency-usa",
     ],
     seoKeywords: [
-      "Custom GPT agency USA",
-      "Enterprise RAG development OpenAI",
-      "OpenAI integration partner US",
+      "OpenAI Conversions API setup",
+      "ChatGPT ads attribution agency",
+      "OpenAI Pixel CAPI tracking",
     ],
   },
   {
-    slug: "ai-workflow-automation",
-    name: "Agentic Workflow Automation",
-    shortName: "Automation",
-    serviceType: "AI Process & Agent Engineering",
-    headline: "Bounded OpenAI agents that actually finish work",
+    slug: "conversational-landing-pages",
+    name: "Thread-Matched Landing Pages & CRO",
+    shortName: "Landing Pages",
+    serviceType: "Conversational Conversion Architecture",
+    headline: "Landing pages built to continue the chat thread",
     summary:
-      "We replace brittle manual queues (support triage, RFP drafting, lead enrichment, and invoice reconciliation) with observable OpenAI agent workflows and human approval gates.",
-    audience: "Operations, RevOps, and customer support leaders drowning in repetitive multi-tool handoffs across Salesforce, Zendesk, HubSpot, Slack, and ERP systems.",
-    startingPrice: "$15,000 per workflow",
-    typicalTimeline: "First automated queue live in 3 weeks",
+      "Sub-second Next.js comparison and offer pages engineered to match the exact buyer constraint inside the ChatGPT thread—lifting click-to-lead and checkout rates.",
+    audience: "US brands running ChatGPT Ads who see healthy engagement but lose buyers when clicks land on slow, generic homepages.",
+    startingPrice: "$5,500 per sprint",
+    typicalTimeline: "3 bespoke landing pages shipped in 14 days",
     heroImage: "heroStudioTable",
     problemStatement:
-      "Autonomous agents left unsupervised across production CRMs create silent data corruption and customer apologies. Meanwhile, fragile no-code chains snap the first time an upstream API changes a field or a customer writes an edge-case request.",
+      "A buyer clicking out of a fast ChatGPT stream has already read an AI comparison of three alternatives. Sending that click to a 4-second corporate homepage with a vague slogan breaks message continuity and pushes bounce rates past 75%.",
     engineeringApproach:
-      "We design deterministic state machines where OpenAI handles judgment, extraction, and drafting while strict TypeScript schemas validate every tool call. High-risk actions route to one-click Slack approval queues with full confidence telemetry and rollback logs.",
+      "We pair every major Context Hint cluster with a dedicated server-rendered landing page loading under 1.0s LCP. Above the fold, the page confirms the exact compatibility, pricing floor, warranty, or compliance spec the buyer just asked ChatGPT about, followed by a friction-free comparison table and one clear conversion path.",
     deliverables: [
       {
-        title: "Workflow time-motion & ROI blueprint",
-        detail: "Exact measurement of weekly team hours, exception rates, and unit token economics before a single line of integration code is written.",
+        title: "Message-matched above-the-fold proof",
+        detail: "Headlines and spec strips echoing the exact buyer constraint from the Sponsored Unit—zero generic fluff.",
       },
       {
-        title: "Typed OpenAI agent & tool-calling runtime",
-        detail: "Zod-validated structured tool outputs, idempotent retries, rate-limit protection, and deterministic fallbacks on low-confidence responses.",
+        title: "Sub-second Next.js edge templates",
+        detail: "Static/SSR landing pages targeting sub-1.0s mobile LCP so clicks from the ChatGPT mobile app paint instantaneously.",
       },
       {
-        title: "Human-in-the-loop review interface",
-        detail: "Clean Slack or internal web queue letting staff approve, edit, or reject edge-case outputs in seconds while feeding edits back into eval sets.",
+        title: "Side-by-side comparison & objection blocks",
+        detail: "Honest matrices addressing integration fit, total cost, switching timelines, and third-party reviews where buyers actually hesitate.",
       },
       {
-        title: "Cost & latency observability dashboard",
-        detail: "Live per-workflow token spend, completion latency, escalation rate, and weekly hours recovered.",
+        title: "Built-in CAPI conversion events & A/B testing",
+        detail: "Pre-wired OpenAI Pixel + CAPI event firing on form submit, demo booking, or Shopify checkout start.",
       },
     ],
-    stack: ["OpenAI Agents SDK", "TypeScript / Bun", "Zod Structured Outputs", "Temporal / Queues", "Salesforce / HubSpot / Zendesk APIs"],
+    stack: ["Next.js App Router", "Tailwind CSS", "OpenAI Pixel + CAPI", "Shopify / Calendly / HubSpot Embeds", "Core Web Vitals <1s LCP"],
     outcomes: [
-      { whole: "64", caption: "percent average reduction in first-response handling time across tiered support and intake queues" },
-      { whole: "9", decimal: ".5", caption: "weeks typical payback window from fixed build cost to recovered senior staff hours" },
-      { whole: "100", caption: "percent audit trail on every external API mutation triggered by an agent" },
+      { whole: "0", decimal: ".8", caption: "seconds target mobile Largest Contentful Paint for ChatGPT app click-throughs" },
+      { whole: "2", decimal: ".4", caption: "x modeled conversion rate lift versus sending Sponsored Unit clicks to a generic homepage" },
+      { whole: "14", caption: "days to design, code, instrument, and ship three cluster-matched landing pages" },
     ],
     faqs: [
       {
-        question: "Do you build on Zapier/Make or custom TypeScript?",
+        question: "Do you build pages inside our existing Next.js, Webflow, or Shopify store?",
         answer:
-          "For quick internal prototypes we sometimes pair with existing webhook tools, but for revenue-critical or customer-facing workflows we ship version-controlled TypeScript services with automated tests, retries, and predictable cloud hosting costs.",
-      },
-      {
-        question: "What happens when OpenAI ships a new model or deprecates an endpoint?",
-        answer:
-          "Every workflow ships with an isolated model adapter and a golden evaluation script. Switching models takes a one-line config update validated automatically against your regression suite.",
+          "Yes. We ship directly into your existing Next.js repo, Shopify theme, or dedicated edge subdomain so brand governance, analytics, and checkout carts stay seamless.",
       },
     ],
-    relatedWorkSlugs: ["alderson-legal-rag", "kestrel-commerce-chatgpt-ads"],
+    relatedWorkSlugs: ["kestrel-commerce-chatgpt-ads", "meridian-cloud-chatgpt-ads"],
     relatedBlogSlugs: [
-      "zero-data-retention-openai-enterprise-security",
-      "how-to-evaluate-chatgpt-agency-usa",
+      "chatgpt-ad-creative-specs-and-copy-math",
+      "context-hints-vs-keywords-chatgpt-ads",
     ],
     seoKeywords: [
-      "AI workflow automation agency USA",
-      "OpenAI agent development",
-      "ChatGPT business automation consulting",
+      "ChatGPT ads landing pages",
+      "conversational CRO agency",
+      "AI search ad conversion optimization",
     ],
   },
   {
-    slug: "ai-visibility-audit",
-    name: "AI Visibility & Readiness Audit",
-    shortName: "AI Audit",
-    serviceType: "Technical GEO & AI Readiness Audit",
-    headline: "See exactly what ChatGPT says about you",
+    slug: "chatgpt-ads-geo-audit",
+    name: "ChatGPT Ads & GEO Readiness Audit",
+    shortName: "Ads & GEO Audit",
+    serviceType: "Paid + Organic AI Search Diagnostic",
+    headline: "Audit both the ad auction and the organic answer",
     summary:
-      "A two-week fixed-fee diagnostic measuring your live brand share-of-voice across ChatGPT, Perplexity, and Claude, paired with a prioritized technical and engineering roadmap.",
-    audience: "CMOs, VPs of Marketing, and CTOs who want hard baseline data and a concrete 90-day plan before committing to an ongoing agency retainer.",
-    startingPrice: "$4,500 fixed fee",
+      "A ten-business-day fixed-fee blueprint mapping your 100 commercial prompts, Context Hint clusters, CPC/ROAS forecast, OpenAI policy eligibility, and organic GEO citation gaps.",
+    audience: "CMOs, VPs of Growth, and Performance Directors who want hard unit-economics math and a launch-ready account structure before signing a monthly retainer.",
+    startingPrice: "$3,500 fixed fee",
     typicalTimeline: "Delivered in 10 business days",
     heroImage: "blogDesk",
     problemStatement:
-      "Most leadership teams only discover an AI visibility gap when a prospect mentions in a sales call that ChatGPT recommended three competitors instead. Without repeatable baseline tests and crawler log evidence, internal teams argue over anecdotes instead of fixing root causes.",
+      "Launching into OpenAI Ads Manager blind—without verifying policy boundaries, estimating realistic vertical CPCs, checking whether organic ChatGPT answers already cite competitors, or validating CAPI readiness—burns the first 60 days of budget on preventable mistakes.",
     engineeringApproach:
-      "We execute 100 commercial buyer prompts across four answer engines, audit your site's server rendering, schema validity, robots.txt crawler access, and llms.txt readiness, benchmark your top four US competitors, and deliver an executive board deck plus an engineering ticket backlog.",
+      "We test 100 real commercial buyer prompts across ChatGPT Free and paid tiers, audit which competitors already win organic citations and Sponsored Units, classify your catalog or SaaS offer against OpenAI Ads policy rules, build your launch Context Hint matrix and 50/100-char creative pack, and check OAI-SearchBot crawl hygiene for organic GEO.",
     deliverables: [
       {
-        title: "100-prompt live citation & sentiment baseline",
-        detail: "Full transcript matrix showing where you appear, which competitors win, what third-party URLs the model cited, and where inaccuracies exist.",
+        title: "100-prompt commercial auction & citation baseline",
+        detail: "Full readout showing where competitors appear organically, where Sponsored Units render, and which prompts carry high buying intent.",
       },
       {
-        title: "Technical AI crawler & schema inspection",
-        detail: "Line-by-line review of robots.txt, SSR HTML output, JSON-LD entities, canonical hygiene, and draft llms.txt specification.",
+        title: "Launch-ready Context Hint & creative pack",
+        detail: "Structured ad groups, natural-language Context Hints, and compliant 16–24 char headline / 32–48 char copy drafts ready to load into Ads Manager.",
       },
       {
-        title: "Competitor consensus & gap teardown",
-        detail: "Exact breakdown of which review platforms, editorial lists, and documentation pages feed competitor citations.",
+        title: "90-day CPC, CPM & ROAS financial model",
+        detail: "Vertical-calibrated spend forecast separating media budget, target CPC bands, and break-even CAC.",
       },
       {
-        title: "90-day prioritized execution roadmap",
-        detail: "Ranked backlog by impact and engineering effort, yours to run in-house or hand to our team (audit fee credited toward a sprint).",
+        title: "CAPI tracking + organic GEO technical backlog",
+        detail: "Exact engineering specs for OpenAI Pixel, server-side CAPI, OAI-SearchBot robots.txt, JSON-LD, and top-25 SKU feed rewrites—100% yours to keep.",
       },
     ],
-    stack: ["Multi-Engine Prompt Runner", "Crawler Log Parser", "Schema Validator", "Entity Graph Mapper"],
+    stack: ["OpenAI Ads Manager Specs", "Multi-Tier Prompt Runner", "CAPI Event Spec", "Product Feed Scorer", "OAI-SearchBot Log Audit"],
     outcomes: [
-      { whole: "10", caption: "business days from domain kickoff to executive readout and prioritized ticket backlog" },
-      { whole: "100", caption: "commercial buyer prompts tested across ChatGPT Search, Perplexity, Claude, and AI Overviews" },
-      { whole: "100", caption: "percent of the audit fee credited if you move into a 90-day implementation sprint within 30 days" },
+      { whole: "10", caption: "business days from domain kickoff to executive readout, Context Hint matrix, and 90-day forecast" },
+      { whole: "100", caption: "commercial buyer prompts audited across ChatGPT Free/Go ad surfaces and organic answers" },
+      { whole: "100", caption: "percent of the $3,500 audit fee credited if you launch a monthly retainer within 30 days" },
     ],
     faqs: [
       {
-        question: "Can our internal engineering and SEO team execute the audit without hiring you on retainer?",
+        question: "Can our in-house paid search team execute the audit deliverables without retaining you?",
         answer:
-          "Yes. Every ticket is written in plain engineering specs (exact JSON-LD graphs, robots.txt patches, content briefs, and prompt evaluation sheets) so your internal team can ship it independently.",
+          "Yes. Every Context Hint sheet, creative table, CAPI event spec, and SKU rewrite template is delivered in editable formats so your internal growth team can launch directly.",
       },
       {
-        question: "How much of our team's time does the 10-day audit require?",
+        question: "Why audit organic GEO at the same time as ChatGPT Ads?",
         answer:
-          "One 45-minute kickoff call with marketing and engineering leads, read-only access to Search Console and server logs if available, and a 60-minute readout session at day ten.",
+          "Paid ChatGPT users (Plus, Pro, Business, Enterprise) never see ads. Auditing both Sponsored Units and organic OAI-SearchBot citations ensures you capture Free/Go tiers with paid media while winning paid-seat buyers organically.",
       },
     ],
-    relatedWorkSlugs: ["harbor-health-citations", "meridian-cloud-geo"],
+    relatedWorkSlugs: ["veritas-fintech-paid-geo", "harbor-home-shopping-scale"],
     relatedBlogSlugs: [
-      "how-chatgpt-search-chooses-which-brands-to-cite",
-      "how-to-evaluate-chatgpt-agency-usa",
-      "llms-txt-and-gptbot-technical-guide",
+      "paid-ads-vs-organic-geo-chatgpt-budget-split",
+      "chatgpt-ads-policy-compliance-sensitive-verticals",
+      "how-to-vet-chatgpt-ads-agency-usa",
     ],
     seoKeywords: [
-      "ChatGPT visibility audit",
-      "AI search audit USA",
-      "llms.txt technical audit",
+      "ChatGPT ads audit",
+      "OpenAI Ads Manager readiness audit",
+      "ChatGPT ads and GEO strategy USA",
     ],
   },
 ];

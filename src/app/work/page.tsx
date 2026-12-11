@@ -4,9 +4,9 @@ import { EditorialPageHeader } from "@/components/layout/page-header";
 import { WorkStripsSection } from "@/components/home/work-strips";
 
 export const metadata = buildMetadata({
-  title: "Work & Engagement Blueprints: Measured AI Search & OpenAI Results",
+  title: "Work & ROAS Blueprints: US ChatGPT Ads & Shopping Feed Results",
   description:
-    "Explore our US engagement blueprints across B2B SaaS GEO, D2C ChatGPT Ads, zero-data-retention legal RAG, and multi-location healthcare citations.",
+    "Explore our modeled US engagement blueprints across top-25 SKU Shopify shopping feeds, B2B SaaS Context Hint pipelines, seasonal promo CPC scaling, and FinTech Paid + GEO.",
   path: "/work",
   image: "/images/plate-prompt-taxonomy.jpg",
 });
@@ -22,9 +22,9 @@ export default function WorkPage() {
       />
       <EditorialPageHeader
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Work" }]}
-        titleLines={["Engagement", "blueprints."]}
-        standfirst="Every blueprint details the exact technical bottleneck, retrieval or engineering intervention, stack, and measurement method."
-        metaNote="Client names and outcomes shown below represent anonymized, modeled US engagement blueprints illustrating our methodology and target benchmarks."
+        titleLines={["Campaign", "blueprints."]}
+        standfirst="Every blueprint details the exact auction bottleneck, Context Hint or product feed intervention, CAPI stack, and holdout verification method."
+        metaNote="Client names and outcomes shown below represent anonymized, modeled US engagement blueprints calibrated to published 2026 OpenAI Ads benchmarks."
       />
       <WorkStripsSection />
     </>

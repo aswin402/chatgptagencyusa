@@ -14,23 +14,23 @@ export interface OfficeLocation {
 }
 
 export const siteConfig = {
-  name: "ChatGPT Agency USA",
-  shortName: "ChatGPT Agency",
-  wordmark: "CHATGPT AGENCY USA",
-  domain: "chatgptagencyusa.com",
-  url: "https://chatgptagencyusa.com",
-  email: "hello@chatgptagencyusa.com",
-  pressEmail: "research@chatgptagencyusa.com",
+  name: "ChatGPT Ads Agency USA",
+  shortName: "ChatGPT Ads Agency",
+  wordmark: "CHATGPT ADS AGENCY USA",
+  domain: "chatgptadsagencyusa.com",
+  url: "https://chatgptadsagencyusa.com",
+  email: "hello@chatgptadsagencyusa.com",
+  pressEmail: "research@chatgptadsagencyusa.com",
   foundedYear: 2024,
-  tagline: "US ChatGPT SEO, OpenAI Ads & Enterprise GPT Engineering",
+  tagline: "US ChatGPT Advertising, Context Hints & OpenAI Ads Agency",
   description:
-    "US-based ChatGPT agency engineering brand citations across ChatGPT Search, Perplexity, and Claude, alongside OpenAI advertising and zero-data-retention custom GPT systems.",
+    "Independent US ChatGPT advertising agency managing OpenAI Ads Manager campaigns, Context Hint targeting, shopping product feeds, Conversions API attribution, and organic GEO from Austin and New York.",
   primaryAction: {
-    label: "Book an audit",
+    label: "Book an ads audit",
     href: "/contact",
   },
   secondaryAction: {
-    label: "Run readiness grader",
+    label: "Run ads readiness grader",
     href: "/tools",
   },
   navPrimary: [
@@ -41,15 +41,15 @@ export const siteConfig = {
     { label: "Pricing", href: "/pricing" },
   ] satisfies NavItem[],
   navExtended: [
-    { label: "Services", href: "/services", description: "GEO, ChatGPT Ads, Custom GPTs, and enterprise RAG." },
-    { label: "Work", href: "/work", description: "Measured citation lift and engineering engagement blueprints." },
-    { label: "Industries", href: "/industries", description: "Playbooks for SaaS, commerce, legal, finance, and healthcare." },
-    { label: "Blog", href: "/blog", description: "Field studies, technical guides, and GEO benchmarks." },
-    { label: "Tools", href: "/tools", description: "Interactive GEO readiness grader and automation ROI calculator." },
-    { label: "Pricing", href: "/pricing", description: "Fixed-fee audits, build sprints, and senior US retainers." },
-    { label: "Glossary", href: "/glossary", description: "Plain-English reference for AI search and OpenAI systems." },
-    { label: "About", href: "/about", description: "Onshore engineers and search researchers in Austin and New York." },
-    { label: "Contact", href: "/contact", description: "Request a baseline citation audit or technical scope." },
+    { label: "Services", href: "/services", description: "OpenAI Ads Manager, Shopping Feeds, CAPI tracking, and landing pages." },
+    { label: "Work", href: "/work", description: "Modeled US ROAS, blended CAC, and feed-scaling engagement blueprints." },
+    { label: "Industries", href: "/industries", description: "ChatGPT Ads playbooks for D2C commerce, B2B SaaS, finance, and US services." },
+    { label: "Blog", href: "/blog", description: "2026 OpenAI Ads benchmarks, Context Hint research, and CAPI guides." },
+    { label: "Tools", href: "/tools", description: "Interactive ChatGPT Ads Readiness Grader and ROAS/CAC Modeler." },
+    { label: "Pricing", href: "/pricing", description: "Fixed-fee ads audits and flat monthly retainers with 0% media markup." },
+    { label: "Glossary", href: "/glossary", description: "Plain-English reference for OpenAI Ads Manager, Context Hints, and GEO." },
+    { label: "About", href: "/about", description: "Onshore paid AI buyers and tracking engineers in Austin and New York." },
+    { label: "Contact", href: "/contact", description: "Request a 10-day ChatGPT Ads audit or media scoping call." },
   ] satisfies NavItem[],
   offices: [
     {
@@ -73,11 +73,11 @@ export const siteConfig = {
     {
       heading: "Practice",
       links: [
-        { label: "ChatGPT SEO & GEO", href: "/services/chatgpt-seo-geo" },
-        { label: "ChatGPT Advertising", href: "/services/chatgpt-advertising" },
-        { label: "Custom GPTs & RAG", href: "/services/custom-gpt-development" },
-        { label: "Workflow Automation", href: "/services/ai-workflow-automation" },
-        { label: "AI Visibility Audit", href: "/services/ai-visibility-audit" },
+        { label: "ChatGPT Ads Management", href: "/services/chatgpt-ads-management" },
+        { label: "Shopping & Product Feeds", href: "/services/chatgpt-shopping-product-feeds" },
+        { label: "Pixel, CAPI & Attribution", href: "/services/chatgpt-ads-tracking-attribution" },
+        { label: "Thread Landing Pages", href: "/services/conversational-landing-pages" },
+        { label: "Ads & GEO Readiness Audit", href: "/services/chatgpt-ads-geo-audit" },
       ],
     },
     {
@@ -86,16 +86,16 @@ export const siteConfig = {
         { label: "Field Studies & Blog", href: "/blog" },
         { label: "Case Blueprints", href: "/work" },
         { label: "Industries", href: "/industries" },
-        { label: "GEO & LLM Glossary", href: "/glossary" },
-        { label: "Readiness Grader & ROI", href: "/tools" },
+        { label: "ChatGPT Ads Glossary", href: "/glossary" },
+        { label: "Ads Grader & ROAS Tool", href: "/tools" },
       ],
     },
     {
       heading: "Agency",
       links: [
         { label: "About Us", href: "/about" },
-        { label: "Pricing & Models", href: "/pricing" },
-        { label: "Book an Audit", href: "/contact" },
+        { label: "Pricing & Retainers", href: "/pricing" },
+        { label: "Book an Ads Audit", href: "/contact" },
         { label: "llms.txt Manifest", href: "/llms.txt" },
         { label: "RSS Feed", href: "/rss.xml" },
       ],

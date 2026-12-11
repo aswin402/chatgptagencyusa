@@ -9,15 +9,15 @@ import { EditorialPageHeader } from "@/components/layout/page-header";
 import { GlossaryBrowser } from "@/components/glossary/glossary-browser";
 
 export const metadata = buildMetadata({
-  title: "GEO, ChatGPT SEO & OpenAI Engineering Glossary (2026)",
+  title: "ChatGPT Ads, OpenAI Ads Manager & GEO Glossary (2026)",
   description:
-    "Plain-English technical definitions for Generative Engine Optimization (GEO), OAI-SearchBot, GPTBot, llms.txt, Prompt Fan-Out, Hybrid RAG, and Zero Data Retention.",
+    "Plain-English definitions for OpenAI Ads Manager, Context Hints, Sponsored Units, Second-Price Auctions, OpenAI Pixel & CAPI, SKU Feed Concentration, Holdout Tests, and GEO.",
   path: "/glossary",
   keywords: [
-    "GEO glossary",
-    "ChatGPT SEO terminology",
-    "OAI-SearchBot definition",
-    "Zero Data Retention OpenAI",
+    "ChatGPT ads glossary",
+    "Context Hints definition",
+    "OpenAI Conversions API CAPI",
+    "Sponsored Unit specs",
   ],
 });
 
@@ -37,7 +37,7 @@ export default function GlossaryPage() {
       <EditorialPageHeader
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Glossary" }]}
         titleLines={["Plain definitions,", "zero jargon."]}
-        standfirst="Twenty core technical terms behind ChatGPT Search retrieval, OpenAI crawlers, conversational advertising, and private enterprise RAG."
+        standfirst="Twenty core technical terms behind OpenAI Ads Manager auctions, Context Hints, shopping product feeds, CAPI attribution, and organic GEO."
         metaNote="Structured with Schema.org DefinedTermSet markup for clean machine and human extraction."
       />
 

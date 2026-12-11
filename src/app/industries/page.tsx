@@ -7,9 +7,9 @@ import { EditorialPageHeader } from "@/components/layout/page-header";
 import { ParallaxPhoto, RevealBlock } from "@/components/motion/primitives";
 
 export const metadata = buildMetadata({
-  title: "Industries: US ChatGPT SEO & Enterprise OpenAI Playbooks",
+  title: "Industries: US ChatGPT Ads & Shopping Feed Playbooks",
   description:
-    "Industry-specific GEO, ChatGPT Ads, and Zero Data Retention RAG architectures for B2B SaaS, D2C Commerce, Legal & Finance, and Healthcare.",
+    "Vertical-specific OpenAI Ads Manager, Context Hint, shopping feed, and policy-compliant paid + organic playbooks for D2C Commerce, B2B SaaS, Finance & Legal, and Consumer Services.",
   path: "/industries",
 });
 
@@ -24,8 +24,8 @@ export default function IndustriesPage() {
       />
       <EditorialPageHeader
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Industries" }]}
-        titleLines={["Four verticals,", "distinct rules."]}
-        standfirst="Buyer prompt syntax, regulatory walls, and third-party citation sources differ sharply by industry. We build vertical-specific architectures instead of generic templates."
+        titleLines={["Four verticals,", "distinct auctions."]}
+        standfirst="CPC floors, OpenAI ad eligibility boundaries, and buyer prompt constraints shift sharply by vertical. We build dedicated Context Hint and feed playbooks instead of generic templates."
       />
 
       <section className="w-full pb-24">

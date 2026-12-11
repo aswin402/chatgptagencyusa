@@ -75,7 +75,7 @@ export function BlogBrowser() {
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search GEO, llms.txt, RAG, ChatGPT Ads..."
+            placeholder="Search Context Hints, CAPI, Shopping Feeds, CPC..."
             aria-label="Search blog articles"
             className="pl-11"
           />

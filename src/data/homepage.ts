@@ -12,25 +12,24 @@ export interface MastheadCell {
 
 export const homepageContent = {
   seo: {
-    title: "US ChatGPT SEO, OpenAI Ads & Enterprise GPT Agency",
+    title: "US ChatGPT Advertising, Context Hints & OpenAI Ads Agency",
     description:
-      "ChatGPT Agency USA engineers measurable brand citations across ChatGPT Search, Perplexity, and Claude, alongside ChatGPT Ads and zero-data-retention custom GPT systems.",
+      "ChatGPT Ads Agency USA manages OpenAI Ads Manager campaigns, Context Hint targeting, shopping product feeds, Conversions API attribution, and organic GEO from Austin and New York.",
     keywords: [
-      "ChatGPT agency USA",
-      "ChatGPT SEO agency",
-      "Generative Engine Optimization agency USA",
-      "OpenAI consulting agency",
+      "ChatGPT ads agency USA",
       "ChatGPT advertising agency",
-      "Custom GPT development USA",
+      "OpenAI Ads Manager agency",
+      "ChatGPT shopping ads agency",
+      "Context Hints advertising",
+      "AI search advertising USA",
     ],
   },
   hero: {
-    // Strictly <= 2 lines across every viewport (desktop, tablet, phone)
-    headlineLine1: "Be the brand",
-    headlineLine2: "ChatGPT cites.",
+    headlineLine1: "Turn ChatGPT answers",
+    headlineLine2: "into US pipeline.",
     standfirst:
-      "US search architects and OpenAI engineers in Austin and New York helping B2B and commerce teams win AI citations and ship private GPT systems.",
-    primaryCta: "Book an audit",
+      "US paid AI media buyers and attribution engineers in Austin and New York scaling Sponsored Units, Context Hints, and shopping product feeds inside OpenAI Ads Manager.",
+    primaryCta: "Book an ads audit",
     secondaryCta: "Test your readiness",
     mastheadCells: [
       { id: "m1", type: "image", colSpan: 2, rowSpan: 1, imageKey: "heroFacade" },
@@ -44,102 +43,101 @@ export const homepageContent = {
     ] satisfies MastheadCell[],
   },
   intro: {
-    heading: "Why search changed",
+    heading: "Why paid search shifted",
     statement:
-      "Enterprise buyers no longer open twelve tabs to build a vendor shortlist. They paste their stack, compliance ceiling, and budget into ChatGPT, then book demos with the three names cited.",
+      "US buyers no longer type three keywords and scan ten blue links. They explain their exact budget, use case, and constraints to ChatGPT, then act on the Sponsored Unit sitting directly beneath the answer.",
     body:
-      "We engineer server-rendered crawlability, valid JSON-LD graphs, third-party review consensus, conversational ChatGPT Ads, and private Zero Data Retention RAG systems that turn AI search visibility into measurable US pipeline.",
+      "We replace legacy keyword lists with natural-language Context Hints, concentrate product feeds on your top 15–25 margin SKUs, wire OpenAI Pixel plus server-side Conversions API (CAPI) to your CRM, and pair paid placements with organic GEO.",
     imageKey: "heroStudioTable" as MediaAssetKey,
     sideNote:
-      "Every engagement runs onshore from Austin and New York. No offshore handoffs, no token markups, and no fabricated ranking guarantees.",
+      "Every account runs onshore from Austin and New York on a flat retainer. Zero media spend markup, direct client billing inside OpenAI Ads Manager, and verified holdout attribution.",
     shifts: [
       {
-        stage: "Discovery",
-        before: "Short keywords on a ten-link results page",
-        after: "Multi-sentence buyer prompts specifying budget, stack, and US compliance",
+        stage: "Targeting",
+        before: "Exact-match keyword lists and broad-match ad groups on Google",
+        after: "Ad-group Context Hints describing buyer objections, stack fit, and prompt scenarios",
       },
       {
-        stage: "Evaluation",
-        before: "Clicking five vendor blogs to compare features",
-        after: "One synthesized ChatGPT shortlist backed by third-party review consensus",
+        stage: "Creative & Feeds",
+        before: "Generic slogans and raw 10,000-SKU catalog dumps",
+        after: "16–24 char benefit headlines, 32–48 char constraint copy, and top-25 SKU use-case feeds",
       },
       {
-        stage: "Infrastructure",
-        before: "Client-side React marketing pages built only for Googlebot",
-        after: "Server-rendered spec tables, OAI-SearchBot access, JSON-LD graphs, and /llms.txt",
+        stage: "Measurement",
+        before: "Platform-claimed view-through clicks disconnected from revenue",
+        after: "OpenAI Pixel + server-side CAPI, CRM offline conversions, and geo-holdout ROAS",
       },
     ],
-    studyLinkLabel: "Read our 2026 ChatGPT Search citation field study",
-    studyLinkHref: "/blog/how-chatgpt-search-chooses-which-brands-to-cite",
+    studyLinkLabel: "Read our 2026 OpenAI Ads Manager field guide",
+    studyLinkHref: "/blog/openai-ads-manager-complete-guide-2026",
   },
   showcase: {
-    heading: "Search then and now",
+    heading: "Auctions then and now",
     paragraph:
-      "Traditional SEO competed for ten blue links on a results page where position four still captured steady clicks. In ChatGPT Search and Perplexity, retrieval collapses dozens of competing vendors into one synthesized shortlist, usually three cited names and zero runner-up traffic.",
-    leftCaption: "Legacy search results",
+      "Legacy Google Search packed ten organic links and four stacked text ads onto one crowded page, rewarding short keyword bids with ~6.4% impulse CTRs. Inside ChatGPT, a clean Sponsored Unit sits directly below one synthesized answer—lower ~0.91% native CTR, yet clickers arrive deep in the buying decision with constraints already resolved.",
+    leftCaption: "Legacy search page",
     leftSpecimen: "10",
-    rightCaption: "Synthesized AI answer",
+    rightCaption: "Sponsored unit below answer",
     rightSpecimen: "1",
   },
   parallaxScene: {
-    heading: "Built for live retrieval",
+    heading: "Paid plus organic coverage",
     caption:
-      "From server-rendered HTML and OAI-SearchBot access to VPC-isolated Zero Data Retention RAG.",
+      "OpenAI firewalls ad delivery from organic answers—so we pair Sponsored Units on Free and Go tiers with OAI-SearchBot GEO citations across paid ChatGPT seats.",
     imageKey: "parallaxCorridor" as MediaAssetKey,
   },
   process: {
-    heading: "How engagements run",
+    heading: "How campaigns launch",
     stages: [
       {
-        line: "First we audit the prompts.",
+        line: "First we map prompts.",
         detail:
-          "We run 100 real commercial queries across ChatGPT, Perplexity, and Claude and pull server logs for OAI-SearchBot.",
+          "We audit 100 real commercial buyer threads, policy exclusions, and competitor Sponsored Units before a dollar hits the auction.",
       },
       {
-        line: "Then we fix retrieval.",
+        line: "Then we wire tracking.",
         detail:
-          "We repair crawl blocks, deploy JSON-LD graphs and llms.txt, and rewrite comparison pages for clean passage extraction.",
+          "We deploy OpenAI Pixel, server-side Conversions API (CAPI), UTM taxonomy, and CRM offline conversion sync inside your account.",
       },
       {
-        line: "Next we ship systems.",
+        line: "Next we launch bids.",
         detail:
-          "Depending on scope, we launch conversational ChatGPT Ads, third-party consensus PR, or private zero-retention RAG tools.",
+          "We structure Context Hint ad groups, top-25 SKU product feeds, 50/100-char native creative, and sub-second thread landing pages.",
       },
       {
-        line: "You track live pipeline.",
+        line: "You scale real ROAS.",
         detail:
-          "Weekly share-of-voice telemetry ties every citation and workflow back to qualified demos, lower CAC, or recovered staff hours.",
+          "Weekly second-price CPC/Target CPA pacing and matched-market holdouts tie every dollar to net new checkouts or qualified demos.",
         accent: true,
       },
     ],
   },
   stats: {
     headingLine1: "Measured US",
-    headingLine2: "results",
+    headingLine2: "benchmarks",
     footnote:
-      "Figures represent documented benchmark targets and modeled client blueprints across our Austin and New York practice areas.",
+      "Figures reflect published 2026 OpenAI Ads Manager specs, early US retail cohort data, and modeled engagement blueprints across our Austin and New York practice.",
     rows: [
       {
-        whole: "42",
+        whole: "4",
         decimal: ".8",
-        caption: "percent median share-of-voice gain across commercial ChatGPT prompts at 90 days",
-      },
-      {
-        whole: "98",
-        decimal: ".4",
-        caption: "percent verified source-citation groundedness required before enterprise RAG launch",
+        caption: "x average blended ROAS across 90-day US Shopify product-feed cohorts concentrating spend on top 15–25 SKUs",
       },
       {
         whole: "14",
-        caption: "days from kickoff audit to live conversational ChatGPT Ads campaign architecture",
+        caption: "days from initial audit and OpenAI Pixel / CAPI setup to live Context Hint ad groups",
+      },
+      {
+        whole: "40",
+        caption: "to 60 percent conversion lift when rewriting catalog descriptions for buyer use cases instead of raw store copy",
       },
       {
         whole: "0",
-        caption: "bytes of client prompt data retained for OpenAI model training under ZDR setups",
+        caption: "percent agency markup on OpenAI Ads Manager spend—billed directly on your own corporate card",
       },
       {
         whole: "100",
-        caption: "percent onshore senior engineering and search leadership in Austin and New York",
+        caption: "percent onshore US media buyers, feed engineers, and attribution leads in Austin and New York",
       },
     ],
   },
@@ -147,44 +145,44 @@ export const homepageContent = {
     heading: "Common questions",
     items: [
       {
-        question: "What makes ChatGPT Agency USA different from a traditional SEO firm?",
+        question: "What makes ChatGPT Ads Agency USA different from a standard PPC agency?",
         answer:
-          "Traditional agencies optimize static keyword lists for ten blue links and rarely touch backend engineering. We combine prompt fan-out research, bot log telemetry, Next.js schema architecture, and production OpenAI engineering under one US roof.",
+          "Standard PPC shops copy-paste five-word Google Ads headlines and dump entire product catalogs into OpenAI Ads Manager. We build natural-language Context Hint clusters, rewrite top-margin SKU feeds for conversational matching, wire server-side Conversions API (CAPI), and run organic GEO alongside paid placements.",
       },
       {
-        question: "Can you guarantee a #1 ranking inside ChatGPT?",
+        question: "Does buying ChatGPT Ads influence the organic AI answer?",
         answer:
-          "No legitimate agency can. Generative answers are probabilistic and vary by user context. We track repeatable share-of-voice across 150–300 buyer prompts weekly and tie lift directly to CRM-attributed demos and revenue.",
+          "No. OpenAI maintains a strict firewall between its ad stack and core LLM reasoning—buying a Sponsored Unit never buys an organic recommendation. That is why we pair paid ChatGPT Ads (reaching Free and Go tiers) with organic GEO (earning citations across Free, Plus, Pro, and Enterprise users).",
       },
       {
-        question: "Will opening access for ChatGPT Search expose our content to model training?",
+        question: "What are real ChatGPT Ads costs, minimums, and bidding models?",
         answer:
-          "No. OpenAI separates OAI-SearchBot (live search citations) from GPTBot (training). We configure your robots.txt and CDN rules cleanly so legal keeps strict training opt-out while commercial pages remain fully citable.",
+          "OpenAI Ads Manager runs a second-price auction supporting CPM ($25–$60 typical range), CPC / Target CPC ($3–$5 standard baseline; $8–$25+ in competitive B2B SaaS, finance, and legal), and Target CPA (billed via click models). Self-serve daily minimums start at $25/day in the US, though we recommend $5,000–$15,000/month in test media for clean statistical reads.",
       },
       {
-        question: "Who owns our custom GPT code, prompt evals, and OpenAI API keys?",
+        question: "Do you take a percentage cut of our OpenAI media spend?",
         answer:
-          "You do, 100%. Every repository, evaluation dataset, and cloud deployment runs inside your own GitHub and AWS, GCP, or Azure organization, with OpenAI API usage billed directly to you at zero agency markup.",
+          "Never. We work on transparent flat monthly retainers tied to agreed account tiers. Your OpenAI Ads Manager billing stays 100% on your own payment method so our recommendations stay aligned with net contribution margin rather than inflating spend.",
       },
       {
-        question: "How fast can we see baseline visibility numbers?",
+        question: "Which ChatGPT users see ads—and what topics are excluded?",
         answer:
-          "Our standalone Visibility Audit delivers a 100-prompt citation baseline across four answer engines, a crawler log audit, and a prioritized 90-day backlog in ten business days.",
+          "Sponsored Units serve exclusively to logged-in adult users (18+) on ChatGPT Free and Go tiers. Paid tiers (Plus, Pro, Business, Enterprise, and Edu), minors under 18, temporary chats, and sensitive conversations such as personal health or politics remain strictly ad-free.",
       },
       {
-        question: "Do you work outside the United States?",
+        question: "How do you prove ChatGPT Ads drive incremental pipeline when CTR is lower than Google?",
         answer:
-          "Our core team works out of Austin and New York serving US-headquartered companies and international brands actively competing for North American enterprise and consumer demand.",
+          "Native ChatGPT CTR averages around 0.91% versus ~6.4% on legacy search, because buyers read the answer first and click only when ready to evaluate. We combine OpenAI Pixel, server-side CAPI, CRM self-reported attribution, and geo or cluster holdout tests to measure true blended ROAS and incremental demos.",
       },
     ],
   },
   cta: {
     stripImages: ["ctaTower", "ctaHallway", "blogDesk"] as MediaAssetKey[],
-    statementBefore: "Want hard numbers on what ChatGPT tells your buyers right now? ",
-    linkPhrase: "Request a ten-day visibility audit",
-    statementAfter: " and we will send back a verified prompt transcript and engineering backlog.",
-    subline1: "Claire Callahan reviews every inquiry personally within one US business day.",
-    subline2: "Austin & New York · hello@chatgptagencyusa.com",
+    statementBefore: "Want a real media plan for OpenAI Ads Manager before spending a dollar? ",
+    linkPhrase: "Request a ten-day ChatGPT Ads audit",
+    statementAfter: " and we will deliver a Context Hint matrix, CAPI spec, and 90-day bid forecast.",
+    subline1: "Claire Callahan reviews every domain and media brief personally within one US business day.",
+    subline2: "Austin & New York · hello@chatgptadsagencyusa.com",
     portraitKey: "partnerPortrait" as MediaAssetKey,
   },
 };

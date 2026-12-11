@@ -7,20 +7,21 @@ import { Button } from "@/components/ui/button";
 import { Input, Label, Textarea } from "@/components/ui/form-controls";
 
 const focusOptions = [
-  { value: "audit", label: "10-Day AI Visibility Audit ($4,500 fixed)" },
-  { value: "partner", label: "GEO & Engineering Partner ($8,500/mo)" },
-  { value: "chatgpt-seo-geo", label: "ChatGPT SEO & GEO" },
-  { value: "chatgpt-advertising", label: "ChatGPT Advertising & Paid Acquisition" },
-  { value: "custom-gpt-development", label: "Custom GPTs & Enterprise RAG" },
-  { value: "ai-workflow-automation", label: "Agentic Workflow Automation" },
-  { value: "enterprise", label: "Enterprise Fixed-Scope Pilot ($18,000+)" },
+  { value: "audit", label: "10-Day ChatGPT Ads & GEO Audit ($3,500 fixed)" },
+  { value: "partner", label: "ChatGPT Ads Growth Partner ($5,500/mo)" },
+  { value: "scale", label: "Full-Funnel Ads + GEO Scale ($10,500/mo)" },
+  { value: "chatgpt-ads-management", label: "ChatGPT Ads Management (OpenAI Ads Manager)" },
+  { value: "chatgpt-shopping-product-feeds", label: "ChatGPT Shopping & Product Feeds" },
+  { value: "chatgpt-ads-tracking-attribution", label: "OpenAI Pixel, CAPI & Attribution Setup" },
+  { value: "conversational-landing-pages", label: "Thread-Matched Landing Pages & CRO" },
+  { value: "chatgpt-ads-geo-audit", label: "Paid + Organic GEO Readiness Audit" },
 ] as const;
 
 const budgetOptions = [
-  "$4,500 – $10,000 (Audit or focused sprint)",
-  "$10,000 – $25,000 (Quarterly GEO or Pilot)",
-  "$25,000 – $75,000 (Enterprise RAG / Multi-channel)",
-  "$75,000+ (Full US organizational rollout)",
+  "$5,000 – $15,000 / mo (Initial US ChatGPT Ads test)",
+  "$15,000 – $35,000 / mo (Scaling Context Hints & Shopping Feeds)",
+  "$35,000 – $100,000 / mo (Multi-SKU & Full-Funnel Paid + GEO)",
+  "$100,000+ / mo (National US Enterprise Rollout)",
 ];
 
 type FocusValue = (typeof focusOptions)[number]["value"];
@@ -108,7 +109,7 @@ export function ContactForm() {
           Inquiry logged.
         </h2>
         <p className="type-body max-w-[46ch] text-[var(--color-slate-dark)]">
-          Claire Callahan reviews every new domain personally and replies within one US business day with initial crawler observations and available call windows.
+          Claire Callahan reviews every new domain and media brief personally and replies within one US business day with initial Context Hint observations and call windows.
         </p>
         <div className="paper-card p-5 type-small text-[var(--muted)] flex flex-col gap-1">
           <p>
@@ -207,7 +208,7 @@ export function ContactForm() {
             value={company}
             onChange={(e) => setCompany(e.target.value)}
             aria-invalid={Boolean(fieldErrors.company)}
-            placeholder="Meridian Cloud Systems"
+            placeholder="Kestrel Goods Co."
           />
           {fieldErrors.company ? (
             <p className="type-small text-[var(--color-clay-deep)]">
@@ -252,7 +253,7 @@ export function ContactForm() {
         </div>
 
         <div className="flex flex-col gap-2">
-          <Label htmlFor="contact-budget">Planned scope band</Label>
+          <Label htmlFor="contact-budget">Planned monthly OpenAI media budget</Label>
           <select
             id="contact-budget"
             value={monthlyBudget}
@@ -270,7 +271,7 @@ export function ContactForm() {
 
       <div className="flex flex-col gap-2">
         <Label htmlFor="contact-notes">
-          What prompts, pipeline targets, or internal workflows matter most?
+          What products, target CAC/ROAS, or Context Hint categories matter most?
         </Label>
         <Textarea
           id="contact-notes"
@@ -278,7 +279,7 @@ export function ContactForm() {
           value={notes}
           onChange={(e) => setNotes(e.target.value)}
           aria-invalid={Boolean(fieldErrors.notes)}
-          placeholder="Example: We rank top 5 on Google for enterprise compliance software, but ChatGPT recommends two legacy competitors instead. We want a baseline citation audit and llms.txt plan."
+          placeholder="Example: We spend $40k/mo on Meta & Google Shopping with rising CPMs. We want to launch top-20 margin SKUs inside OpenAI Ads Manager with server-side CAPI and Triple Whale attribution."
         />
         {fieldErrors.notes ? (
           <p className="type-small text-[var(--color-clay-deep)]">

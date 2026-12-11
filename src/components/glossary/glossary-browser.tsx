@@ -9,10 +9,10 @@ import { Input } from "@/components/ui/form-controls";
 
 const categories = [
   "All",
-  "AI Search & GEO",
-  "Crawlers & Schema",
-  "OpenAI Engineering",
-  "ChatGPT Ads",
+  "OpenAI Ads Manager",
+  "Creative & Feeds",
+  "Tracking & Attribution",
+  "Paid + Organic GEO",
 ] as const;
 
 export function GlossaryBrowser() {

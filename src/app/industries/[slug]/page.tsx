@@ -23,7 +23,7 @@ export async function generateMetadata({
   if (!vertical) return {};
 
   return buildMetadata({
-    title: `${vertical.name}: ChatGPT Agency USA`,
+    title: `${vertical.name}: ChatGPT Ads Playbook`,
     description: vertical.summary,
     path: `/industries/${vertical.slug}`,
     image: mediaAssets[vertical.heroImage].src,
@@ -60,7 +60,7 @@ export default async function IndustryDetailPage({
           { label: "Industries", href: "/industries" },
           { label: vertical.shortName },
         ]}
-        titleLines={[vertical.shortName, "AI playbook."]}
+        titleLines={[vertical.shortName, "ads playbook."]}
         standfirst={vertical.headline}
         metaNote={`Compliance profile: ${vertical.complianceNotes}`}
         heroImage={vertical.heroImage}
@@ -79,7 +79,7 @@ export default async function IndustryDetailPage({
             </div>
             <div className="lg:col-span-7 flex flex-col gap-4">
               <p className="font-[family-name:var(--font-editorial-sans)] text-[13px] font-semibold text-[var(--muted)]">
-                Real commercial prompt structures we track
+                Real commercial prompts &amp; Context Hint seeds we target
               </p>
               {vertical.samplePrompts.map((prompt) => (
                 <blockquote

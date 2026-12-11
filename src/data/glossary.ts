@@ -2,7 +2,7 @@ export interface GlossaryTerm {
   slug: string;
   term: string;
   acronym?: string;
-  category: "AI Search & GEO" | "Crawlers & Schema" | "OpenAI Engineering" | "ChatGPT Ads";
+  category: "OpenAI Ads Manager" | "Creative & Feeds" | "Tracking & Attribution" | "Paid + Organic GEO";
   definition: string;
   whyItMatters: string;
   relatedHref?: string;
@@ -11,215 +11,221 @@ export interface GlossaryTerm {
 
 export const glossaryTerms: GlossaryTerm[] = [
   {
+    slug: "openai-ads-manager",
+    term: "OpenAI Ads Manager",
+    category: "OpenAI Ads Manager",
+    definition:
+      "OpenAI's self-serve advertising platform allowing US and global brands to run Sponsored Units and product-feed campaigns beneath ChatGPT answers using CPM, CPC, Target CPC, and Target CPA bidding.",
+    whyItMatters:
+      "Replaced early $50k–$200k enterprise pilot minimums with accessible self-serve auctions starting at $25/day in the US, opening conversational ad inventory to mid-market D2C and B2B teams.",
+    relatedHref: "/services/chatgpt-ads-management",
+    relatedLabel: "ChatGPT Ads Management",
+  },
+  {
+    slug: "context-hints",
+    term: "Context Hints",
+    category: "OpenAI Ads Manager",
+    definition:
+      "Ad-group level natural-language descriptions of buyer scenarios, product use cases, constraints, and objections that guide OpenAI's semantic matching engine inside active ChatGPT threads—replacing legacy exact-match keyword lists.",
+    whyItMatters:
+      "Well-written Context Hints filter out low-intent student or informational queries and focus budget on high-intent commercial buying threads.",
+    relatedHref: "/blog/context-hints-vs-keywords-chatgpt-ads",
+    relatedLabel: "Context Hints vs. Keywords guide",
+  },
+  {
+    slug: "sponsored-unit",
+    term: "Sponsored Unit",
+    category: "Creative & Feeds",
+    definition:
+      "ChatGPT's native text-and-image ad card rendered cleanly beneath an AI-generated response with an explicit 'Sponsored' label, capped at 50-character headlines and 100-character descriptions.",
+    whyItMatters:
+      "Strictly separated from the organic AI response—meaning concise 16–24 character benefit leads and crisp constraint proof carry the entire click decision.",
+    relatedHref: "/blog/chatgpt-ad-creative-specs-and-copy-math",
+    relatedLabel: "Sponsored Unit copy math",
+  },
+  {
+    slug: "second-price-auction",
+    term: "Second-Price Auction",
+    category: "OpenAI Ads Manager",
+    definition:
+      "The bidding mechanism behind OpenAI Ads Manager where the winning advertiser pays only slightly more than the next-highest competing bid adjusted for conversational relevance.",
+    whyItMatters:
+      "Strong Context Hint relevance and higher engagement rates let disciplined brands win placements below bloated competitor ceiling bids.",
+    relatedHref: "/blog/openai-ads-manager-complete-guide-2026",
+    relatedLabel: "2026 OpenAI Ads guide",
+  },
+  {
+    slug: "target-cpc-and-target-cpa",
+    term: "Target CPC & Target CPA",
+    category: "OpenAI Ads Manager",
+    definition:
+      "Automated bidding strategies inside OpenAI Ads Manager that dynamically pace bids toward an average cost-per-click or cost-per-acquisition goal. Conversion-optimized Target CPA campaigns still bill via clicks under the hood.",
+    whyItMatters:
+      "Automated Target CPA only works when backed by clean, high-volume OpenAI Pixel and server-side CAPI conversion events.",
+    relatedHref: "/services/chatgpt-ads-management",
+    relatedLabel: "ChatGPT Ads Management",
+  },
+  {
+    slug: "free-and-go-inventory",
+    term: "Free & Go Ad Inventory",
+    category: "OpenAI Ads Manager",
+    definition:
+      "The eligible logged-in adult (18+) ChatGPT user tiers where Sponsored Units and product feeds deliver. Paid subscriptions (Plus, Pro, Business, Enterprise, and Edu) remain strictly ad-free.",
+    whyItMatters:
+      "B2B brands must pair Free/Go paid ads with organic GEO so they do not miss executive buyers sitting on ad-free Plus or Enterprise seats.",
+    relatedHref: "/blog/paid-ads-vs-organic-geo-chatgpt-budget-split",
+    relatedLabel: "Paid vs. Organic budget split",
+  },
+  {
+    slug: "sponsored-organic-firewall",
+    term: "Sponsored-Organic Firewall",
+    category: "Paid + Organic GEO",
+    definition:
+      "OpenAI's strict architectural boundary ensuring that paid ad spend and Sponsored Unit bids never influence or bias the core LLM's organic text answer.",
+    whyItMatters:
+      "You cannot buy an organic ChatGPT recommendation through Ads Manager. Owning the full screen requires running Paid Ads alongside technical Organic GEO.",
+    relatedHref: "/services/chatgpt-ads-geo-audit",
+    relatedLabel: "Ads & GEO Readiness Audit",
+  },
+  {
+    slug: "policy-exclusion-guardrails",
+    term: "Policy Exclusion Guardrails",
+    category: "OpenAI Ads Manager",
+    definition:
+      "OpenAI's delivery blocks prohibiting Sponsored Units from rendering inside sensitive conversation topics (such as personal or mental health and politics), temporary chats, or accounts under age 18.",
+    whyItMatters:
+      "Healthcare, legal, and financial marketers must structure compliant commercial Context Hints and rely on organic GEO where ad placements are restricted.",
+    relatedHref: "/blog/chatgpt-ads-policy-compliance-sensitive-verticals",
+    relatedLabel: "Policy & exclusions guide",
+  },
+  {
+    slug: "product-feed-concentration",
+    term: "SKU Feed Concentration (Top 15–25)",
+    category: "Creative & Feeds",
+    definition:
+      "Restricting initial ChatGPT Shopping feed campaigns to your 15–25 highest-margin, strongest-review SKUs rather than syncing an entire multi-thousand-item e-commerce catalog.",
+    whyItMatters:
+      "Concentrating spend gives OpenAI's bidding model enough conversion events per SKU to exit learning quickly and lift blended ROAS.",
+    relatedHref: "/services/chatgpt-shopping-product-feeds",
+    relatedLabel: "Shopping & Product Feeds",
+  },
+  {
+    slug: "use-case-feed-rewriting",
+    term: "Use-Case Feed Rewriting",
+    category: "Creative & Feeds",
+    definition:
+      "Building a supplemental product feed that rewrites standard Shopify or Google Merchant titles and descriptions around concrete buyer problems, fit constraints, and comparisons.",
+    whyItMatters:
+      "Early US retail cohorts show 40–60% conversion lifts when feed copy matches conversational prompts instead of generic store boilerplate.",
+    relatedHref: "/blog/chatgpt-shopping-product-feeds-playbook",
+    relatedLabel: "Product Feeds playbook",
+  },
+  {
+    slug: "thread-matched-landing-page",
+    term: "Thread-Matched Landing Page",
+    category: "Creative & Feeds",
+    definition:
+      "A fast-loading (<1.0s mobile LCP) destination page tailored to a specific Context Hint ad group that immediately confirms the exact specs, price floor, and proof the user just discussed in ChatGPT.",
+    whyItMatters:
+      "Sending deep-funnel conversational clicks to a slow generic homepage destroys message continuity and doubles bounce rates.",
+    relatedHref: "/services/conversational-landing-pages",
+    relatedLabel: "Thread-Matched Landing Pages",
+  },
+  {
+    slug: "native-conversational-ctr",
+    term: "Native Conversational CTR",
+    acronym: "CTR",
+    category: "Tracking & Attribution",
+    definition:
+      "The percentage of Sponsored Unit impressions that generate valid user clicks inside ChatGPT—typically averaging around 0.91%, noticeably lower than legacy Google Search (~6.4%).",
+    whyItMatters:
+      "Low CTR inside ChatGPT is normal rather than a creative failure: users read the AI answer first and click only when seriously ready to compare or purchase.",
+    relatedHref: "/blog/openai-pixel-capi-incrementality-attribution",
+    relatedLabel: "CAPI & Attribution guide",
+  },
+  {
+    slug: "openai-pixel",
+    term: "OpenAI Pixel",
+    category: "Tracking & Attribution",
+    definition:
+      "OpenAI's client-side browser tracking tag installed on advertiser domains to measure page views, lead submissions, add-to-carts, and completed checkouts originating from ChatGPT Ads.",
+    whyItMatters:
+      "Provides baseline event tracking, though it should always be paired with server-side CAPI to recover signal lost to Safari ITP and ad blockers.",
+    relatedHref: "/services/chatgpt-ads-tracking-attribution",
+    relatedLabel: "Pixel, CAPI & Attribution",
+  },
+  {
+    slug: "openai-conversions-api",
+    term: "OpenAI Conversions API",
+    acronym: "CAPI",
+    category: "Tracking & Attribution",
+    definition:
+      "A direct server-to-server event endpoint transmitting deduplicated checkout, SQL, Demo Held, and Closed-Won conversions from your backend or CRM straight into OpenAI Ads Manager.",
+    whyItMatters:
+      "Feeds verified revenue and B2B pipeline quality back into Target CPA bidding while surviving browser cookie restrictions.",
+    relatedHref: "/blog/openai-pixel-capi-incrementality-attribution",
+    relatedLabel: "Read CAPI architecture guide",
+  },
+  {
+    slug: "incrementality-holdout",
+    term: "Matched-Market Holdout Test",
+    category: "Tracking & Attribution",
+    definition:
+      "An experiment withholding ChatGPT Ads from a randomized set of US metros or prompt clusters for 30–45 days to quantify net-new lift above organic search and direct return traffic.",
+    whyItMatters:
+      "Separates genuine incremental revenue from platform attribution claiming credit for branded buyers who would have converted anyway.",
+    relatedHref: "/services/chatgpt-ads-tracking-attribution",
+    relatedLabel: "Measurement & Holdout service",
+  },
+  {
+    slug: "blended-roas",
+    term: "Blended ROAS & Multi-Touch Lift",
+    acronym: "ROAS",
+    category: "Tracking & Attribution",
+    definition:
+      "Total attributed revenue—including immediate clicks plus delayed direct or branded search returns verified via holdout or multi-touch analytics—divided by direct OpenAI media spend.",
+    whyItMatters:
+      "Because conversational discovery often finishes on desktop hours later, last-click GA4 alone routinely understates true ChatGPT Ads return.",
+  },
+  {
     slug: "generative-engine-optimization",
     term: "Generative Engine Optimization",
     acronym: "GEO",
-    category: "AI Search & GEO",
+    category: "Paid + Organic GEO",
     definition:
-      "The practice of structuring technical web infrastructure, entity markup, original editorial content, and third-party brand mentions so AI answer engines (ChatGPT Search, Perplexity, Claude, Gemini) cite and recommend your company.",
+      "Engineering technical crawlability, JSON-LD entity graphs, extractable spec tables, and third-party review consensus so ChatGPT Search cites your brand organically inside answers.",
     whyItMatters:
-      "Traditional SEO optimizes for ten blue links; GEO optimizes for inclusion inside the single synthesized answer buyers increasingly trust before visiting any website.",
-    relatedHref: "/services/chatgpt-seo-geo",
-    relatedLabel: "ChatGPT SEO & GEO service",
-  },
-  {
-    slug: "answer-engine-optimization",
-    term: "Answer Engine Optimization",
-    acronym: "AEO",
-    category: "AI Search & GEO",
-    definition:
-      "A closely related discipline to GEO focused on formatting direct, unambiguous answers (definitions, comparison tables, FAQ blocks, and statistics) so conversational models can extract and quote them cleanly.",
-    whyItMatters:
-      "Answer engines favor passages that state concrete facts in the opening two sentences instead of burying answers under 900 words of filler.",
-    relatedHref: "/blog/geo-vs-traditional-seo-playbook-us-brands",
-    relatedLabel: "Read GEO vs. SEO guide",
+      "The essential organic partner to ChatGPT Ads—capturing ad-free Plus, Pro, and Enterprise users while reinforcing credibility right above your Sponsored Unit.",
+    relatedHref: "/services/chatgpt-ads-geo-audit",
+    relatedLabel: "Ads & GEO Readiness Audit",
   },
   {
     slug: "prompt-fan-out",
     term: "Prompt Fan-Out",
-    category: "AI Search & GEO",
+    category: "Paid + Organic GEO",
     definition:
-      "The set of synthetic sub-queries an AI search system generates behind the scenes from a single user prompt to gather pricing, reviews, comparisons, and compliance specs before composing its final answer.",
+      "The hidden sub-queries ChatGPT generates from a single buyer prompt to check pricing, compliance, alternatives, and reviews before composing its answer and selecting ad context.",
     whyItMatters:
-      "A buyer asking one question in ChatGPT may trigger six hidden searches. Covering those sub-queries explicitly is how smaller brands beat giant incumbents.",
-    relatedHref: "/blog/prompt-fan-out-research-framework",
-    relatedLabel: "Prompt Fan-Out framework",
+      "Mapping fan-out branches uncovers both high-converting Context Hints for paid ad groups and content gaps for organic GEO.",
   },
   {
-    slug: "oai-searchbot",
-    term: "OAI-SearchBot",
-    category: "Crawlers & Schema",
+    slug: "oai-searchbot-vs-gptbot",
+    term: "OAI-SearchBot vs. GPTBot",
+    category: "Paid + Organic GEO",
     definition:
-      "OpenAI's dedicated web crawler responsible for indexing pages to surface links, product facts, and citations inside ChatGPT Search. It is distinct from OpenAI's training crawler (GPTBot).",
+      "OpenAI's separate web crawlers: OAI-SearchBot indexes live pages for ChatGPT Search citations and ad landing verification, while GPTBot collects public text for model training.",
     whyItMatters:
-      "Blocking OAI-SearchBot in robots.txt or behind strict Cloudflare bot rules removes your live site from ChatGPT Search citations even if your Google rankings stay strong.",
-    relatedHref: "/blog/llms-txt-and-gptbot-technical-guide",
-    relatedLabel: "Read crawler configuration guide",
-  },
-  {
-    slug: "gptbot",
-    term: "GPTBot",
-    category: "Crawlers & Schema",
-    definition:
-      "OpenAI's web crawler used to collect public web text that may be used to train future foundation models. Publishers can allow or disallow GPTBot independently of OAI-SearchBot.",
-    whyItMatters:
-      "Knowing the difference between GPTBot and OAI-SearchBot lets legal teams opt out of model training without accidentally blinding ChatGPT Search to their pricing and product pages.",
-    relatedHref: "/blog/llms-txt-and-gptbot-technical-guide",
-    relatedLabel: "Crawler policy breakdown",
+      "Keeping OAI-SearchBot and ChatGPT-User allowed while toggling GPTBot independently preserves live organic visibility and ad review health.",
   },
   {
     slug: "llms-txt",
-    term: "llms.txt",
-    category: "Crawlers & Schema",
+    term: "llms.txt Manifest",
+    category: "Paid + Organic GEO",
     definition:
-      "A plain-markdown manifest hosted at /llms.txt on your root domain that presents a curated, noise-free map of your canonical documentation, pricing, services, and research pages for AI systems and coding agents.",
+      "A clean root markdown index at /llms.txt listing canonical product, pricing, feed, policy, and research URLs in plain text for AI search crawlers and retrieval tools.",
     whyItMatters:
-      "While not a magic ranking switch, llms.txt removes navigation chrome and gives retrieval pipelines an authoritative map of your most important canonical pages.",
+      "Eliminates navigation noise so AI systems resolve your brand facts, pricing, and offers accurately across both organic search and paid landing audits.",
     relatedHref: "/llms.txt",
     relatedLabel: "Inspect our live /llms.txt",
-  },
-  {
-    slug: "share-of-model",
-    term: "Share of Model / Citation Share",
-    acronym: "SOV",
-    category: "AI Search & GEO",
-    definition:
-      "The percentage of repeated commercial buyer prompt runs in which an AI engine mentions, recommends, or links to your brand compared against named category competitors.",
-    whyItMatters:
-      "Because LLM outputs are probabilistic, a single manual screenshot proves nothing. Weekly multi-run share-of-model testing gives executives a reliable trendline.",
-    relatedHref: "/services/ai-visibility-audit",
-    relatedLabel: "AI Visibility Audit",
-  },
-  {
-    slug: "entity-consolidation",
-    term: "Entity Consolidation",
-    category: "Crawlers & Schema",
-    definition:
-      "Aligning your organization's legal name, offices, products, pricing, leadership credentials, and sameAs links across your site's JSON-LD graph and authoritative third-party databases.",
-    whyItMatters:
-      "Ambiguous or contradictory brand facts across G2, LinkedIn, press releases, and your own site reduce model confidence and cause wrong recommendations.",
-  },
-  {
-    slug: "third-party-consensus",
-    term: "Third-Party Consensus",
-    category: "AI Search & GEO",
-    definition:
-      "Corroboration of your brand's claims across independent external sources (trade press, analyst directories, software review sites, developer forums, and partner ecosystems) that LLMs weight heavily during synthesis.",
-    whyItMatters:
-      "Self-authored marketing copy rarely persuades an answer engine on its own. Models trust claims echoed consistently across independent domains.",
-    relatedHref: "/blog/how-chatgpt-search-chooses-which-brands-to-cite",
-    relatedLabel: "Read our 2026 citation study",
-  },
-  {
-    slug: "retrieval-augmented-generation",
-    term: "Retrieval-Augmented Generation",
-    acronym: "RAG",
-    category: "OpenAI Engineering",
-    definition:
-      "An architecture that fetches relevant, permission-checked passages from your private documents or live databases at query time and injects them into the LLM prompt so answers stay current and citable.",
-    whyItMatters:
-      "RAG solves 85%+ of enterprise knowledge tasks faster, cheaper, and with far fewer hallucinations than custom model fine-tuning.",
-    relatedHref: "/blog/rag-vs-fine-tuning-enterprise-openai-guide",
-    relatedLabel: "RAG vs. Fine-Tuning math",
-  },
-  {
-    slug: "hybrid-retrieval",
-    term: "Hybrid Retrieval (Vector + BM25)",
-    category: "OpenAI Engineering",
-    definition:
-      "Combining dense semantic vector search with traditional lexical keyword matching (BM25) and cross-encoder reranking before handing passages to an LLM.",
-    whyItMatters:
-      "Pure vector search routinely misses exact SKU numbers, legal statute codes, and acronyms. Hybrid retrieval catches both conceptual intent and exact identifiers.",
-    relatedHref: "/services/custom-gpt-development",
-    relatedLabel: "Custom GPT & RAG service",
-  },
-  {
-    slug: "zero-data-retention",
-    term: "Zero Data Retention",
-    acronym: "ZDR",
-    category: "OpenAI Engineering",
-    definition:
-      "An enterprise API policy under which OpenAI does not log, store, or retain prompt inputs or model completions beyond the transient memory required to return the response.",
-    whyItMatters:
-      "Required by most US legal, healthcare, and financial security teams before allowing client or patient-adjacent workflows onto hosted foundation models.",
-    relatedHref: "/blog/zero-data-retention-openai-enterprise-security",
-    relatedLabel: "Read ZDR security checklist",
-  },
-  {
-    slug: "golden-evaluation-suite",
-    term: "Golden Evaluation Suite (Evals)",
-    category: "OpenAI Engineering",
-    definition:
-      "A version-controlled test set of real domain questions paired with expert-verified reference answers and refusal cases used to score prompt, retrieval, or model updates automatically.",
-    whyItMatters:
-      "Without automated evals, a prompt tweak that fixes one edge case quietly breaks ten others in production.",
-  },
-  {
-    slug: "openai-business-agent",
-    term: "OpenAI Business Agent",
-    category: "OpenAI Engineering",
-    definition:
-      "A verified, structured AI endpoint operated by a business inside or connected to ChatGPT that answers customer questions using live inventory, pricing, policy, and booking APIs.",
-    whyItMatters:
-      "Moves brands from passive web mentions to direct conversational transactions inside the user's active thread.",
-  },
-  {
-    slug: "conversational-ad-cluster",
-    term: "Conversational Ad Cluster",
-    category: "ChatGPT Ads",
-    definition:
-      "A paid placement group organized around multi-turn buyer troubleshooting problems and constraint sets rather than short two-word legacy search keywords.",
-    whyItMatters:
-      "Matching ad copy to the exact constraint inside the chat thread drives substantially higher conversion rates than recycled Google Ads headlines.",
-    relatedHref: "/services/chatgpt-advertising",
-    relatedLabel: "ChatGPT Advertising service",
-  },
-  {
-    slug: "incrementality-holdout",
-    term: "Incrementality Holdout Test",
-    category: "ChatGPT Ads",
-    definition:
-      "An experimental design withholding paid placements from a randomized subset of regions or prompt clusters to measure how many conversions would have happened organically without ad spend.",
-    whyItMatters:
-      "Separates genuine net-new revenue from ad platforms taking credit for branded customers who were already going to buy.",
-  },
-  {
-    slug: "json-ld-graph",
-    term: "JSON-LD @graph",
-    category: "Crawlers & Schema",
-    definition:
-      "A linked structured-data payload connecting multiple Schema.org entities on one page (for example, Organization, Person author, BlogPosting, and FAQPage) through stable @id references.",
-    whyItMatters:
-      "Eliminates conflicting disconnected snippets and helps both Google and generative answer crawlers connect content directly to verified authors and brand entities.",
-  },
-  {
-    slug: "human-in-the-loop",
-    term: "Human-in-the-Loop Gate",
-    acronym: "HITL",
-    category: "OpenAI Engineering",
-    definition:
-      "An explicit approval checkpoint inside an agentic workflow where a qualified staff member reviews, edits, or approves high-impact actions before external emails, CRM updates, or payments execute.",
-    whyItMatters:
-      "Delivers 70–85% of the labor savings of full autonomy while keeping brand reputation and compliance risk near zero.",
-    relatedHref: "/services/ai-workflow-automation",
-    relatedLabel: "Workflow Automation service",
-  },
-  {
-    slug: "structured-outputs",
-    term: "Schema-Constrained Structured Outputs",
-    category: "OpenAI Engineering",
-    definition:
-      "Constraining an OpenAI API response to conform strictly to a supplied JSON Schema / Zod contract so downstream code never crashes on malformed markdown or unexpected keys.",
-    whyItMatters:
-      "Turns probabilistic text generation into reliable software components suitable for CRM syncs, billing pipelines, and UI rendering.",
-  },
-  {
-    slug: "citation-velocity",
-    term: "Citation Velocity",
-    category: "AI Search & GEO",
-    definition:
-      "The rate at which a brand gains or loses recommendation slots across tracked buyer prompts following technical crawl fixes, editorial releases, or competitor updates.",
-    whyItMatters:
-      "Tracks early momentum inside weeks 2–6 before quarterly pipeline reports finish closing.",
   },
 ];

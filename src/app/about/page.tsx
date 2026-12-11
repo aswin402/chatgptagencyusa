@@ -8,33 +8,33 @@ import { ParallaxPhoto } from "@/components/motion/primitives";
 import { Button } from "@/components/ui/button";
 
 export const metadata = buildMetadata({
-  title: "About: Austin & New York ChatGPT Engineers & GEO Architects",
+  title: "About: Austin & New York ChatGPT Ads Buyers & CAPI Engineers",
   description:
-    "Meet the onshore US search architects and OpenAI systems engineers behind ChatGPT Agency USA in Austin, TX and New York, NY.",
+    "Meet the onshore US paid AI media buyers, shopping feed architects, and attribution engineers behind ChatGPT Ads Agency USA in Austin, TX and New York, NY.",
   path: "/about",
   image: "/images/plate-retrieval-corridor.jpg",
 });
 
 const agencyPrinciples = [
   {
-    title: "Measure probabilities, never cherry-picked prompts",
+    title: "Optimize for verified revenue, never vanity CTR",
     detail:
-      "A single favorable ChatGPT screenshot is meaningless. We score repeatable commercial prompt sets weekly and tie citations directly to CRM pipeline.",
+      "Native ChatGPT Ads CTR (~0.91%) behaves nothing like Google Search. We wire OpenAI Pixel + CAPI to Shopify or HubSpot and validate incremental ROAS via matched-market holdouts.",
   },
   {
-    title: "Ship production code, not 60-page PDF decks",
+    title: "Build Context Hints & feeds, not keyword spreadsheets",
     detail:
-      "Recommendations buried in slide decks die in backlog triage. Our engineers open clean pull requests for schema, SSR pages, llms.txt, and RAG services.",
+      "Recycled Google keyword lists and 10,000-SKU catalog dumps waste OpenAI auction spend. We craft conversational Context Hints and top-25 margin SKU use-case feeds.",
   },
   {
     title: "Stay strictly onshore and senior-led",
     detail:
-      "The people scoping your audit in Austin or New York are the people reviewing your server logs, writing your field studies, and shipping your code.",
+      "The Austin and New York partners scoping your audit are the people tuning your bids, writing your CAPI pipelines, and reviewing weekly contribution margin.",
   },
   {
-    title: "Keep client infrastructure completely independent",
+    title: "Zero media markup and 100% client ownership",
     detail:
-      "You own your GitHub repositories, prompt datasets, OpenAI organization keys, and ad accounts. Zero lock-in and zero pass-through token markups.",
+      "Your OpenAI Ads Manager account runs directly on your own US card on a flat agency retainer—you keep every pixel, feed, landing page, and auction dataset.",
   },
 ];
 
@@ -50,9 +50,9 @@ export default function AboutPage() {
 
       <EditorialPageHeader
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "About" }]}
-        titleLines={["Austin & New York.", "Engineers first."]}
-        standfirst="We founded ChatGPT Agency USA to replace recycled SEO hype and fragile AI demos with disciplined search architecture and auditable OpenAI software."
-        metaNote="Independent US agency founded in 2024. Not affiliated with or endorsed by OpenAI."
+        titleLines={["Austin & New York.", "Buyers & engineers."]}
+        standfirst="We founded ChatGPT Ads Agency USA to replace percentage-of-spend PPC markups and keyword guesswork with disciplined OpenAI Ads Manager execution and server-side attribution."
+        metaNote="Independent US advertising agency founded in 2024. Not affiliated with or endorsed by OpenAI."
         heroImage="heroStrategyRoom"
       />
 
@@ -88,7 +88,7 @@ export default function AboutPage() {
             </div>
             <div className="lg:col-span-7">
               <p className="type-body text-[var(--muted)] max-w-[52ch]">
-                Every client engagement is led directly by one of our four principals across technical GEO, OpenAI engineering, conversational acquisition, and search infrastructure.
+                Every client account is led directly by our four partners across Context Hint strategy, OpenAI Ads Manager media buying, CAPI/feed engineering, and holdout experimentation.
               </p>
             </div>
           </div>
@@ -152,11 +152,11 @@ export default function AboutPage() {
                 Work with our team
               </h2>
               <p className="type-body max-w-[38ch] text-[var(--color-slate-dark)]">
-                Start with a 10-day visibility audit or schedule a direct engineering scoping call.
+                Start with a 10-day ChatGPT Ads &amp; GEO audit or schedule a direct media scoping call.
               </p>
               <div className="pt-2">
                 <Button asChild variant="default" size="lg">
-                  <Link href="/contact">Book an audit</Link>
+                  <Link href="/contact">Book an ads audit</Link>
                 </Button>
               </div>
             </div>

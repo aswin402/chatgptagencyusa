@@ -8,7 +8,7 @@ import { caseStudies, type CaseStudy } from "@/data/work";
 import { cn } from "@/lib/utils";
 import { ParallaxPhoto, RevealBlock } from "@/components/motion/primitives";
 
-const filters = ["All", "GEO & Search", "ChatGPT Ads", "Enterprise RAG"] as const;
+const filters = ["All", "ChatGPT Ads", "Shopping Feeds", "Paid + GEO"] as const;
 type FilterOption = (typeof filters)[number];
 
 export function WorkStripsSection() {
@@ -34,7 +34,7 @@ export function WorkStripsSection() {
               Selected blueprints
             </h2>
             <p className="type-body text-[var(--muted)]">
-              Modeled US engagement blueprints documenting our retrieval architecture, OpenAI stack, and measurement rigor.
+              Modeled US engagement blueprints documenting our Context Hint architecture, shopping feeds, CAPI tracking, and ROAS math.
             </p>
           </div>
 

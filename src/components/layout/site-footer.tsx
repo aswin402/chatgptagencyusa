@@ -16,13 +16,13 @@ export function SiteFooter() {
               {siteConfig.wordmark}
             </Link>
             <p className="font-[family-name:var(--font-editorial-serif)] text-[18px] leading-[1.45] text-[var(--color-cloud-medium)]">
-              Independent US search architecture and OpenAI engineering studio in Austin and New York.
+              Independent US ChatGPT advertising, Context Hint media buying, and CAPI attribution studio in Austin and New York.
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
             <Button asChild variant="outlinedDark" size="sm">
-              <Link href="/tools">Run readiness grader</Link>
+              <Link href="/tools">Run ads grader</Link>
             </Button>
             <Button asChild variant="ivory" size="sm">
               <Link href={siteConfig.primaryAction.href}>

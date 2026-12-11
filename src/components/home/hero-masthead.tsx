@@ -62,7 +62,7 @@ export function HeroMasthead() {
   return (
     <section
       ref={heroRef}
-      aria-label="ChatGPT Agency USA introduction"
+      aria-label="ChatGPT Ads Agency USA introduction"
       className="w-full bg-[var(--color-ivory-medium)] pt-16 sm:pt-24 lg:pt-28 pb-16 md:pb-24"
     >
       <div className="editorial-frame flex flex-col gap-14 md:gap-20">
@@ -76,19 +76,19 @@ export function HeroMasthead() {
             transition={{ duration: 0.8, ease: EXPO_OUT }}
           >
             <h1 className="type-heading-sans text-[var(--color-slate-dark)]">
-              Win{" "}
+              Scale{" "}
               <Link
-                href="/services/chatgpt-seo-geo"
+                href="/services/chatgpt-ads-management"
                 className="inline-print-link"
               >
-                ChatGPT citations
+                ChatGPT Ads
               </Link>{" "}
               &amp;{" "}
               <Link
-                href="/services/custom-gpt-development"
+                href="/services/chatgpt-shopping-product-feeds"
                 className="inline-print-link"
               >
-                private AI
+                shopping feeds
               </Link>
               .
             </h1>
@@ -132,22 +132,22 @@ export function HeroMasthead() {
         >
           <div className="lg:col-span-6 flex flex-col items-start gap-6">
             <h2 className="type-display-serif text-[var(--color-slate-dark)]">
-              One answer replaces ten links.
+              Context Hints replace keywords.
             </h2>
             <p className="type-body text-[var(--color-slate-dark)] max-w-[44ch]">
-              Our 2026 Austin &amp; New York field study documents how OAI-SearchBot crawl hygiene, JSON-LD entity precision, and third-party consensus decide which three vendors ChatGPT names.
+              Our 2026 OpenAI Ads Manager field guide breaks down second-price CPC and CPM auctions, 16–24 character Sponsored Units, top-25 SKU shopping feeds, and CAPI attribution.
             </p>
             <div className="flex flex-wrap items-center gap-6 pt-2">
               <Button asChild variant="ivory" size="default" data-cursor="Read">
-                <Link href="/blog/how-chatgpt-search-chooses-which-brands-to-cite">
-                  Read field study
+                <Link href="/blog/openai-ads-manager-complete-guide-2026">
+                  Read 2026 guide
                 </Link>
               </Button>
               <Link
                 href="/work"
                 className="inline-print-link font-[family-name:var(--font-editorial-sans)] text-[14px] font-medium text-[var(--color-slate-dark)]"
               >
-                View engagement blueprints
+                View ROAS blueprints
               </Link>
             </div>
           </div>

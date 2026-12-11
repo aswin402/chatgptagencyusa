@@ -8,48 +8,47 @@ import { Slider } from "@/components/ui/interactive";
 import { Button } from "@/components/ui/button";
 
 export function RoiCalculator() {
-  const [weeklyManualHours, setWeeklyManualHours] = React.useState(
-    roiDefaults.weeklyManualHours
+  const [monthlyMediaSpend, setMonthlyMediaSpend] = React.useState(
+    roiDefaults.monthlyMediaSpend
   );
-  const [hourlyRate, setHourlyRate] = React.useState(
-    roiDefaults.blendedHourlyRate
+  const [averageCpc, setAverageCpc] = React.useState(roiDefaults.averageCpc);
+  const [conversionRate, setConversionRate] = React.useState(
+    roiDefaults.conversionRatePercent
   );
-  const [automationPercent, setAutomationPercent] = React.useState(
-    roiDefaults.automationCoveragePercent
+  const [orderOrDealValue, setOrderOrDealValue] = React.useState(
+    roiDefaults.averageOrderOrDealValue
   );
-  const [monthlyLeads, setMonthlyLeads] = React.useState(
-    roiDefaults.monthlyInboundLeads
+  const [closeRate, setCloseRate] = React.useState(
+    roiDefaults.closeRatePercent
   );
-  const [avgDealValue, setAvgDealValue] = React.useState(
-    roiDefaults.averageDealValue
-  );
-  const [citationLiftPercent, setCitationLiftPercent] = React.useState(
-    roiDefaults.aiCitationLeadLiftPercent
+  const [agencyRetainer, setAgencyRetainer] = React.useState(
+    roiDefaults.agencyRetainer
   );
 
-  const weeklyHoursSaved = Math.round(
-    weeklyManualHours * (automationPercent / 100)
+  const monthlyClicks = Math.round(monthlyMediaSpend / averageCpc);
+  const monthlyConversions = Math.round(
+    monthlyClicks * (conversionRate / 100)
   );
-  const quarterlyHoursSaved = weeklyHoursSaved * 13;
-  const annualLaborValue = weeklyHoursSaved * 50 * hourlyRate;
-
-  const extraMonthlyLeads = monthlyLeads * (citationLiftPercent / 100);
-  const annualIncrementalRevenue = Math.round(
-    extraMonthlyLeads * 12 * (roiDefaults.closeRatePercent / 100) * avgDealValue
+  const closedCustomers = Math.max(
+    1,
+    Math.round(monthlyConversions * (closeRate / 100))
   );
-
-  const totalAnnualImpact = annualLaborValue + annualIncrementalRevenue;
-  const paybackWeeks =
-    weeklyHoursSaved * hourlyRate > 0
-      ? Math.max(
-          2,
-          Math.round(
-            (roiDefaults.pilotInvestment /
-              (weeklyHoursSaved * hourlyRate + annualIncrementalRevenue / 50)) *
-              10
-          ) / 10
-        )
-      : 12;
+  const monthlyRevenue = Math.round(
+    monthlyClicks *
+      (conversionRate / 100) *
+      (closeRate / 100) *
+      orderOrDealValue
+  );
+  const mediaRoas =
+    monthlyMediaSpend > 0
+      ? Math.round((monthlyRevenue / monthlyMediaSpend) * 10) / 10
+      : 0;
+  const totalMonthlyCost = monthlyMediaSpend + agencyRetainer;
+  const blendedRoas =
+    totalMonthlyCost > 0
+      ? Math.round((monthlyRevenue / totalMonthlyCost) * 10) / 10
+      : 0;
+  const blendedCac = Math.round(totalMonthlyCost / closedCustomers);
 
   return (
     <div className="paper-card-oat p-6 sm:p-8 lg:p-10">
@@ -57,10 +56,10 @@ export function RoiCalculator() {
         <div className="lg:col-span-7 flex flex-col gap-7">
           <div className="flex flex-col gap-2">
             <h2 className="type-subheading-sans text-[var(--color-slate-dark)]">
-              ChatGPT Automation &amp; GEO Pipeline Estimator
+              ChatGPT Ads ROAS &amp; Blended CAC Modeler
             </h2>
             <p className="type-body text-[var(--muted)] max-w-[54ch]">
-              Adjust weekly manual queue hours and inbound pipeline assumptions to model recovered capacity and incremental AI-search revenue against a standard ${formatCompactNumber(roiDefaults.pilotInvestment)} US pilot.
+              Model monthly direct OpenAI Ads Manager spend, realistic US vertical CPCs ($3–$25), conversion rate, and flat agency retainer economics with zero media spend markup.
             </p>
           </div>
 
@@ -68,132 +67,132 @@ export function RoiCalculator() {
             <div className="paper-card p-5 flex flex-col gap-2">
               <div className="flex items-baseline justify-between gap-2 type-small">
                 <span className="font-medium text-[var(--color-slate-dark)]">
-                  Weekly manual hours
+                  Direct monthly OpenAI spend
                 </span>
                 <span className="tabular-nums font-semibold text-[var(--color-slate-dark)]">
-                  {weeklyManualHours} hrs
+                  {formatCurrency(monthlyMediaSpend)}
                 </span>
               </div>
               <Slider
-                value={[weeklyManualHours]}
+                value={[monthlyMediaSpend]}
+                min={3000}
+                max={100000}
+                step={1000}
+                onValueChange={([v]) => setMonthlyMediaSpend(v)}
+                aria-label="Direct monthly OpenAI Ads media spend"
+              />
+              <span className="type-small text-[var(--muted)]">
+                Paid directly to OpenAI Ads Manager ($25/day US floor)
+              </span>
+            </div>
+
+            <div className="paper-card p-5 flex flex-col gap-2">
+              <div className="flex items-baseline justify-between gap-2 type-small">
+                <span className="font-medium text-[var(--color-slate-dark)]">
+                  Target average CPC
+                </span>
+                <span className="tabular-nums font-semibold text-[var(--color-slate-dark)]">
+                  ${averageCpc.toFixed(2)}
+                </span>
+              </div>
+              <Slider
+                value={[averageCpc]}
+                min={2.5}
+                max={25}
+                step={0.5}
+                onValueChange={([v]) => setAverageCpc(v)}
+                aria-label="Target average cost per click"
+              />
+              <span className="type-small text-[var(--muted)]">
+                $3–$5 consumer baseline; $8–$25+ B2B SaaS &amp; finance
+              </span>
+            </div>
+
+            <div className="paper-card p-5 flex flex-col gap-2">
+              <div className="flex items-baseline justify-between gap-2 type-small">
+                <span className="font-medium text-[var(--color-slate-dark)]">
+                  Landing conversion rate
+                </span>
+                <span className="tabular-nums font-semibold text-[var(--color-slate-dark)]">
+                  {conversionRate.toFixed(1)}%
+                </span>
+              </div>
+              <Slider
+                value={[conversionRate]}
+                min={2}
+                max={14}
+                step={0.2}
+                onValueChange={([v]) => setConversionRate(v)}
+                aria-label="Landing page conversion rate"
+              />
+              <span className="type-small text-[var(--muted)]">
+                Benchmarks range 3.2%–9.8% on thread-matched pages
+              </span>
+            </div>
+
+            <div className="paper-card p-5 flex flex-col gap-2">
+              <div className="flex items-baseline justify-between gap-2 type-small">
+                <span className="font-medium text-[var(--color-slate-dark)]">
+                  Average order / deal value
+                </span>
+                <span className="tabular-nums font-semibold text-[var(--color-slate-dark)]">
+                  {formatCurrency(orderOrDealValue)}
+                </span>
+              </div>
+              <Slider
+                value={[orderOrDealValue]}
+                min={100}
+                max={25000}
+                step={100}
+                onValueChange={([v]) => setOrderOrDealValue(v)}
+                aria-label="Average order or first-year contract value"
+              />
+              <span className="type-small text-[var(--muted)]">
+                AOV for D2C commerce or first-year ACV for B2B
+              </span>
+            </div>
+
+            <div className="paper-card p-5 flex flex-col gap-2">
+              <div className="flex items-baseline justify-between gap-2 type-small">
+                <span className="font-medium text-[var(--color-slate-dark)]">
+                  Lead-to-customer close rate
+                </span>
+                <span className="tabular-nums font-semibold text-[var(--color-slate-dark)]">
+                  {closeRate}%
+                </span>
+              </div>
+              <Slider
+                value={[closeRate]}
                 min={10}
-                max={200}
+                max={100}
                 step={5}
-                onValueChange={([v]) => setWeeklyManualHours(v)}
-                aria-label="Weekly manual queue hours"
+                onValueChange={([v]) => setCloseRate(v)}
+                aria-label="Lead to customer close rate"
               />
               <span className="type-small text-[var(--muted)]">
-                Support triage, RFP drafting, research, intake
+                Keep at 100% for direct e-commerce checkout; 15–25% B2B
               </span>
             </div>
 
             <div className="paper-card p-5 flex flex-col gap-2">
               <div className="flex items-baseline justify-between gap-2 type-small">
                 <span className="font-medium text-[var(--color-slate-dark)]">
-                  Blended US staff rate
+                  Flat monthly retainer
                 </span>
                 <span className="tabular-nums font-semibold text-[var(--color-slate-dark)]">
-                  {formatCurrency(hourlyRate)}/hr
+                  {formatCurrency(agencyRetainer)}
                 </span>
               </div>
               <Slider
-                value={[hourlyRate]}
-                min={35}
-                max={250}
-                step={5}
-                onValueChange={([v]) => setHourlyRate(v)}
-                aria-label="Blended US staff hourly rate"
-              />
-              <span className="type-small text-[var(--muted)]">
-                Fully loaded hourly cost across ops or analysts
-              </span>
-            </div>
-
-            <div className="paper-card p-5 flex flex-col gap-2">
-              <div className="flex items-baseline justify-between gap-2 type-small">
-                <span className="font-medium text-[var(--color-slate-dark)]">
-                  Safe HITL automation
-                </span>
-                <span className="tabular-nums font-semibold text-[var(--color-slate-dark)]">
-                  {automationPercent}%
-                </span>
-              </div>
-              <Slider
-                value={[automationPercent]}
-                min={20}
-                max={80}
-                step={5}
-                onValueChange={([v]) => setAutomationPercent(v)}
-                aria-label="Safe human-in-the-loop automation share"
-              />
-              <span className="type-small text-[var(--muted)]">
-                Conservative share handled by bounded OpenAI agents
-              </span>
-            </div>
-
-            <div className="paper-card p-5 flex flex-col gap-2">
-              <div className="flex items-baseline justify-between gap-2 type-small">
-                <span className="font-medium text-[var(--color-slate-dark)]">
-                  Monthly qualified leads
-                </span>
-                <span className="tabular-nums font-semibold text-[var(--color-slate-dark)]">
-                  {formatCompactNumber(monthlyLeads)}
-                </span>
-              </div>
-              <Slider
-                value={[monthlyLeads]}
-                min={20}
-                max={1000}
-                step={10}
-                onValueChange={([v]) => setMonthlyLeads(v)}
-                aria-label="Monthly qualified leads"
-              />
-              <span className="type-small text-[var(--muted)]">
-                Current monthly inbound demo or checkout inquiries
-              </span>
-            </div>
-
-            <div className="paper-card p-5 flex flex-col gap-2">
-              <div className="flex items-baseline justify-between gap-2 type-small">
-                <span className="font-medium text-[var(--color-slate-dark)]">
-                  Average contract / LTV
-                </span>
-                <span className="tabular-nums font-semibold text-[var(--color-slate-dark)]">
-                  {formatCurrency(avgDealValue)}
-                </span>
-              </div>
-              <Slider
-                value={[avgDealValue]}
-                min={500}
-                max={75000}
+                value={[agencyRetainer]}
+                min={3500}
+                max={12000}
                 step={500}
-                onValueChange={([v]) => setAvgDealValue(v)}
-                aria-label="Average contract value"
+                onValueChange={([v]) => setAgencyRetainer(v)}
+                aria-label="Flat monthly agency management fee"
               />
               <span className="type-small text-[var(--muted)]">
-                Closed-won first-year ACV or customer LTV
-              </span>
-            </div>
-
-            <div className="paper-card p-5 flex flex-col gap-2">
-              <div className="flex items-baseline justify-between gap-2 type-small">
-                <span className="font-medium text-[var(--color-slate-dark)]">
-                  Target GEO citation lift
-                </span>
-                <span className="tabular-nums font-semibold text-[var(--color-slate-dark)]">
-                  +{citationLiftPercent}%
-                </span>
-              </div>
-              <Slider
-                value={[citationLiftPercent]}
-                min={5}
-                max={50}
-                step={1}
-                onValueChange={([v]) => setCitationLiftPercent(v)}
-                aria-label="Target GEO citation lead lift percentage"
-              />
-              <span className="type-small text-[var(--muted)]">
-                Assumes {roiDefaults.closeRatePercent}% baseline lead-to-close rate
+                Flat fee ($5.5k Growth / $10.5k Scale), 0% media markup
               </span>
             </div>
           </div>
@@ -202,17 +201,21 @@ export function RoiCalculator() {
         <div className="lg:col-span-5 paper-card p-6 sm:p-8 flex flex-col justify-between gap-8">
           <div className="flex flex-col gap-6">
             <span className="type-small font-medium text-[var(--muted)]">
-              Modeled 12-month combined impact
+              Modeled monthly attributed revenue
             </span>
 
             <div>
               <p className="font-[family-name:var(--font-editorial-serif)] text-[clamp(2.5rem,4.2vw,3.75rem)] leading-none tabular-nums text-[var(--color-slate-dark)]">
-                {formatCurrency(totalAnnualImpact)}
+                {formatCurrency(monthlyRevenue)}
               </p>
               <p className="type-small text-[var(--muted)] mt-2">
-                Estimated payback on a {formatCurrency(roiDefaults.pilotInvestment)} pilot:{" "}
+                Media ROAS:{" "}
                 <strong className="text-[var(--color-slate-dark)] font-semibold tabular-nums">
-                  ~{paybackWeeks} weeks
+                  {mediaRoas}x
+                </strong>{" "}
+                · All-in ROAS (incl. retainer):{" "}
+                <strong className="text-[var(--color-slate-dark)] font-semibold tabular-nums">
+                  {blendedRoas}x
                 </strong>
               </p>
             </div>
@@ -220,38 +223,38 @@ export function RoiCalculator() {
             <div className="grid grid-cols-2 gap-3">
               <div className="rounded-[14px] bg-[var(--color-ivory-medium)] p-4 flex flex-col gap-1">
                 <span className="type-small text-[var(--muted)]">
-                  Quarterly hours saved
+                  Qualified clicks / mo
                 </span>
                 <span className="type-subheading-sans tabular-nums text-[var(--color-slate-dark)]">
-                  {formatCompactNumber(quarterlyHoursSaved)} hrs
+                  {formatCompactNumber(monthlyClicks)}
                 </span>
               </div>
               <div className="rounded-[14px] bg-[var(--color-ivory-medium)] p-4 flex flex-col gap-1">
                 <span className="type-small text-[var(--muted)]">
-                  Annual labor value
+                  Conversions / mo
                 </span>
                 <span className="type-subheading-sans tabular-nums text-[var(--color-slate-dark)]">
-                  {formatCurrency(annualLaborValue)}
+                  {formatCompactNumber(monthlyConversions)}
                 </span>
               </div>
               <div className="col-span-2 rounded-[14px] bg-[var(--color-manilla)] p-4 flex flex-col gap-1">
                 <span className="type-small text-[var(--color-slate-dark)]">
-                  Modeled annual GEO pipeline revenue ({Math.round(extraMonthlyLeads)} extra leads/mo)
+                  All-in blended CAC ({formatCompactNumber(closedCustomers)} customers/mo)
                 </span>
                 <span className="type-subheading-sans tabular-nums text-[var(--color-slate-dark)]">
-                  {formatCurrency(annualIncrementalRevenue)}
+                  {formatCurrency(blendedCac)}
                 </span>
               </div>
             </div>
 
             <p className="type-small text-[var(--muted)]">
-              Planning estimate only, not a revenue guarantee. Request a 10-day audit for verified domain baselines.
+              Planning model only, not an auction guarantee. Book a 10-day audit for vertical CPC calibration and holdout sizing.
             </p>
           </div>
 
           <Button asChild variant="default" size="lg" className="w-full">
-            <Link href="/contact?plan=enterprise">
-              Review this model with an engineer
+            <Link href="/contact?plan=partner">
+              Review this model with a media buyer
             </Link>
           </Button>
         </div>

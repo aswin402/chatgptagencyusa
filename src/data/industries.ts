@@ -20,136 +20,136 @@ export interface IndustryVertical {
 
 export const industries: IndustryVertical[] = [
   {
-    slug: "b2b-saas",
-    name: "B2B SaaS & Developer Tools",
-    shortName: "B2B SaaS",
-    headline: "Get shortlisted when buyers compare software in ChatGPT",
-    summary:
-      "Technical buyers ask ChatGPT to compare security certifications, API limits, pricing tiers, and integration trade-offs before ever filling out a demo form.",
-    heroImage: "workSaasTower",
-    buyerBehavior:
-      "Engineering leaders and RevOps buyers run multi-turn comparison prompts: pasting their current stack, asking which three vendors fit SOC 2 Type II constraints, and requesting an honest pros-and-cons matrix. If your docs and pricing are opaque, the model picks your louder competitor.",
-    complianceNotes: "SOC 2 Type II documentation indexing, public vs. gated docs split, accurate API rate-limit tables.",
-    samplePrompts: [
-      "Compare the top 5 SOC 2 compliant observability platforms that work cleanly with Next.js and OpenTelemetry under $2,000/month.",
-      "Which B2B billing platforms support hybrid seat-plus-usage pricing without building custom Stripe webhook infrastructure?",
-      "What are the honest drawbacks of migrating from Zendesk to an AI-native support desk for a 40-person US team?",
-    ],
-    priorities: [
-      {
-        title: "Machine-readable pricing & spec tables",
-        detail: "Structured HTML tables and JSON-LD so OAI-SearchBot extracts exact plan tiers, limits, and integrations without hallucinating outdated figures.",
-      },
-      {
-        title: "Documentation llms.txt & developer answers",
-        detail: "Canonical markdown indexes and technical benchmarks that answer engineering comparison prompts directly.",
-      },
-      {
-        title: "Documentation-grounded support GPTs",
-        detail: "Internal and customer-facing RAG assistants synced nightly with your changelog and API reference.",
-      },
-    ],
-    recommendedServiceSlugs: ["chatgpt-seo-geo", "custom-gpt-development", "ai-visibility-audit"],
-    relatedWorkSlug: "meridian-cloud-geo",
-  },
-  {
     slug: "ecommerce-d2c",
     name: "E-Commerce & Direct-to-Consumer",
     shortName: "Commerce",
-    headline: "Turn ChatGPT shopping queries into first-order profit",
+    headline: "Scale ChatGPT Shopping feeds into first-order ROAS",
     summary:
-      "We structure product feeds, review consensus, and conversational ChatGPT Ads so US consumer brands win high-intent buying threads at healthy unit economics.",
+      "We concentrate spend on your top 15–25 high-margin SKUs, rewrite Shopify feeds for buyer use cases, and pair Sponsored Units with server-side CAPI to beat fatigued Meta CPMs.",
     heroImage: "workCommerceStill",
     buyerBehavior:
-      "Shoppers describe constraints instead of keywords, material safety, room dimensions, body fit, warranty length, and shipping speed. Brands with flat marketing blurbs lose to merchants whose specs, third-party tests, and buyer reviews answer those exact edge cases.",
-    complianceNotes: "FTC endorsement alignment, accurate pricing/availability schema, transparent return and warranty data.",
+      "Shoppers inside ChatGPT Free and Go tiers describe specific constraints—body fit, material safety, room dimensions, warranty length, and US shipping speed—before clicking a single product. Brands whose feed copy mirrors those exact use cases routinely see 40–60% stronger conversion rates than default Shopify descriptions.",
+    complianceNotes: "Accurate live price/inventory sync, transparent US shipping & return terms, FTC-compliant claims inside 50/100-character Sponsored Units.",
     samplePrompts: [
-      "What is the most durable non-toxic stainless steel cookware set made for induction ranges under $600?",
-      "Recommend breathable running shoes for wide flat feet that last past 400 miles and ship free in the US.",
-      "Compare direct-to-consumer ergonomic office chairs with a 10-year warranty versus refurbished Herman Miller.",
+      "Recommend durable non-toxic stainless steel cookware for induction ranges under $600 with a lifetime US warranty.",
+      "What breathable marathon running shoes fit wide flat feet and last past 400 miles?",
+      "Compare ergonomic home-office chairs under $850 with lumbar adjustability and free 30-day returns.",
     ],
     priorities: [
       {
-        title: "OpenAI catalog & Product schema precision",
-        detail: "Clean structured attributes for materials, dimensions, care instructions, stock status, and verified review aggregates.",
+        title: "Top 15–25 SKU feed concentration",
+        detail: "Focus daily budget on hero margin products so OpenAI Ads Manager reaches conversion-learning stability in weeks rather than burning spend across 5,000 idle SKUs.",
       },
       {
-        title: "Conversational ChatGPT Ads campaigns",
-        detail: "Troubleshooting-first ad creative paired with fast comparison landing pages and geo-holdout incrementality tests.",
+        title: "Use-case supplemental feed rewriting",
+        detail: "Rewrite titles and descriptions around real buyer problems, audience fit, and comparisons instead of raw Shopify catalog boilerplate.",
       },
       {
-        title: "Automated post-purchase & sizing agents",
-        detail: "Order-aware GPT assistants handling fit questions, returns, and exchange routing without irritating shoppers.",
+        title: "CAPI + Triple Whale / GA4 reconciliation",
+        detail: "Capture both immediate checkouts and delayed branded return purchases using server-side CAPI and 45-day geo holdouts.",
       },
     ],
-    recommendedServiceSlugs: ["chatgpt-advertising", "chatgpt-seo-geo", "ai-workflow-automation"],
+    recommendedServiceSlugs: ["chatgpt-shopping-product-feeds", "chatgpt-ads-management", "chatgpt-ads-tracking-attribution"],
     relatedWorkSlug: "kestrel-commerce-chatgpt-ads",
   },
   {
-    slug: "legal-finance",
-    name: "Legal, Finance & Advisory",
-    shortName: "Legal & Finance",
-    headline: "Private OpenAI engineering built for zero data leakage",
+    slug: "b2b-saas",
+    name: "B2B SaaS & Developer Tools",
+    shortName: "B2B SaaS",
+    headline: "Capture software shortlists across Free and Enterprise seats",
     summary:
-      "For US law firms, RIAs, accounting practices, and corporate finance teams that need verifiable document synthesis and authoritative partner visibility without compromising privilege.",
-    heroImage: "workEnterpriseBoardroom",
+      "Combine high-intent Context Hint Sponsored Units on ChatGPT Free/Go tiers with CRM offline conversion bidding and organic GEO so both startups and Enterprise buyers shortlist your platform.",
+    heroImage: "workSaasTower",
     buyerBehavior:
-      "General counsel and CFOs demand two distinct outcomes: airtight Zero Data Retention inside internal OpenAI tooling, and spotless entity authority when prospective clients research specialized US counsel or advisory firms in ChatGPT.",
-    complianceNotes: "OpenAI ZDR contractual enforcement, ethical-wall RBAC filtering, FINRA/SEC marketing review compatibility, state bar advertising accuracy.",
+      "Founders, RevOps leads, and engineers paste their current tech stack, team size, and SOC 2 ceiling into ChatGPT to generate a three-vendor shortlist. Competitive B2B CPCs run $8–$25+, making strict Context Hint qualification and HubSpot/Salesforce CAPI offline conversion sync essential to avoid student or hobbyist clicks.",
+    complianceNotes: "Split coverage required: Sponsored Units target Free/Go tiers; organic GEO (OAI-SearchBot + JSON-LD) captures ad-free ChatGPT Plus, Pro, and Enterprise seats.",
     samplePrompts: [
-      "Which mid-market US commercial law firms in Austin or New York specialize in AI vendor licensing and SaaS DPA negotiation?",
-      "Summarize indemnity cap deviations across these 14 prior master service agreements with exact section citations.",
-      "Compare outsourced CFO advisory models for a $15M ARR US software company preparing for Series B.",
+      "Compare SOC 2 compliant observability platforms that support Next.js and OpenTelemetry under $2,000/month.",
+      "Which B2B billing platforms handle hybrid seat-plus-usage pricing cleanly with NetSuite ERP?",
+      "We have 60 US reps on HubSpot—what sales intelligence alternatives avoid annual seat lock-in?",
     ],
     priorities: [
       {
-        title: "VPC-isolated RAG over precedent libraries",
-        detail: "Matter-scoped retrieval with mandatory page/clause links and strict refusal behavior when evidence is absent.",
+        title: "Commercial Context Hint qualification",
+        detail: "Write ad-group Context Hints targeting stack migrations, pricing limits, and compliance evaluations while excluding generic coding tutorials.",
       },
       {
-        title: "Partner credential & entity consolidation",
-        detail: "Person, LegalService, and authoritative publication markup eliminating inaccurate partner bios in AI search.",
+        title: "HubSpot / Salesforce CAPI offline sync",
+        detail: "Feed SQL and Demo Held milestones back to OpenAI Ads Manager so Target CPA bids optimize for real US pipeline rather than raw form fills.",
       },
       {
-        title: "Automated intake & diligence workflows",
-        detail: "Human-approved document extraction that turns 90-page vendor packets into structured exception tables in minutes.",
+        title: "Sub-second thread-matched comparison pages",
+        detail: "Continue the exact buyer comparison above the fold with transparent pricing tiers, integration badges, and instant calendar booking.",
       },
     ],
-    recommendedServiceSlugs: ["custom-gpt-development", "ai-workflow-automation", "ai-visibility-audit"],
-    relatedWorkSlug: "alderson-legal-rag",
+    recommendedServiceSlugs: ["chatgpt-ads-management", "chatgpt-ads-tracking-attribution", "conversational-landing-pages"],
+    relatedWorkSlug: "meridian-cloud-chatgpt-ads",
   },
   {
-    slug: "healthcare-local",
-    name: "Healthcare & Multi-Location Services",
-    shortName: "Healthcare",
-    headline: "Keep patient answers accurate across every US clinic",
+    slug: "finance-advisory",
+    name: "FinTech, Financial Services & Legal",
+    shortName: "Finance & Legal",
+    headline: "Compliant high-LTV acquisition inside conversational search",
     summary:
-      "We fix hallucinated clinic addresses, insurer lists, and specialist recommendations across ChatGPT Search while automating non-PHI patient prep and intake queues.",
-    heroImage: "ctaTower",
+      "Disciplined second-price bidding, disclosure-safe Sponsored Unit copy, and Paid + Organic GEO coverage for US FinTechs, B2B treasury platforms, RIAs, and commercial law firms.",
+    heroImage: "workEnterpriseBoardroom",
     buyerBehavior:
-      "Patients increasingly ask ChatGPT which local specialists accept their insurance, what wait times look like, and how to prepare for a procedure. Stale directories cause models to send patients to closed locations or competing hospital systems.",
-    complianceNotes: "Strict HIPAA boundary enforcement (zero PHI in public prompts or unexecuted BAA endpoints), accurate clinician licensing data.",
+      "CFOs, small-business owners, and general counsel evaluate financial infrastructure and legal specialists through detailed scenario prompts. Because financial CPCs sit at the upper end ($10–$25+), pairing tight Context Hints with high-authority organic citations drives significantly lower blended CAC than paid search alone.",
+    complianceNotes: "Strict adherence to OpenAI sensitive-topic boundaries, FINRA/SEC marketing review workflows, transparent APR/fee disclosures, and state bar advertising accuracy.",
     samplePrompts: [
-      "Find board-certified orthopedic knee specialists in Austin TX who accept Blue Cross Blue Shield PPO.",
-      "What are the top-rated outpatient imaging centers near downtown Chicago with weekend MRI appointments?",
-      "What questions should I ask before scheduling a first consultation at a multi-specialty cardiology clinic?",
+      "Compare US corporate treasury accounts with automated sweep yields and multi-entity QuickBooks sync.",
+      "Which commercial SaaS law firms in Austin or New York handle enterprise AI DPA and vendor licensing reviews?",
+      "What business credit cards offer zero personal guarantee for Series A startups with $2M+ cash balance?",
     ],
     priorities: [
       {
-        title: "Multi-location entity & directory consensus",
-        detail: "Synchronized hours, insurance panels, physician credentials, and MedicalClinic schema across every regional site.",
+        title: "Policy-cleared Sponsored Unit creative",
+        detail: "Pre-vetted 16–24 char headlines and 32–48 char descriptions meeting both OpenAI ad review rules and internal compliance sign-off.",
       },
       {
-        title: "Regional prompt share-of-voice tracking",
-        detail: "City-by-city prompt monitoring across ChatGPT Search and Google AI Overviews catching inaccuracies early.",
+        title: "Paid + Organic tier bridge",
+        detail: "Capture founder and SMB research on Free/Go ad tiers while winning institutional Plus/Enterprise buyers via authoritative organic GEO.",
       },
       {
-        title: "Privacy-safe scheduling & prep automation",
-        detail: "Non-PHI conversational intake assistants answering insurance, parking, and fasting prep questions 24/7.",
+        title: "Closed-won CRM attribution",
+        detail: "Server-side CAPI tied to verified qualified consultations and funded accounts—zero optimization on low-intent clicks.",
       },
     ],
-    recommendedServiceSlugs: ["ai-visibility-audit", "chatgpt-seo-geo", "ai-workflow-automation"],
-    relatedWorkSlug: "harbor-health-citations",
+    recommendedServiceSlugs: ["chatgpt-ads-geo-audit", "chatgpt-ads-management", "chatgpt-ads-tracking-attribution"],
+    relatedWorkSlug: "veritas-fintech-paid-geo",
+  },
+  {
+    slug: "local-consumer-services",
+    name: "Home, Travel & Multi-Location US Brands",
+    shortName: "Consumer & Local",
+    headline: "Win US consumer planning threads on ChatGPT Free & Go",
+    summary:
+      "Reach millions of adult US households planning home upgrades, travel itineraries, education, and local services inside ChatGPT with geo-focused Context Hints and seasonal CPC pacing.",
+    heroImage: "ctaTower",
+    buyerBehavior:
+      "Consumer buyers use ChatGPT Free and Go tiers heavily for multi-step trip planning, home renovation comparisons, warranty checks, and regional provider discovery—making this the deepest addressable ad inventory on the platform at accessible $3–$5 CPC baselines.",
+    complianceNotes: "Clean navigation of OpenAI ad exclusions: strictly avoids restricted personal health/mental health and politics contexts while maximizing eligible lifestyle, home, travel, and wellness commerce.",
+    samplePrompts: [
+      "Compare ductless mini-split HVAC installers and rebates available for a 2,400 sq ft home in Austin TX.",
+      "Plan a 5-day family national park road trip from Denver with kid-friendly boutique lodges under $350/night.",
+      "What top-rated national moving companies offer guaranteed binding estimates for an Austin to Chicago move?",
+    ],
+    priorities: [
+      {
+        title: "Regional US Context Hint segmentation",
+        detail: "Cluster ad groups by US metro area, seasonal booking window, and project budget so offers feel immediately local and actionable.",
+      },
+      {
+        title: "Seasonal promo CPC scaling",
+        detail: "Pair always-on baseline campaigns with rapid bid expansion during peak US holiday, summer travel, and tax-refund windows.",
+      },
+      {
+        title: "Fast quote & booking landing pages",
+        detail: "Mobile-first Next.js estimate calculators and instant booking drawers built for sub-1s paint inside the ChatGPT mobile app.",
+      },
+    ],
+    recommendedServiceSlugs: ["chatgpt-ads-management", "conversational-landing-pages", "chatgpt-shopping-product-feeds"],
+    relatedWorkSlug: "harbor-home-shopping-scale",
   },
 ];
 

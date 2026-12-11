@@ -30,14 +30,14 @@ export const metadata = buildMetadata({
 });
 
 const marqueeCapabilities = [
-  "ChatGPT Search GEO",
-  "OAI-SearchBot Crawl Architecture",
-  "Conversational ChatGPT Ads",
-  "Zero Data Retention RAG",
-  "Prompt Fan-Out Research",
-  "OpenAI Business Agents",
-  "JSON-LD Entity Graphs",
-  "Dynamic llms.txt Pipelines",
+  "OpenAI Ads Manager",
+  "Context Hint Targeting",
+  "ChatGPT Shopping Feeds",
+  "OpenAI Pixel & CAPI",
+  "Second-Price CPC / CPA Bidding",
+  "Thread-Matched Landing Pages",
+  "Geo-Holdout Incrementality",
+  "Paid + Organic GEO Coverage",
 ];
 
 export default function HomePage() {

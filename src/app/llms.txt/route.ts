@@ -46,8 +46,8 @@ export function GET() {
     ),
     "",
     "## Diagnostic Tools & Reference",
-    `- [Interactive GEO Readiness Grader & ROI Calculator](${siteConfig.url}/tools): Live browser-based citation readiness score and workflow payback estimator.`,
-    `- [GEO & OpenAI Engineering Glossary](${siteConfig.url}/glossary): Twenty plain-English definitions for AI search and RAG engineering.`,
+    `- [Interactive ChatGPT Ads Readiness Grader & ROAS Modeler](${siteConfig.url}/tools): Live browser-based OpenAI Ads Manager readiness score, Context Hint preview, and ROAS/CAC modeler.`,
+    `- [ChatGPT Ads, Context Hints & GEO Glossary](${siteConfig.url}/glossary): Twenty plain-English definitions for OpenAI Ads Manager, CAPI attribution, product feeds, and organic GEO.`,
     `- [XML Sitemap](${siteConfig.url}/sitemap.xml)`,
     `- [RSS Feed](${siteConfig.url}/rss.xml)`,
   ];

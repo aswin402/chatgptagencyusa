@@ -55,16 +55,16 @@ export default function OpenGraphImage() {
           }}
         >
           <span style={{ fontSize: 64, lineHeight: 1.08, fontWeight: 700 }}>
-            Be the brand ChatGPT cites.
+            Turn ChatGPT answers into pipeline.
           </span>
           <span style={{ fontSize: 26, lineHeight: 1.4, color: "#141413" }}>
-            US ChatGPT SEO (GEO), Conversational Ads &amp; Zero-Data-Retention OpenAI Engineering.
+            US ChatGPT Ads Management, Context Hint Targeting, Shopping Feeds &amp; CAPI Attribution.
           </span>
           <div style={{ display: "flex", alignItems: "center", gap: 20, marginTop: 8 }}>
             <span
               style={{
                 background: "#D97757",
-                color: "#FAF9F5",
+                color: "#141413",
                 padding: "12px 28px",
                 borderBottomLeftRadius: 8,
                 borderBottomRightRadius: 8,
@@ -72,7 +72,7 @@ export default function OpenGraphImage() {
                 fontWeight: 600,
               }}
             >
-              chatgptagencyusa.com
+              {siteConfig.domain}
             </span>
           </div>
         </div>

@@ -211,7 +211,7 @@ export function definedTermSetJsonLd(
   return {
     "@context": "https://schema.org",
     "@type": "DefinedTermSet",
-    name: "ChatGPT Agency USA: GEO & OpenAI Engineering Glossary",
+    name: `${siteConfig.name}: OpenAI Ads Manager, Context Hints & GEO Glossary`,
     url: `${siteConfig.url}/glossary`,
     hasDefinedTerm: terms.map((item) => ({
       "@type": "DefinedTerm",

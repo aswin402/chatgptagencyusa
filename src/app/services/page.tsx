@@ -8,15 +8,15 @@ import { ParallaxPhoto, RevealBlock } from "@/components/motion/primitives";
 import { Button } from "@/components/ui/button";
 
 export const metadata = buildMetadata({
-  title: "Services: ChatGPT SEO, OpenAI Ads & Custom GPT Engineering",
+  title: "Services: ChatGPT Ads Management, Shopping Feeds & CAPI Tracking",
   description:
-    "Five specialized US agency practices spanning ChatGPT Search optimization (GEO), conversational ChatGPT Ads, private enterprise RAG, workflow agents, and 10-day visibility audits.",
+    "Five specialized US ChatGPT advertising practices spanning OpenAI Ads Manager execution, top-25 SKU shopping feeds, OpenAI Pixel & CAPI attribution, thread-matched landing pages, and Paid + GEO audits.",
   path: "/services",
   keywords: [
-    "ChatGPT agency services USA",
-    "GEO services",
-    "OpenAI enterprise development",
-    "ChatGPT advertising agency",
+    "ChatGPT ads agency services USA",
+    "OpenAI Ads Manager agency",
+    "ChatGPT shopping ads management",
+    "OpenAI Conversions API setup",
   ],
 });
 
@@ -33,8 +33,8 @@ export default function ServicesPage() {
       <EditorialPageHeader
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Services" }]}
         titleLines={["Five practices,", "one US team."]}
-        standfirst="Every engagement pairs search architecture with full-stack OpenAI engineering in Austin and New York."
-        metaNote="Direct pass-through pricing on all OpenAI API tokens and media spend. Full client IP ownership from day one."
+        standfirst="Every engagement pairs paid AI media buyers with feed, landing-page, and CAPI attribution engineers in Austin and New York."
+        metaNote="0% media spend markup on OpenAI Ads Manager. Client-owned ad accounts, pixels, feeds, and code from day one."
       />
 
       <section className="w-full pb-24">

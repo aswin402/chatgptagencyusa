@@ -96,7 +96,7 @@ export function IntroEditorial() {
 
             <div className="paper-card-oat px-6 py-4 flex flex-wrap items-center justify-between gap-4">
               <p className="type-small text-[var(--color-slate-dark)]">
-                Backed by server-log crawler audits and weekly multi-engine evaluations.
+                Backed by OpenAI Pixel, server-side CAPI, and matched-market holdouts.
               </p>
               <Link
                 href={homepageContent.intro.studyLinkHref}
@@ -133,7 +133,7 @@ export function ServicesEditorialIndex() {
               Five practices, one stack
             </h2>
             <p className="type-body text-[var(--muted)]">
-              Every service is executed by onshore search architects and full-stack OpenAI engineers who ship production code.
+              Every service is executed by onshore paid AI buyers, feed architects, and attribution engineers in Austin and New York.
             </p>
           </div>
           <Link
@@ -195,10 +195,10 @@ export function ServicesEditorialIndex() {
                   Vertical Playbooks
                 </span>
                 <h3 className="type-subheading-sans text-[var(--color-slate-dark)]">
-                  Built for regulated US industries
+                  Built for US vertical rules
                 </h3>
                 <p className="type-body text-[var(--color-slate-dark)]">
-                  Explore dedicated GEO and Zero Data Retention architectures across B2B SaaS, D2C Commerce, Legal &amp; Finance, and Healthcare.
+                  Explore ChatGPT Ads, product feed, and policy-compliant blueprints across D2C Commerce, B2B SaaS, Finance &amp; Legal, and US Consumer Services.
                 </p>
               </div>
               <Link
@@ -230,12 +230,12 @@ export function LiveGraderSection() {
               id="live-grader-heading"
               className="type-display-serif text-[var(--color-slate-dark)]"
             >
-              Check your site now
+              Score your ads readiness
             </h2>
           </div>
           <div className="lg:col-span-7">
             <p className="type-body max-w-[52ch] text-[var(--muted)]">
-              Before booking a discovery call, score your site against the five technical gates OAI-SearchBot and PerplexityBot evaluate first.
+              Before spending a dollar in OpenAI Ads Manager, check your site against the five tracking, feed, and Context Hint gates that decide real ROAS.
             </p>
           </div>
         </div>
@@ -312,7 +312,7 @@ export function BlogEditorialPreview() {
               Field research &amp; guides
             </h2>
             <p className="type-body text-[var(--muted)]">
-              Long-form GEO studies and engineering guides written by our Austin and New York practice leads, with real code and tables.
+              2026 OpenAI Ads Manager benchmarks, Context Hint frameworks, product feed math, and CAPI attribution guides written by our US practice leads.
             </p>
           </div>
           <Link
@@ -412,7 +412,7 @@ export function TwoFieldPricing() {
               Engagement models
             </h2>
             <p className="type-body text-[var(--muted)]">
-              Transparent fixed-fee audits and quarterly senior US retainers with zero API token or media spend markup.
+              Flat monthly retainers and fixed-fee ads audits with 0% media spend markup—direct OpenAI Ads Manager billing stays on your card.
             </p>
           </div>
           <Link
@@ -546,11 +546,11 @@ export function EditorialCtaBand() {
             <div className="flex flex-wrap items-center gap-5 pt-2">
               <MagneticAction>
                 <Button asChild variant="default" size="lg" data-cursor="Audit">
-                  <Link href="/contact">Book an audit</Link>
+                  <Link href="/contact">Book an ads audit</Link>
                 </Button>
               </MagneticAction>
               <Button asChild variant="ivory" size="default">
-                <Link href="/tools">Try readiness grader</Link>
+                <Link href="/tools">Try ads readiness grader</Link>
               </Button>
             </div>
           </div>

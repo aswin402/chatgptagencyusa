@@ -6,15 +6,15 @@ import { GeoReadinessWidget } from "@/components/tools/geo-readiness-widget";
 import { RoiCalculator } from "@/components/tools/roi-calculator";
 
 export const metadata = buildMetadata({
-  title: "Interactive GEO Readiness Grader & ChatGPT ROI Calculator",
+  title: "Interactive ChatGPT Ads Readiness Grader & ROAS/CAC Modeler",
   description:
-    "Score your website's ChatGPT Search retrieval readiness, preview a starter /llms.txt manifest, and model OpenAI workflow automation payback in real time.",
+    "Score your OpenAI Ads Manager tracking, Context Hint, and SKU feed readiness, generate a starter Sponsored Unit spec, and model blended ROAS and CAC in real time.",
   path: "/tools",
   keywords: [
-    "ChatGPT readiness audit tool",
-    "GEO readiness score",
-    "llms.txt generator preview",
-    "AI automation ROI calculator",
+    "ChatGPT ads readiness tool",
+    "ChatGPT ads ROAS calculator",
+    "Context Hint generator preview",
+    "OpenAI Ads CPC CAC modeler",
   ],
 });
 
@@ -29,8 +29,8 @@ export default function ToolsPage() {
       />
       <EditorialPageHeader
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Tools" }]}
-        titleLines={["Interactive", "diagnostic tools."]}
-        standfirst="Two working utilities used by our Austin and New York leads during client scoping, no email gate required."
+        titleLines={["Interactive", "ads calculators."]}
+        standfirst="Two live planning utilities used by our Austin and New York media buyers during client scoping—no email gate required."
       />
 
       <section className="w-full bg-[var(--bg)] pb-24 md:pb-32">
@@ -38,10 +38,10 @@ export default function ToolsPage() {
           <Tabs defaultValue="grader">
             <TabsList aria-label="Choose diagnostic tool">
               <TabsTrigger value="grader">
-                ChatGPT Search Readiness Grader &amp; llms.txt
+                ChatGPT Ads Readiness Grader &amp; Context Hint Spec
               </TabsTrigger>
               <TabsTrigger value="roi">
-                Automation &amp; GEO ROI Calculator
+                ChatGPT Ads ROAS &amp; Blended CAC Modeler
               </TabsTrigger>
             </TabsList>
 

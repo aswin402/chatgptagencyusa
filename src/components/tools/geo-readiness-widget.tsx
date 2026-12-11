@@ -16,54 +16,82 @@ interface CheckCriterion {
 
 const criteria: CheckCriterion[] = [
   {
-    id: "oai-bot",
-    label: "OAI-SearchBot & PerplexityBot allowed in robots.txt and WAF",
+    id: "capi-pixel",
+    label: "Deduplicated OpenAI Pixel + server-side Conversions API (CAPI) & UTM hygiene",
     weight: 26,
-    fixAction: "Allow OAI-SearchBot and ChatGPT-User while keeping GPTBot opt-out separate.",
+    fixAction: "Deploy deduplicated OpenAI Pixel + CAPI events synced to Shopify checkout or HubSpot SQL stages.",
   },
   {
-    id: "ssr-specs",
-    label: "Pricing, specs, and comparisons rendered in server HTML (not hidden tabs)",
+    id: "context-hints",
+    label: "Natural-language Context Hint clusters mapped from buyer prompts (not keyword lists)",
     weight: 24,
-    fixAction: "Move pricing and feature comparison tables into server-rendered HTML tables.",
+    fixAction: "Replace generic keyword lists with ad-group Context Hints describing buyer constraints and switching objections.",
   },
   {
-    id: "schema-graph",
-    label: "Validated JSON-LD @graph (Organization, Product/Service, FAQPage, Person)",
-    weight: 18,
-    fixAction: "Deploy linked JSON-LD @graph synchronized strictly to visible page content.",
-  },
-  {
-    id: "llms-txt",
-    label: "Root /llms.txt canonical index maintained dynamically",
-    weight: 12,
-    fixAction: "Generate /llms.txt automatically from your core product, pricing, and docs routes.",
-  },
-  {
-    id: "consensus",
-    label: "Consistent third-party reviews & category citations across US directories",
+    id: "sku-feeds",
+    label: "Top 15–25 high-margin SKUs / offers rewritten for conversational use cases",
     weight: 20,
-    fixAction: "Align third-party review profiles, trade press mentions, and partner docs.",
+    fixAction: "Concentrate launch spend on top 15–25 margin SKUs and rewrite descriptions around real buyer problems.",
+  },
+  {
+    id: "landing-lcp",
+    label: "Thread-matched comparison landing pages painting under 1.0s mobile LCP",
+    weight: 16,
+    fixAction: "Route each Context Hint cluster to a sub-second comparison page confirming pricing and specs above the fold.",
+  },
+  {
+    id: "organic-geo",
+    label: "OAI-SearchBot & JSON-LD organic GEO covering ad-free Plus & Enterprise seats",
+    weight: 14,
+    fixAction: "Allow OAI-SearchBot and deploy server-rendered spec tables so paid ChatGPT seats still cite your brand.",
   },
 ];
 
 const sectorPresets = [
-  { id: "saas", label: "B2B SaaS", samplePrompt: "Compare the top SOC 2 US platforms for our stack under $2,000/mo." },
-  { id: "commerce", label: "Commerce & D2C", samplePrompt: "Recommend durable US direct-to-consumer options with a 5-year warranty." },
-  { id: "legal", label: "Legal & Finance", samplePrompt: "Which US advisory firms specialize in SaaS commercial contracts and AI DPAs?" },
-  { id: "health", label: "Healthcare", samplePrompt: "Find board-certified specialists in Austin accepting Blue Cross PPO." },
+  {
+    id: "commerce",
+    label: "Commerce & D2C",
+    headline: "PFAS-Free Induction Pans",
+    copy: "5-ply stainless. Lifetime US warranty. Free ship.",
+    contextHint: "Home cooks comparing durable non-toxic stainless cookware for induction ranges under $600",
+    cpcBand: "$3 – $5 baseline CPC",
+  },
+  {
+    id: "saas",
+    label: "B2B SaaS",
+    headline: "Predictable OTel APM",
+    copy: "SOC 2 traces & logs. No metric overage fees.",
+    contextHint: "US engineering leads comparing Datadog alternatives for Next.js and OpenTelemetry under $2k/mo",
+    cpcBand: "$8 – $22 competitive CPC",
+  },
+  {
+    id: "finance",
+    label: "Finance & Legal",
+    headline: "US Treasury Sweep 4.8%",
+    copy: "Multi-entity QuickBooks sync. Transparent fees.",
+    contextHint: "Series A startup CFOs comparing US corporate treasury sweep accounts with FDIC coverage",
+    cpcBand: "$10 – $25 high-LTV CPC",
+  },
+  {
+    id: "consumer",
+    label: "Consumer & Local",
+    headline: "Austin Mini-Split Quote",
+    copy: "Rebate-eligible installs. Transparent 24h pricing.",
+    contextHint: "Texas homeowners comparing ductless mini-split HVAC installers and utility rebates",
+    cpcBand: "$3 – $6 local CPC",
+  },
 ] as const;
 
 export function GeoReadinessWidget({ compact = false }: { compact?: boolean }) {
-  const [domain, setDomain] = React.useState("acmecloud.com");
+  const [domain, setDomain] = React.useState("kestrelgoods.com");
   const [sectorId, setSectorId] =
-    React.useState<(typeof sectorPresets)[number]["id"]>("saas");
+    React.useState<(typeof sectorPresets)[number]["id"]>("commerce");
   const [checked, setChecked] = React.useState<Record<string, boolean>>({
-    "oai-bot": true,
-    "ssr-specs": false,
-    "schema-graph": true,
-    "llms-txt": false,
-    consensus: false,
+    "capi-pixel": false,
+    "context-hints": true,
+    "sku-feeds": false,
+    "landing-lcp": true,
+    "organic-geo": false,
   });
 
   const cleanDomain =
@@ -83,10 +111,10 @@ export function GeoReadinessWidget({ compact = false }: { compact?: boolean }) {
 
   const verdict =
     score >= 85
-      ? "Citation-Ready Infrastructure"
+      ? "Scale-Ready OpenAI Ads Account"
       : score >= 55
-        ? "Partial Visibility: High Upside"
-        : "Likely Invisible in ChatGPT Search";
+        ? "Partial Readiness: Fix Tracking & Feeds First"
+        : "High Waste Risk Before Launch";
 
   const toggleCriterion = (id: string) => {
     setChecked((prev) => ({ ...prev, [id]: !prev[id] }));
@@ -99,10 +127,10 @@ export function GeoReadinessWidget({ compact = false }: { compact?: boolean }) {
         <div className="lg:col-span-7 flex flex-col gap-6">
           <div className="flex flex-col gap-2">
             <h3 className="type-subheading-sans text-[var(--color-slate-dark)]">
-              Live ChatGPT Search Readiness Grader
+              Live ChatGPT Ads Readiness Grader
             </h3>
             <p className="type-body text-[var(--muted)] max-w-[54ch]">
-              Toggle what your site currently ships to score retrieval readiness and preview a starter <code>/llms.txt</code> manifest.
+              Toggle what your account already ships to score OpenAI Ads Manager readiness and preview a starter Context Hint &amp; Sponsored Unit spec.
             </p>
           </div>
 
@@ -151,7 +179,7 @@ export function GeoReadinessWidget({ compact = false }: { compact?: boolean }) {
 
           <fieldset className="flex flex-col gap-2.5">
             <legend className="type-small font-medium text-[var(--color-slate-dark)] mb-2">
-              Current technical &amp; citation posture
+              Current OpenAI Ads &amp; attribution posture
             </legend>
             {criteria.map((item) => {
               const isOn = Boolean(checked[item.id]);
@@ -204,7 +232,7 @@ export function GeoReadinessWidget({ compact = false }: { compact?: boolean }) {
                 </span>
               </div>
               <span className="font-[family-name:var(--font-editorial-sans)] text-[12px] font-semibold text-[var(--color-slate-dark)]">
-                {currentSector.label}
+                {currentSector.cpcBand}
               </span>
             </div>
 
@@ -213,7 +241,7 @@ export function GeoReadinessWidget({ compact = false }: { compact?: boolean }) {
                 {verdict}
               </p>
               <p className="type-small text-[var(--muted)]">
-                Readiness Index for {cleanDomain}
+                Ads Readiness Index for {cleanDomain}
               </p>
             </div>
 
@@ -223,7 +251,7 @@ export function GeoReadinessWidget({ compact = false }: { compact?: boolean }) {
               aria-valuenow={score}
               aria-valuemin={0}
               aria-valuemax={100}
-              aria-label="GEO readiness score"
+              aria-label="ChatGPT Ads readiness score"
             >
               <div
                 className="h-full rounded-full bg-[var(--color-slate-dark)] transition-[width] duration-300 ease-out"
@@ -234,8 +262,8 @@ export function GeoReadinessWidget({ compact = false }: { compact?: boolean }) {
             <div className="mt-2 flex flex-col gap-2">
               <p className="font-[family-name:var(--font-editorial-sans)] text-[13px] font-semibold text-[var(--muted)]">
                 {missingFixes.length > 0
-                  ? `Top ${Math.min(3, missingFixes.length)} fixes to ship next`
-                  : "All baseline technical signals checked"}
+                  ? `Top ${Math.min(3, missingFixes.length)} gates to fix before scaling spend`
+                  : "All five OpenAI Ads Manager gates checked"}
               </p>
               {missingFixes.length > 0 ? (
                 <ul className="flex flex-col gap-2 type-small text-[var(--color-slate-dark)]">
@@ -250,7 +278,7 @@ export function GeoReadinessWidget({ compact = false }: { compact?: boolean }) {
                 </ul>
               ) : (
                 <p className="rounded-[12px] bg-[var(--color-ivory-medium)] p-3.5 type-small text-[var(--color-slate-dark)]">
-                  Your foundation is clean. Move directly to weekly 150-prompt fan-out monitoring and off-page consensus PR.
+                  Your foundation is solid. Move directly into bi-weekly Context Hint split tests and a 45-day US geo-holdout study.
                 </p>
               )}
             </div>
@@ -258,19 +286,16 @@ export function GeoReadinessWidget({ compact = false }: { compact?: boolean }) {
             {!compact ? (
               <div className="mt-2 flex flex-col gap-2">
                 <p className="font-[family-name:var(--font-editorial-sans)] text-[13px] font-semibold text-[var(--muted)]">
-                  Starter /llms.txt preview
+                  Starter Context Hint &amp; Sponsored Unit spec
                 </p>
                 <pre className="rounded-[12px] bg-[var(--color-slate-dark)] p-4 text-[13px] leading-relaxed text-[var(--color-ivory-light)] overflow-x-auto">
-{`# ${cleanDomain}
-> Canonical ${currentSector.label} documentation and pricing index.
+{`# ${cleanDomain} (${currentSector.label})
+Context Hint: "${currentSector.contextHint}"
 
-## Priority Buyer Prompt
-- "${currentSector.samplePrompt}"
-
-## Canonical URLs
-- https://${cleanDomain}/pricing
-- https://${cleanDomain}/security
-- https://${cleanDomain}/docs`}
+Sponsored Unit (50/100 char spec):
+- Headline (${currentSector.headline.length}/50): ${currentSector.headline}
+- Copy (${currentSector.copy.length}/100): ${currentSector.copy}
+- URL: https://${cleanDomain}/compare?utm_source=chatgpt&utm_medium=cpc`}
                 </pre>
               </div>
             ) : null}
@@ -289,7 +314,7 @@ export function GeoReadinessWidget({ compact = false }: { compact?: boolean }) {
                 href="/tools"
                 className="inline-print-link inline-flex items-center gap-1 font-[family-name:var(--font-editorial-sans)] text-[14px] font-medium text-[var(--color-slate-dark)]"
               >
-                <span>Full ROI &amp; llms.txt tools</span>
+                <span>Full ROAS &amp; Context Hint tools</span>
                 <ArrowUpRight size={14} aria-hidden="true" />
               </Link>
             ) : null}

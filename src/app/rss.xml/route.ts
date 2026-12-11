@@ -31,7 +31,7 @@ export function GET() {
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>${escapeXml(siteConfig.name)}: Field Studies &amp; GEO Blog</title>
+    <title>${escapeXml(siteConfig.name)}: Field Studies &amp; ChatGPT Ads Research</title>
     <link>${siteConfig.url}/blog</link>
     <description>${escapeXml(siteConfig.description)}</description>
     <language>en-us</language>
