@@ -1,0 +1,255 @@
+"use client";
+
+import * as React from "react";
+import Link from "next/link";
+import { roiDefaults } from "@/data/pricing";
+import { formatCompactNumber, formatCurrency } from "@/lib/utils";
+import { Slider } from "@/components/ui/interactive";
+import { Button } from "@/components/ui/button";
+
+export function RoiCalculator() {
+  const [weeklyManualHours, setWeeklyManualHours] = React.useState(
+    roiDefaults.weeklyManualHours
+  );
+  const [hourlyRate, setHourlyRate] = React.useState(
+    roiDefaults.blendedHourlyRate
+  );
+  const [automationPercent, setAutomationPercent] = React.useState(
+    roiDefaults.automationCoveragePercent
+  );
+  const [monthlyLeads, setMonthlyLeads] = React.useState(
+    roiDefaults.monthlyInboundLeads
+  );
+  const [avgDealValue, setAvgDealValue] = React.useState(
+    roiDefaults.averageDealValue
+  );
+  const [citationLiftPercent, setCitationLiftPercent] = React.useState(
+    roiDefaults.aiCitationLeadLiftPercent
+  );
+
+  // Clean deterministic math
+  const weeklyHoursSaved = Math.round(
+    weeklyManualHours * (automationPercent / 100)
+  );
+  const quarterlyHoursSaved = weeklyHoursSaved * 13;
+  const annualLaborValue = weeklyHoursSaved * 50 * hourlyRate;
+
+  const extraMonthlyLeads = monthlyLeads * (citationLiftPercent / 100);
+  const annualIncrementalRevenue = Math.round(
+    extraMonthlyLeads * 12 * (roiDefaults.closeRatePercent / 100) * avgDealValue
+  );
+
+  const totalAnnualImpact = annualLaborValue + annualIncrementalRevenue;
+  const paybackWeeks =
+    weeklyHoursSaved * hourlyRate > 0
+      ? Math.max(
+          2,
+          Math.round(
+           (roiDefaults.pilotInvestment /
+             (weeklyHoursSaved * hourlyRate + annualIncrementalRevenue / 50)) *
+              10
+          ) / 10
+        )
+      : 12;
+
+  return (
+    <div
+      data-ui="roi-calculator"
+      className="bg-[var(--surface)] text-[var(--ink)] p-6 sm:p-8 lg:p-10"
+    >
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
+        {/* Left Interactive Sliders */}
+        <div className="lg:col-span-7 flex flex-col gap-7">
+          <div className="flex flex-col gap-2">
+            <h2 className="type-lead font-medium">
+              ChatGPT Automation & GEO Pipeline Estimator
+            </h2>
+            <p className="type-small text-[var(--muted)] max-w-[54ch]">
+              Adjust weekly manual queue hours and inbound pipeline assumptions to model recovered staff capacity and incremental AI-search revenue against a standard ${formatCompactNumber(roiDefaults.pilotInvestment)} US pilot.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div className="bg-[var(--bg)] p-5 flex flex-col gap-2">
+              <div className="flex items-baseline justify-between gap-2 type-small">
+                <span className="font-medium">Weekly manual queue hours</span>
+                <span className="tabular-nums font-medium text-[var(--accent)]">
+                  {weeklyManualHours} hrs
+                </span>
+              </div>
+              <Slider
+                value={[weeklyManualHours]}
+                min={10}
+                max={200}
+                step={5}
+                onValueChange={([v]) => setWeeklyManualHours(v)}
+                aria-label="Weekly manual queue hours"
+              />
+              <span className="type-small text-[var(--muted)]">
+                Support triage, RFP drafting, research, intake
+              </span>
+            </div>
+
+            <div className="bg-[var(--bg)] p-5 flex flex-col gap-2">
+              <div className="flex items-baseline justify-between gap-2 type-small">
+                <span className="font-medium">Blended US staff rate</span>
+                <span className="tabular-nums font-medium text-[var(--accent)]">
+                  {formatCurrency(hourlyRate)}/hr
+                </span>
+              </div>
+              <Slider
+                value={[hourlyRate]}
+                min={35}
+                max={250}
+                step={5}
+                onValueChange={([v]) => setHourlyRate(v)}
+                aria-label="Blended US staff hourly rate"
+              />
+              <span className="type-small text-[var(--muted)]">
+                Fully loaded hourly cost across ops or analysts
+              </span>
+            </div>
+
+            <div className="bg-[var(--bg)] p-5 flex flex-col gap-2">
+              <div className="flex items-baseline justify-between gap-2 type-small">
+                <span className="font-medium">Safe HITL automation share</span>
+                <span className="tabular-nums font-medium text-[var(--accent)]">
+                  {automationPercent}%
+                </span>
+              </div>
+              <Slider
+                value={[automationPercent]}
+                min={20}
+                max={80}
+                step={5}
+                onValueChange={([v]) => setAutomationPercent(v)}
+                aria-label="Safe human-in-the-loop automation share"
+              />
+              <span className="type-small text-[var(--muted)]">
+                Conservative share handled by bounded OpenAI agents
+              </span>
+            </div>
+
+            <div className="bg-[var(--bg)] p-5 flex flex-col gap-2">
+              <div className="flex items-baseline justify-between gap-2 type-small">
+                <span className="font-medium">Monthly qualified leads</span>
+                <span className="tabular-nums font-medium text-[var(--accent)]">
+                  {formatCompactNumber(monthlyLeads)}
+                </span>
+              </div>
+              <Slider
+                value={[monthlyLeads]}
+                min={20}
+                max={1000}
+                step={10}
+                onValueChange={([v]) => setMonthlyLeads(v)}
+                aria-label="Monthly qualified leads"
+              />
+              <span className="type-small text-[var(--muted)]">
+                Current monthly inbound demo or checkout inquiries
+              </span>
+            </div>
+
+            <div className="bg-[var(--bg)] p-5 flex flex-col gap-2">
+              <div className="flex items-baseline justify-between gap-2 type-small">
+                <span className="font-medium">Average contract / LTV</span>
+                <span className="tabular-nums font-medium text-[var(--accent)]">
+                  {formatCurrency(avgDealValue)}
+                </span>
+              </div>
+              <Slider
+                value={[avgDealValue]}
+                min={500}
+                max={75000}
+                step={500}
+                onValueChange={([v]) => setAvgDealValue(v)}
+                aria-label="Average contract value"
+              />
+              <span className="type-small text-[var(--muted)]">
+                Closed-won first-year ACV or customer LTV
+              </span>
+            </div>
+
+            <div className="bg-[var(--bg)] p-5 flex flex-col gap-2">
+              <div className="flex items-baseline justify-between gap-2 type-small">
+                <span className="font-medium">Target GEO citation lift</span>
+                <span className="tabular-nums font-medium text-[var(--accent)]">
+                  +{citationLiftPercent}%
+                </span>
+              </div>
+              <Slider
+                value={[citationLiftPercent]}
+                min={5}
+                max={50}
+                step={1}
+                onValueChange={([v]) => setCitationLiftPercent(v)}
+                aria-label="Target GEO citation lead lift percentage"
+              />
+              <span className="type-small text-[var(--muted)]">
+                Assumes {roiDefaults.closeRatePercent}% baseline lead-to-close rate
+              </span>
+            </div>
+          </div>
+        </div>
+
+        {/* Right Live Projection Ledger */}
+        <div className="lg:col-span-5 bg-[var(--ink)] text-[var(--bg)] p-6 sm:p-8 flex flex-col justify-between gap-8">
+          <div className="flex flex-col gap-6">
+            <span className="type-small text-[var(--field-dark-muted)]">
+              Modeled 12-month combined impact
+            </span>
+
+            <div>
+              <p className="text-[clamp(2.5rem,4.8vw,4.25rem)] font-medium leading-none tracking-[-0.045em] tabular-nums">
+                {formatCurrency(totalAnnualImpact)}
+              </p>
+              <p className="type-small text-[var(--field-dark-muted)] mt-2">
+                Estimated payback window on a {formatCurrency(roiDefaults.pilotInvestment)} pilot:{" "}
+                <strong className="text-[var(--bg)] font-medium tabular-nums">
+                  ~{paybackWeeks} weeks
+                </strong>
+              </p>
+            </div>
+
+            <div className="grid grid-cols-2 gap-3">
+              <div className="bg-[var(--field-dark-surface)] p-4 flex flex-col gap-1">
+                <span className="type-small text-[var(--field-dark-muted)]">
+                  Quarterly hours saved
+                </span>
+                <span className="type-lead font-medium tabular-nums">
+                  {formatCompactNumber(quarterlyHoursSaved)} hrs
+                </span>
+              </div>
+              <div className="bg-[var(--field-dark-surface)] p-4 flex flex-col gap-1">
+                <span className="type-small text-[var(--field-dark-muted)]">
+                  Annual labor value
+                </span>
+                <span className="type-lead font-medium tabular-nums">
+                  {formatCurrency(annualLaborValue)}
+                </span>
+              </div>
+              <div className="col-span-2 bg-[var(--field-dark-surface)] p-4 flex flex-col gap-1">
+                <span className="type-small text-[var(--field-dark-muted)]">
+                  Modeled annual GEO pipeline revenue ({Math.round(extraMonthlyLeads)} extra leads/mo)
+                </span>
+                <span className="type-lead font-medium tabular-nums">
+                  {formatCurrency(annualIncrementalRevenue)}
+                </span>
+              </div>
+            </div>
+
+            <p className="type-small text-[var(--field-dark-muted)]">
+              Planning estimate only, not a revenue guarantee. Request a 10-day audit for verified domain-specific baselines.
+            </p>
+          </div>
+
+          <Button asChild size="lg" className="w-full">
+            <Link href="/contact?plan=enterprise">
+              Review this model with an engineer
+            </Link>
+          </Button>
+        </div>
+      </div>
+    </div>
+  );
+}

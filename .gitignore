@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+
+# Next.js build & cache
+.next/
+out/
+*.tsbuildinfo
+
+# Environment & secrets
+.env
+.env*.local
+
+# Inspection / tooling scratch
+.taste-skill/
+*.log
+.DS_Store
+Thumbs.db
