@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { Search } from "lucide-react";
+import { ArrowRight, Search } from "lucide-react";
 import {
   blogCategories,
   blogPosts,
@@ -37,9 +37,8 @@ export function BlogBrowser() {
   }, [selectedCategory, normalized]);
 
   return (
-    <div className="flex flex-col gap-12">
-      {/* Filter & Instant Search Controls */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center bg-[var(--surface)] p-5 sm:p-6">
+    <div className="flex flex-col gap-10">
+      <div className="paper-card-oat p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
         <div
           className="lg:col-span-7 flex flex-wrap gap-2"
           role="group"
@@ -54,10 +53,10 @@ export function BlogBrowser() {
                 onClick={() => setSelectedCategory(cat)}
                 aria-pressed={active}
                 className={cn(
-                  "min-h-11 px-4 py-2 type-small font-medium transition-colors cursor-pointer",
+                  "min-h-10 rounded-[10px] px-4 py-2 font-[family-name:var(--font-editorial-sans)] text-[13px] font-medium transition-colors cursor-pointer",
                   active
-                    ? "bg-[var(--ink)] text-[var(--bg)]"
-                    : "bg-[var(--bg)] text-[var(--muted)] hover:text-[var(--ink)]"
+                    ? "bg-[var(--color-slate-dark)] text-[var(--color-ivory-light)]"
+                    : "bg-[var(--color-ivory-light)] text-[var(--muted)] border border-[var(--color-stone)] hover:text-[var(--color-slate-dark)]"
                 )}
               >
                 {cat}
@@ -68,7 +67,7 @@ export function BlogBrowser() {
 
         <div className="lg:col-span-5 relative">
           <Search
-            size={18}
+            size={16}
             aria-hidden="true"
             className="absolute left-4 top-1/2 -translate-y-1/2 text-[var(--muted)] pointer-events-none"
           />
@@ -78,20 +77,18 @@ export function BlogBrowser() {
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search GEO, llms.txt, RAG, ChatGPT Ads..."
             aria-label="Search blog articles"
-            className="bg-[var(--bg)] pl-11"
+            className="pl-11"
           />
         </div>
       </div>
 
-      {/* Results Count */}
       <p className="type-small text-[var(--muted)] tabular-nums">
         Showing {filtered.length} of {blogPosts.length} field studies and engineering guides
       </p>
 
-      {/* Editorial Grid */}
       {filtered.length === 0 ? (
-        <div className="bg-[var(--surface)] p-10 flex flex-col gap-4 items-start">
-          <p className="type-lead text-[var(--ink)]">
+        <div className="paper-card p-10 flex flex-col gap-4 items-start">
+          <p className="type-lead text-[var(--color-slate-dark)]">
             No articles matched &ldquo;{query}&rdquo;.
           </p>
           <button
@@ -100,80 +97,109 @@ export function BlogBrowser() {
               setQuery("");
               setSelectedCategory("All");
             }}
-            className="editorial-link type-small font-medium text-[var(--accent)] cursor-pointer"
+            className="inline-print-link type-small font-medium text-[var(--color-slate-dark)] cursor-pointer"
           >
             Reset filters
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {filtered.map((post, idx) => {
             const author = getTeamMemberById(post.authorId);
-            const isHeroSpan = idx === 0 && selectedCategory === "All" && !normalized;
+            const isLead = idx === 0 && selectedCategory === "All" && !normalized;
             return (
               <article
                 key={post.slug}
                 className={cn(
-                  "bg-[var(--surface)] flex flex-col justify-between",
-                  isHeroSpan ? "md:col-span-2 lg:col-span-12" : "lg:col-span-6"
+                  isLead
+                    ? "paper-card-manilla md:col-span-2 lg:col-span-3 p-6 sm:p-10"
+                    : "paper-card p-6 sm:p-7",
+                  "flex flex-col justify-between gap-6"
                 )}
               >
-                <Link
-                  href={`/blog/${post.slug}`}
+                <div
                   className={cn(
-                    "group grid gap-0 h-full",
-                    isHeroSpan ? "grid-cols-1 lg:grid-cols-12" : "grid-cols-1"
+                    "grid gap-6 items-center",
+                    isLead ? "grid-cols-1 lg:grid-cols-12" : "grid-cols-1"
                   )}
                 >
-                  <div className={isHeroSpan ? "lg:col-span-6" : ""}>
+                  <Link
+                    href={`/blog/${post.slug}`}
+                    data-cursor="Read"
+                    className={cn("block", isLead && "lg:col-span-6")}
+                  >
                     <ParallaxPhoto
                       assetKey={post.coverImage}
-                      aspectClass={isHeroSpan ? "aspect-[16/10] lg:h-full" : "aspect-[16/10]"}
-                      className={isHeroSpan ? "h-full" : ""}
+                      aspectClass="aspect-[16/10]"
+                      roundedClass="rounded-[18px]"
                       travelPercent={4}
-                      sizes={isHeroSpan ? "(max-width: 1024px) 100vw, 50vw" : "(max-width: 1024px) 100vw, 48vw"}
+                      sizes={
+                        isLead
+                          ? "(max-width: 1024px) 100vw, 50vw"
+                          : "(max-width: 1024px) 100vw, 31vw"
+                      }
                     />
-                  </div>
+                  </Link>
+
                   <div
                     className={cn(
-                      "p-6 sm:p-8 flex flex-col justify-between gap-6",
-                      isHeroSpan ? "lg:col-span-6" : ""
+                      "flex flex-col gap-3",
+                      isLead && "lg:col-span-6"
                     )}
                   >
-                    <div className="flex flex-col gap-3">
-                      <div className="flex flex-wrap items-center justify-between gap-2 type-small text-[var(--muted)]">
-                        <span className="font-medium text-[var(--accent)]">
-                          {post.category}
-                        </span>
-                        <time dateTime={post.updatedAt}>
-                          Updated {formatDate(post.updatedAt)}
-                        </time>
-                      </div>
-                      <h2 className="text-[clamp(1.4rem,2.2vw,2.1rem)] font-medium leading-[1.1] tracking-[-0.03em] text-[var(--ink)] group-hover:text-[var(--accent)] transition-colors">
-                        {post.title}
-                      </h2>
-                      <p className="type-body text-[var(--muted)]">
-                        {post.excerpt}
-                      </p>
-                      <p className="type-small bg-[var(--bg)] p-3.5 text-[var(--ink)] mt-1">
-                        <span className="font-medium">Key finding: </span>
-                        {post.tldr[0]}
-                      </p>
+                    <div className="flex flex-wrap items-center justify-between gap-2 font-[family-name:var(--font-editorial-sans)] text-[12px] text-[var(--muted)]">
+                      <span className="font-semibold text-[var(--color-slate-dark)]">
+                        {post.category}
+                      </span>
+                      <time dateTime={post.updatedAt}>
+                        Updated {formatDate(post.updatedAt)}
+                      </time>
                     </div>
 
-                    <div className="flex items-center justify-between gap-4 type-small text-[var(--muted)] pt-2">
-                      <span>
-                        <strong className="font-medium text-[var(--ink)]">
-                          {author.name}
-                        </strong>{" "}
-                        · {author.city}
-                      </span>
-                      <span className="tabular-nums shrink-0">
-                        {post.readingTimeMinutes} min read
-                      </span>
-                    </div>
+                    <h2
+                      className={cn(
+                        isLead ? "type-head" : "type-subheading-sans",
+                        "text-[var(--color-slate-dark)]"
+                      )}
+                    >
+                      <Link
+                        href={`/blog/${post.slug}`}
+                        data-cursor="Read"
+                        className="hover:underline underline-offset-4 decoration-1"
+                      >
+                        {post.title}
+                      </Link>
+                    </h2>
+
+                    <p className="type-body text-[var(--muted)]">
+                      {post.excerpt}
+                    </p>
+
+                    {isLead ? (
+                      <p className="type-small rounded-[14px] bg-[var(--color-ivory-light)] p-4 text-[var(--color-slate-dark)]">
+                        <strong className="font-semibold">Key finding: </strong>
+                        {post.tldr[0]}
+                      </p>
+                    ) : null}
                   </div>
-                </Link>
+                </div>
+
+                <div className="pt-4 border-t border-[var(--color-stone)]/80 flex items-center justify-between gap-4">
+                  <span className="font-[family-name:var(--font-editorial-sans)] text-[13px] text-[var(--muted)]">
+                    <strong className="font-medium text-[var(--color-slate-dark)]">
+                      {author.name}
+                    </strong>{" "}
+                    · {post.readingTimeMinutes} min read
+                  </span>
+                  <Link
+                    href={`/blog/${post.slug}`}
+                    data-cursor="Read"
+                    className="inline-print-link inline-flex items-center gap-1 font-[family-name:var(--font-editorial-sans)] text-[14px] font-medium text-[var(--color-slate-dark)] shrink-0"
+                  >
+                    <span>Read study</span>
+                    <ArrowRight size={14} strokeWidth={1.75} aria-hidden="true" />
+                  </Link>
+                </div>
               </article>
             );
           })}

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { homepageContent } from "@/data/homepage";
 import { mediaAssets } from "@/data/media";
 import { services } from "@/data/services";
@@ -10,6 +11,7 @@ import { formatDate } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import {
   InkFillStatement,
+  MagneticAction,
   ParallaxPhoto,
   RevealBlock,
   RollingFigure,
@@ -20,68 +22,71 @@ export function IntroEditorial() {
   return (
     <section
       aria-labelledby="intro-heading"
-      className="w-full bg-[var(--bg)] py-20 md:py-32"
+      className="w-full py-16 md:py-24"
     >
-      <div className="editorial-frame flex flex-col gap-10 md:gap-12">
-        {/* Top Editorial Row: Bold Heading on Left, Opening Ink-Fill Statement on the 42% Axis */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+      <div className="editorial-frame flex flex-col gap-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-start">
           <div className="lg:col-span-5">
-            <h2 id="intro-heading" className="type-head text-[var(--ink)]">
+            <h2
+              id="intro-heading"
+              className="type-display-serif text-[var(--color-slate-dark)]"
+            >
               {homepageContent.intro.heading}
             </h2>
           </div>
 
-          <div className="lg:col-start-6 lg:col-span-7 flex flex-col gap-5">
+          <div className="lg:col-span-7 flex flex-col gap-4">
             <InkFillStatement
               text={homepageContent.intro.statement}
-              className="type-lead max-w-[46ch]"
+              className="type-lead"
             />
-            <p className="type-body max-w-[56ch] text-[var(--muted)]">
+            <p className="type-body text-[var(--muted)]">
               {homepageContent.intro.body}
             </p>
           </div>
         </div>
 
-        {/* Bottom Balanced Editorial Grid: Full-Width Column Photo + Ink Note Left, 3-Row Shift Matrix Right */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-          <div className="lg:col-span-5 flex flex-col justify-between gap-0 bg-[var(--ink)] text-[var(--bg)]">
+        {/* Balanced Two-Column Warm Paper Layout: Oat Monograph Plate Left, 3 Ivory Shift Cards Right */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          <div className="lg:col-span-5 paper-card-oat p-5 sm:p-6 flex flex-col justify-between gap-6">
             <ParallaxPhoto
               assetKey={homepageContent.intro.imageKey}
               aspectClass="aspect-[4/3]"
-              travelPercent={6}
-              sizes="(max-width: 1024px) 100vw, 42vw"
+              roundedClass="rounded-[18px]"
+              travelPercent={5}
+              sizes="(max-width: 1024px) 100vw, 480px"
               cursorLabel="Inspect"
             />
-            <div className="p-6 sm:p-8 flex flex-col gap-3">
-              <p className="type-small font-medium text-[var(--bg)]">
+            <div className="px-2 pb-1 flex flex-col gap-2">
+              <p className="font-[family-name:var(--font-editorial-sans)] text-[14px] font-semibold text-[var(--color-slate-dark)]">
                 Austin, TX &amp; New York, NY
               </p>
-              <p className="type-small text-[var(--field-dark-muted)] max-w-[42ch]">
+              <p className="type-small text-[var(--muted)]">
                 {homepageContent.intro.sideNote}
               </p>
             </div>
           </div>
 
-          <div className="lg:col-start-6 lg:col-span-7 flex flex-col justify-between gap-4">
-            <div className="flex flex-col gap-3 flex-1">
+          <div className="lg:col-span-7 flex flex-col justify-between gap-4">
+            <div className="flex flex-col gap-4 flex-1">
               {homepageContent.intro.shifts.map((shift, idx) => (
                 <RevealBlock
                   key={shift.stage}
-                  delay={idx * 0.07}
-                  className="bg-[var(--surface)] p-6 sm:p-7 grid grid-cols-1 sm:grid-cols-12 gap-4 items-baseline flex-1"
+                  delay={idx * 0.06}
+                  className="paper-card p-6 grid grid-cols-1 sm:grid-cols-12 gap-4 items-baseline flex-1"
                 >
                   <div className="sm:col-span-3">
-                    <h3 className="type-body font-medium text-[var(--accent)]">
+                    <h3 className="font-[family-name:var(--font-editorial-sans)] text-[16px] font-semibold text-[var(--color-slate-dark)]">
                       {shift.stage}
                     </h3>
                   </div>
-                  <div className="sm:col-span-4 flex flex-col gap-1">
-                    <span className="type-small text-[var(--muted)]">
+                  <div className="sm:col-span-4">
+                    <p className="type-small text-[var(--muted)]">
                       Before: {shift.before}
-                    </span>
+                    </p>
                   </div>
-                  <div className="sm:col-span-5 flex flex-col gap-1">
-                    <p className="type-small font-medium text-[var(--ink)]">
+                  <div className="sm:col-span-5">
+                    <p className="type-small font-medium text-[var(--color-slate-dark)]">
                       Now: {shift.after}
                     </p>
                   </div>
@@ -89,16 +94,17 @@ export function IntroEditorial() {
               ))}
             </div>
 
-            <div className="bg-[var(--surface)] px-6 py-5 sm:px-7 flex flex-wrap items-center justify-between gap-4">
-              <p className="type-small text-[var(--muted)]">
-                Backed by live server-log audits and weekly multi-engine prompt evaluations.
+            <div className="paper-card-oat px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+              <p className="type-small text-[var(--color-slate-dark)]">
+                Backed by server-log crawler audits and weekly multi-engine evaluations.
               </p>
               <Link
                 href={homepageContent.intro.studyLinkHref}
                 data-cursor="Read"
-                className="editorial-link type-small font-medium text-[var(--accent)] shrink-0"
+                className="inline-print-link inline-flex items-center gap-1.5 font-[family-name:var(--font-editorial-sans)] text-[14px] font-medium text-[var(--color-slate-dark)] shrink-0"
               >
-                {homepageContent.intro.studyLinkLabel}
+                <span>{homepageContent.intro.studyLinkLabel}</span>
+                <ArrowRight size={14} strokeWidth={1.75} aria-hidden="true" />
               </Link>
             </div>
           </div>
@@ -108,118 +114,103 @@ export function IntroEditorial() {
   );
 }
 
-export function ComparisonShowcase() {
-  return (
-    <section
-      aria-labelledby="comparison-heading"
-      className="w-full bg-[var(--surface)] pt-20 md:pt-28 overflow-clip"
-    >
-      <div className="editorial-frame grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <div className="lg:col-span-5">
-          <h2 id="comparison-heading" className="type-head text-[var(--ink)]">
-            {homepageContent.showcase.heading}
-          </h2>
-        </div>
-        <div className="lg:col-start-6 lg:col-span-7">
-          <p className="type-body max-w-[58ch] text-[var(--ink)]">
-            {homepageContent.showcase.paragraph}
-          </p>
-        </div>
-      </div>
-
-      {/* Giant cropped side-by-side specimens (captions sit cleanly below/inside without acting as eyebrows) */}
-      <div className="editorial-frame mt-14 md:mt-20 grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-6 items-end">
-        <RevealBlock className="md:col-span-5 flex flex-col gap-4 overflow-clip">
-          <div className="h-[22svh] sm:h-[26svh] md:h-[32svh] overflow-clip">
-            <span
-              aria-hidden="true"
-              className="block text-[clamp(10rem,25vw,22rem)] font-medium leading-[0.8] tracking-[-0.06em] tabular-nums text-[var(--muted)] select-none"
-            >
-              {homepageContent.showcase.leftSpecimen}
-            </span>
-          </div>
-          <p className="type-small font-medium text-[var(--muted)] pb-6">
-            {homepageContent.showcase.leftCaption}
-          </p>
-        </RevealBlock>
-
-        <RevealBlock
-          delay={0.1}
-          className="md:col-start-6 md:col-span-7 flex flex-col gap-4 overflow-clip bg-[var(--ink)] md:bg-transparent px-6 pt-6 md:p-0 text-[var(--bg)] md:text-[var(--ink)]"
-        >
-          <div className="h-[22svh] sm:h-[26svh] md:h-[32svh] overflow-clip">
-            <span
-              aria-hidden="true"
-              className="block text-[clamp(10rem,25vw,22rem)] font-medium leading-[0.8] tracking-[-0.06em] tabular-nums text-[var(--bg)] md:text-[var(--ink)] select-none"
-            >
-              {homepageContent.showcase.rightSpecimen}
-            </span>
-          </div>
-          <p className="type-small font-medium text-[var(--field-dark-ink)] md:text-[var(--accent)] pb-6">
-            {homepageContent.showcase.rightCaption}
-          </p>
-        </RevealBlock>
-      </div>
-    </section>
-  );
-}
-
+/**
+ * Three-Column Ivory Light Release-Style Practice Grid (#faf9f5, 24px radius, 1px #cccbc8 border)
+ */
 export function ServicesEditorialIndex() {
   return (
     <section
       aria-labelledby="services-heading"
-      className="w-full bg-[var(--bg)] py-20 md:py-32"
+      className="w-full py-16 md:py-24"
     >
-      <div className="editorial-frame flex flex-col gap-12">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
-          <div className="lg:col-span-5">
-            <h2 id="services-heading" className="type-head text-[var(--ink)]">
+      <div className="editorial-frame flex flex-col gap-10">
+        <div className="pt-10 border-t border-[var(--color-stone)] flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div className="flex flex-col gap-3 max-w-[46ch]">
+            <h2
+              id="services-heading"
+              className="type-display-serif text-[var(--color-slate-dark)]"
+            >
               Five practices, one stack
             </h2>
-          </div>
-          <div className="lg:col-start-6 lg:col-span-7 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-            <p className="type-body max-w-[48ch] text-[var(--muted)]">
-              Every service is delivered by US engineers and search researchers who write production code, not slide decks.
+            <p className="type-body text-[var(--muted)]">
+              Every service is executed by onshore search architects and full-stack OpenAI engineers who ship production code.
             </p>
-            <Link
-              href="/services"
-              className="editorial-link type-small font-medium text-[var(--ink)] shrink-0"
-            >
-              Explore all services
-            </Link>
           </div>
+          <Link
+            href="/services"
+            className="inline-print-link inline-flex items-center gap-1.5 font-[family-name:var(--font-editorial-sans)] text-[15px] font-medium text-[var(--color-slate-dark)] shrink-0"
+          >
+            <span>Explore all practices</span>
+            <ArrowRight size={15} strokeWidth={1.75} aria-hidden="true" />
+          </Link>
         </div>
 
-        <div className="flex flex-col gap-3">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {services.map((service, index) => (
             <RevealBlock key={service.slug} delay={index * 0.05}>
-              <Link
-                href={`/services/${service.slug}`}
-                data-cursor="Explore"
-                className="group grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-baseline bg-[var(--surface)] px-6 py-7 sm:px-8 sm:py-8 transition-colors duration-200 hover:bg-[var(--ink)] hover:text-[var(--bg)]"
-              >
-                <div className="lg:col-span-4 flex flex-col gap-1">
-                  <span className="type-lead font-medium">{service.name}</span>
-                  <span className="type-small text-[var(--muted)] group-hover:text-[var(--field-dark-muted)]">
-                    {service.serviceType}
-                  </span>
+              <article className="paper-card h-full p-7 flex flex-col justify-between gap-6 transition-colors duration-200 hover:bg-[var(--color-oat-warm)]/45">
+                <div className="flex flex-col gap-3">
+                  <div className="flex items-baseline justify-between gap-2 font-[family-name:var(--font-editorial-sans)] text-[13px] text-[var(--muted)]">
+                    <span>{service.serviceType}</span>
+                    <span className="tabular-nums font-medium text-[var(--color-slate-dark)]">
+                      {service.startingPrice}
+                    </span>
+                  </div>
+                  <h3 className="type-subheading-sans text-[var(--color-slate-dark)]">
+                    <Link
+                      href={`/services/${service.slug}`}
+                      data-cursor="Explore"
+                      className="hover:underline underline-offset-4 decoration-1"
+                    >
+                      {service.name}
+                    </Link>
+                  </h3>
+                  <p className="type-body text-[var(--muted)]">
+                    {service.summary}
+                  </p>
                 </div>
 
-                <p className="lg:col-span-5 type-body text-[var(--ink)] group-hover:text-[var(--field-dark-ink)]">
-                  {service.summary}
-                </p>
-
-                <div className="lg:col-span-3 flex flex-row lg:flex-col justify-between lg:items-end gap-1 type-small">
-                  <span className="font-medium tabular-nums">
-                    {service.startingPrice}
-                  </span>
-                  <span className="text-[var(--muted)] group-hover:text-[var(--field-dark-muted)]">
+                <div className="flex items-center justify-between gap-4 pt-4 border-t border-[var(--color-stone)]">
+                  <span className="font-[family-name:var(--font-editorial-sans)] text-[13px] text-[var(--muted)]">
                     {service.typicalTimeline}
                   </span>
+                  <Link
+                    href={`/services/${service.slug}`}
+                    data-cursor="Explore"
+                    className="inline-print-link inline-flex items-center gap-1.5 font-[family-name:var(--font-editorial-sans)] text-[14px] font-medium text-[var(--color-slate-dark)] shrink-0"
+                  >
+                    <span>Details</span>
+                    <ArrowRight size={14} strokeWidth={1.75} aria-hidden="true" />
+                  </Link>
                 </div>
-              </Link>
+              </article>
             </RevealBlock>
           ))}
+
+          {/* 6th Card: Warm Manilla Invitation completing the balanced 3x2 grid */}
+          <RevealBlock delay={0.25}>
+            <article className="paper-card-manilla h-full p-7 flex flex-col justify-between gap-6">
+              <div className="flex flex-col gap-3">
+                <span className="font-[family-name:var(--font-editorial-sans)] text-[12px] font-semibold text-[var(--color-slate-dark)]">
+                  Vertical Playbooks
+                </span>
+                <h3 className="type-subheading-sans text-[var(--color-slate-dark)]">
+                  Built for regulated US industries
+                </h3>
+                <p className="type-body text-[var(--color-slate-dark)]">
+                  Explore dedicated GEO and Zero Data Retention architectures across B2B SaaS, D2C Commerce, Legal &amp; Finance, and Healthcare.
+                </p>
+              </div>
+              <Link
+                href="/industries"
+                data-cursor="Explore"
+                className="inline-print-link inline-flex items-center gap-1.5 font-[family-name:var(--font-editorial-sans)] text-[14px] font-medium text-[var(--color-slate-dark)] w-fit"
+              >
+                <span>Browse four industry playbooks</span>
+                <ArrowRight size={14} strokeWidth={1.75} aria-hidden="true" />
+              </Link>
+            </article>
+          </RevealBlock>
         </div>
       </div>
     </section>
@@ -230,18 +221,21 @@ export function LiveGraderSection() {
   return (
     <section
       aria-labelledby="live-grader-heading"
-      className="w-full bg-[var(--bg)] py-20 md:py-28"
+      className="w-full py-16 md:py-24"
     >
-      <div className="editorial-frame flex flex-col gap-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
+      <div className="editorial-frame flex flex-col gap-8">
+        <div className="pt-10 border-t border-[var(--color-stone)] grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
           <div className="lg:col-span-5">
-            <h2 id="live-grader-heading" className="type-head text-[var(--ink)]">
+            <h2
+              id="live-grader-heading"
+              className="type-display-serif text-[var(--color-slate-dark)]"
+            >
               Check your site now
             </h2>
           </div>
-          <div className="lg:col-start-6 lg:col-span-7">
+          <div className="lg:col-span-7">
             <p className="type-body max-w-[52ch] text-[var(--muted)]">
-              Before booking a discovery call, score your site against the five retrieval gates OAI-SearchBot and PerplexityBot evaluate first.
+              Before booking a discovery call, score your site against the five technical gates OAI-SearchBot and PerplexityBot evaluate first.
             </p>
           </div>
         </div>
@@ -251,172 +245,140 @@ export function LiveGraderSection() {
   );
 }
 
-export function ProcessStaircase() {
-  const columnStarts = [
-    "lg:col-start-1 lg:col-span-6",
-    "lg:col-start-3 lg:col-span-6",
-    "lg:col-start-5 lg:col-span-6",
-    "lg:col-start-7 lg:col-span-6",
-  ];
-  const mobileIndents = ["pl-0", "pl-3 sm:pl-8", "pl-6 sm:pl-14", "pl-9 sm:pl-20"];
-
-  return (
-    <section
-      aria-labelledby="process-heading"
-      className="w-full bg-[var(--surface)] py-20 md:py-32"
-    >
-      <div className="editorial-frame">
-        {/* First staircase line serves directly as the section heading (zero small eyebrow above) */}
-        <ol className="flex flex-col gap-10 md:gap-14">
-          {homepageContent.process.stages.map((stage, idx) => (
-            <li key={stage.line} className="grid grid-cols-1 lg:grid-cols-12">
-              <RevealBlock
-                delay={idx * 0.08}
-                className={`${columnStarts[idx]} ${mobileIndents[idx]} lg:pl-0 flex flex-col gap-3`}
-              >
-                {idx === 0 ? (
-                  <h2 id="process-heading" className="type-head text-[var(--ink)]">
-                    {stage.line}
-                  </h2>
-                ) : (
-                  <p
-                    className={`type-head ${
-                      stage.accent ? "text-[var(--accent)]" : "text-[var(--ink)]"
-                    }`}
-                  >
-                    {stage.line}
-                  </p>
-                )}
-                <p className="type-body max-w-[38ch] text-[var(--muted)]">
-                  {stage.detail}
-                </p>
-              </RevealBlock>
-            </li>
-          ))}
-        </ol>
-      </div>
-    </section>
-  );
-}
-
 export function StatsLedger() {
   return (
     <section
       aria-labelledby="stats-heading"
-      className="w-full bg-[var(--bg)] py-20 md:py-32"
+      className="w-full py-16 md:py-24"
     >
-      <div className="editorial-frame grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-start">
-        <div className="lg:col-span-5 lg:sticky lg:top-28 flex flex-col gap-5">
-          <h2 id="stats-heading" className="type-head">
-            <span className="block text-[var(--muted)]">
-              {homepageContent.stats.headingLine1}
-            </span>
-            <span className="block text-[var(--ink)]">
-              {homepageContent.stats.headingLine2}
-            </span>
-          </h2>
-          <p className="type-small max-w-[34ch] text-[var(--muted)]">
-            {homepageContent.stats.footnote}
-          </p>
-        </div>
-
-        {/* Decimal-Aligned Figures Stack */}
-        <div className="lg:col-start-6 lg:col-span-7 flex flex-col gap-8 md:gap-10">
-          {homepageContent.stats.rows.map((row, idx) => (
-            <RevealBlock
-              key={row.caption}
-              delay={idx * 0.06}
-              className="grid grid-cols-[minmax(4.5rem,auto)_minmax(2.4rem,auto)_1fr] sm:grid-cols-[7.5rem_4.5rem_1fr] items-baseline gap-x-1 sm:gap-x-3"
+      <div className="editorial-frame">
+        <div className="pt-10 border-t border-[var(--color-stone)] grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          <div className="lg:col-span-5 lg:sticky lg:top-28 flex flex-col gap-4">
+            <h2
+              id="stats-heading"
+              className="type-display-serif text-[var(--color-slate-dark)]"
             >
-              <div className="text-right type-display text-[var(--ink)]">
-                <RollingFigure value={row.whole} />
-              </div>
-              <div className="text-left type-display text-[var(--accent)]">
-                {row.decimal ? <RollingFigure value={row.decimal} /> : null}
-              </div>
-              <p className="col-span-3 sm:col-span-1 mt-2 sm:mt-0 type-small text-[var(--muted)] max-w-[34ch] leading-snug">
-                {row.caption}
-              </p>
-            </RevealBlock>
-          ))}
+              {homepageContent.stats.headingLine1}{" "}
+              {homepageContent.stats.headingLine2}
+            </h2>
+            <p className="type-small max-w-[36ch] text-[var(--muted)]">
+              {homepageContent.stats.footnote}
+            </p>
+          </div>
+
+          <div className="lg:col-span-7 flex flex-col">
+            {homepageContent.stats.rows.map((row, idx) => (
+              <RevealBlock
+                key={row.caption}
+                delay={idx * 0.05}
+                className="py-7 border-b border-[var(--color-stone)] first:pt-0 grid grid-cols-[minmax(4.5rem,auto)_minmax(2.2rem,auto)_1fr] sm:grid-cols-[7.5rem_3.75rem_1fr] items-baseline gap-x-1 sm:gap-x-3"
+              >
+                <div className="text-right font-[family-name:var(--font-editorial-serif)] text-[clamp(2.85rem,5vw,4.25rem)] leading-none text-[var(--color-slate-dark)]">
+                  <RollingFigure value={row.whole} />
+                </div>
+                <div className="text-left font-[family-name:var(--font-editorial-serif)] text-[clamp(2.85rem,5vw,4.25rem)] leading-none text-[var(--muted)]">
+                  {row.decimal ? <RollingFigure value={row.decimal} /> : null}
+                </div>
+                <p className="col-span-3 sm:col-span-1 mt-2 sm:mt-0 type-body text-[var(--color-slate-dark)]">
+                  {row.caption}
+                </p>
+              </RevealBlock>
+            ))}
+          </div>
         </div>
       </div>
     </section>
   );
 }
 
+/**
+ * Exact Anthropic Three-Column Release Grid for Field Research & Blog (#faf9f5, 24px radius, 1px #cccbc8)
+ */
 export function BlogEditorialPreview() {
   const featured = getFeaturedBlogPosts();
 
   return (
     <section
       aria-labelledby="research-heading"
-      className="w-full bg-[var(--surface)] py-20 md:py-32"
+      className="w-full py-16 md:py-24"
     >
-      <div className="editorial-frame flex flex-col gap-12">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
-          <div className="lg:col-span-5">
-            <h2 id="research-heading" className="type-head text-[var(--ink)]">
+      <div className="editorial-frame flex flex-col gap-10">
+        <div className="pt-10 border-t border-[var(--color-stone)] flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div className="flex flex-col gap-3 max-w-[48ch]">
+            <h2
+              id="research-heading"
+              className="type-display-serif text-[var(--color-slate-dark)]"
+            >
               Field research &amp; guides
             </h2>
-          </div>
-          <div className="lg:col-start-6 lg:col-span-7 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-            <p className="type-body max-w-[48ch] text-[var(--muted)]">
-              Long-form engineering and GEO guides written by our practice leads, complete with code blocks, tables, and testable benchmarks.
+            <p className="type-body text-[var(--muted)]">
+              Long-form GEO studies and engineering guides written by our Austin and New York practice leads, with real code and tables.
             </p>
-            <Link
-              href="/blog"
-              className="editorial-link type-small font-medium text-[var(--ink)] shrink-0"
-            >
-              Read all 8 articles
-            </Link>
           </div>
+          <Link
+            href="/blog"
+            className="inline-print-link inline-flex items-center gap-1.5 font-[family-name:var(--font-editorial-sans)] text-[15px] font-medium text-[var(--color-slate-dark)] shrink-0"
+          >
+            <span>Read all 8 articles</span>
+            <ArrowRight size={15} strokeWidth={1.75} aria-hidden="true" />
+          </Link>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {featured.map((post, idx) => {
             const author = getTeamMemberById(post.authorId);
-            const isLead = idx === 0;
             return (
-              <RevealBlock
-                key={post.slug}
-                delay={idx * 0.08}
-                className={isLead ? "lg:col-span-6" : "lg:col-span-3"}
-              >
-                <article className="h-full flex flex-col justify-between bg-[var(--bg)]">
-                  <Link href={`/blog/${post.slug}`} data-cursor="Read" className="group block">
-                    <ParallaxPhoto
-                      assetKey={post.coverImage}
-                      aspectClass={isLead ? "aspect-[16/10]" : "aspect-[4/3]"}
-                      travelPercent={5}
-                      sizes={
-                        isLead
-                          ? "(max-width: 1024px) 100vw, 50vw"
-                          : "(max-width: 1024px) 100vw, 25vw"
-                      }
-                    />
-                    <div className="p-6 flex flex-col gap-3">
-                      <h3 className="type-lead font-medium text-[var(--ink)] group-hover:text-[var(--accent)] transition-colors">
-                        {post.shortTitle}
-                      </h3>
-                      <p className="type-small text-[var(--muted)] leading-relaxed">
-                        {post.excerpt}
-                      </p>
-                      <div className="flex flex-wrap items-center justify-between gap-2 type-small text-[var(--muted)] pt-1">
-                        <span>{post.category}</span>
-                        <time dateTime={post.updatedAt}>
-                          {formatDate(post.updatedAt)}
-                        </time>
-                      </div>
+              <RevealBlock key={post.slug} delay={idx * 0.07}>
+                <article className="paper-card h-full p-6 sm:p-7 flex flex-col justify-between gap-6">
+                  <div className="flex flex-col gap-4">
+                    <Link
+                      href={`/blog/${post.slug}`}
+                      data-cursor="Read"
+                      className="block"
+                    >
+                      <ParallaxPhoto
+                        assetKey={post.coverImage}
+                        aspectClass="aspect-[16/10]"
+                        roundedClass="rounded-[16px]"
+                        travelPercent={4}
+                        sizes="(max-width: 768px) 100vw, 31vw"
+                      />
+                    </Link>
+
+                    <div className="flex items-center justify-between gap-2 font-[family-name:var(--font-editorial-sans)] text-[13px] text-[var(--muted)]">
+                      <span>{post.category}</span>
+                      <time dateTime={post.updatedAt}>
+                        {formatDate(post.updatedAt)}
+                      </time>
                     </div>
-                  </Link>
-                  <div className="px-6 pb-6 pt-2 flex items-center justify-between gap-3 type-small text-[var(--muted)]">
-                    <span className="font-medium text-[var(--ink)]">
-                      {author.name}
+
+                    <h3 className="type-subheading-sans text-[var(--color-slate-dark)]">
+                      <Link
+                        href={`/blog/${post.slug}`}
+                        data-cursor="Read"
+                        className="hover:underline underline-offset-4 decoration-1"
+                      >
+                        {post.shortTitle}
+                      </Link>
+                    </h3>
+
+                    <p className="type-body text-[var(--muted)]">
+                      {post.excerpt}
+                    </p>
+                  </div>
+
+                  <div className="pt-4 border-t border-[var(--color-stone)] flex items-center justify-between gap-3">
+                    <span className="font-[family-name:var(--font-editorial-sans)] text-[13px] text-[var(--muted)]">
+                      {author.name} · {post.readingTimeMinutes} min
                     </span>
-                    <span className="tabular-nums">
-                      {post.readingTimeMinutes} min read
-                    </span>
+                    <Link
+                      href={`/blog/${post.slug}`}
+                      data-cursor="Read"
+                      className="inline-print-link inline-flex items-center gap-1 font-[family-name:var(--font-editorial-sans)] text-[14px] font-medium text-[var(--color-slate-dark)] shrink-0"
+                    >
+                      <span>Read</span>
+                      <ArrowRight size={14} strokeWidth={1.75} aria-hidden="true" />
+                    </Link>
                   </div>
                 </article>
               </RevealBlock>
@@ -428,72 +390,99 @@ export function BlogEditorialPreview() {
   );
 }
 
+/**
+ * Flat Two-Card Paper Pricing (Ivory Light #faf9f5 vs Manilla Featured #f5e3c7 — single Clay CTA)
+ */
 export function TwoFieldPricing() {
   const auditPlan = pricingTiers[0];
   const partnerPlan = pricingTiers[1];
 
   return (
-    <section aria-label="Primary engagement pricing" className="w-full">
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-0">
-        {/* Left Field (5 cols): Archival Stone Surface */}
-        <div className="order-2 lg:order-1 lg:col-span-5 bg-[var(--surface)] text-[var(--ink)] min-h-[64svh] lg:min-h-[82svh] p-8 sm:p-10 lg:p-12 flex flex-col justify-between gap-12">
-          <div className="flex flex-col gap-5">
-            <h2 className="type-head text-[var(--ink)]">{auditPlan.name}</h2>
-            <p className="type-lead max-w-[26ch] text-[var(--ink)]">
-              {auditPlan.tagline}
-            </p>
-            <p className="type-body max-w-[40ch] text-[var(--muted)] pt-2">
-              {auditPlan.includedSummary}
+    <section
+      aria-labelledby="pricing-preview-heading"
+      className="w-full py-16 md:py-24"
+    >
+      <div className="editorial-frame flex flex-col gap-10">
+        <div className="pt-10 border-t border-[var(--color-stone)] flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div className="flex flex-col gap-3 max-w-[46ch]">
+            <h2
+              id="pricing-preview-heading"
+              className="type-display-serif text-[var(--color-slate-dark)]"
+            >
+              Engagement models
+            </h2>
+            <p className="type-body text-[var(--muted)]">
+              Transparent fixed-fee audits and quarterly senior US retainers with zero API token or media spend markup.
             </p>
           </div>
-
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
-            <div className="flex items-baseline gap-3">
-              <span className="type-display tabular-nums text-[var(--ink)]">
-                {auditPlan.price}
-              </span>
-              <span className="type-small text-[var(--muted)]">
-                {auditPlan.period}
-              </span>
-            </div>
-            <Button asChild variant="ink" size="lg" data-cursor="Audit">
-              <Link href={auditPlan.ctaHref}>{auditPlan.ctaLabel}</Link>
-            </Button>
-          </div>
+          <Link
+            href="/pricing"
+            className="inline-print-link inline-flex items-center gap-1.5 font-[family-name:var(--font-editorial-sans)] text-[15px] font-medium text-[var(--color-slate-dark)] shrink-0"
+          >
+            <span>Compare all three tiers</span>
+            <ArrowRight size={15} strokeWidth={1.75} aria-hidden="true" />
+          </Link>
         </div>
 
-        {/* Right Field (7 cols): Solid Oxblood Print Red Field */}
-        <div className="order-1 lg:order-2 lg:col-span-7 bg-[var(--accent)] text-[var(--accent-ink)] min-h-[68svh] lg:min-h-[82svh] p-8 sm:p-10 lg:p-12 flex flex-col justify-between gap-12">
-          <div className="flex flex-col gap-5">
-            <h2 className="type-head text-[var(--accent-ink)]">
-              {partnerPlan.name}
-            </h2>
-            <p className="type-lead max-w-[30ch] text-[var(--accent-ink)]">
-              {partnerPlan.tagline}
-            </p>
-            <p className="type-body max-w-[48ch] text-[var(--accent-ink)]/90 pt-2">
-              {partnerPlan.includedSummary}
-            </p>
-            <Link
-              href="/pricing"
-              className="editorial-link type-small font-medium text-[var(--accent-ink)] w-fit pt-2"
-            >
-              Compare all three engagement models &amp; Enterprise RAG pricing
-            </Link>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          {/* Ivory Light Card (#faf9f5, 24px radius, 1px stone border) */}
+          <div className="lg:col-span-5 paper-card p-8 sm:p-10 flex flex-col justify-between gap-10">
+            <div className="flex flex-col gap-4">
+              <h3 className="type-subheading-sans text-[var(--color-slate-dark)]">
+                {auditPlan.name}
+              </h3>
+              <p className="type-lead text-[var(--color-slate-dark)]">
+                {auditPlan.tagline}
+              </p>
+              <p className="type-body text-[var(--muted)]">
+                {auditPlan.includedSummary}
+              </p>
+            </div>
+
+            <div className="pt-6 border-t border-[var(--color-stone)] flex flex-wrap items-end justify-between gap-6">
+              <div className="flex items-baseline gap-2.5">
+                <span className="font-[family-name:var(--font-editorial-serif)] text-[clamp(2.5rem,4.5vw,3.5rem)] leading-none tabular-nums text-[var(--color-slate-dark)]">
+                  {auditPlan.price}
+                </span>
+                <span className="type-small text-[var(--muted)]">
+                  {auditPlan.period}
+                </span>
+              </div>
+              <Button asChild variant="ink" size="default" data-cursor="Audit">
+                <Link href={auditPlan.ctaHref}>{auditPlan.ctaLabel}</Link>
+              </Button>
+            </div>
           </div>
 
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
-            <div className="flex items-baseline gap-3">
-              <span className="type-display tabular-nums text-[var(--accent-ink)]">
-                {partnerPlan.price}
-              </span>
-              <span className="type-small text-[var(--accent-ink)]/90">
-                {partnerPlan.period}
-              </span>
+          {/* Manilla Featured Card (#f5e3c7, 24px radius, zero shadow — Single Clay CTA) */}
+          <div className="lg:col-span-7 paper-card-manilla p-8 sm:p-10 flex flex-col justify-between gap-10">
+            <div className="flex flex-col gap-4">
+              <h3 className="type-subheading-sans text-[var(--color-slate-dark)]">
+                {partnerPlan.name}
+              </h3>
+              <p className="type-lead text-[var(--color-slate-dark)]">
+                {partnerPlan.tagline}
+              </p>
+              <p className="type-body text-[var(--color-slate-dark)]">
+                {partnerPlan.includedSummary}
+              </p>
             </div>
-            <Button asChild variant="paper" size="lg" data-cursor="Partner">
-              <Link href={partnerPlan.ctaHref}>{partnerPlan.ctaLabel}</Link>
-            </Button>
+
+            <div className="pt-6 border-t border-[var(--color-slate-dark)]/15 flex flex-wrap items-end justify-between gap-6">
+              <div className="flex items-baseline gap-2.5">
+                <span className="font-[family-name:var(--font-editorial-serif)] text-[clamp(2.75rem,5vw,4rem)] leading-none tabular-nums text-[var(--color-slate-dark)]">
+                  {partnerPlan.price}
+                </span>
+                <span className="type-small text-[var(--color-slate-dark)]">
+                  {partnerPlan.period}
+                </span>
+              </div>
+              <MagneticAction>
+                <Button asChild variant="default" size="lg" data-cursor="Partner">
+                  <Link href={partnerPlan.ctaHref}>{partnerPlan.ctaLabel}</Link>
+                </Button>
+              </MagneticAction>
+            </div>
           </div>
         </div>
       </div>
@@ -503,31 +492,28 @@ export function TwoFieldPricing() {
 
 export function OpenFaqTable() {
   return (
-    <section
-      aria-labelledby="faq-heading"
-      className="w-full bg-[var(--bg)] py-20 md:py-32"
-    >
-      <div className="editorial-frame flex flex-col gap-14 md:gap-18">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div className="lg:col-span-6">
-            <h2 id="faq-heading" className="type-head text-[var(--muted)]">
-              {homepageContent.faqs.heading}
-            </h2>
-          </div>
+    <section aria-labelledby="faq-heading" className="w-full py-16 md:py-24">
+      <div className="editorial-frame flex flex-col gap-10">
+        <div className="pt-10 border-t border-[var(--color-stone)]">
+          <h2
+            id="faq-heading"
+            className="type-display-serif text-[var(--color-slate-dark)]"
+          >
+            {homepageContent.faqs.heading}
+          </h2>
         </div>
 
-        {/* Every answer stays open for direct scannability */}
-        <div className="flex flex-col gap-12 md:gap-16">
+        <div className="flex flex-col">
           {homepageContent.faqs.items.map((item, idx) => (
             <RevealBlock
               key={item.question}
               delay={idx * 0.04}
-              className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 items-baseline"
+              className="py-8 border-b border-[var(--color-stone)] grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-10 items-baseline"
             >
-              <h3 className="lg:col-span-6 type-lead font-medium text-[var(--ink)]">
+              <h3 className="lg:col-span-5 type-subheading-sans text-[var(--color-slate-dark)]">
                 {item.question}
               </h3>
-              <p className="lg:col-start-8 lg:col-span-5 type-body max-w-[44ch] text-[var(--ink)]">
+              <p className="lg:col-span-7 type-body text-[var(--color-slate-dark)] max-w-[54ch]">
                 {item.answer}
               </p>
             </RevealBlock>
@@ -542,40 +528,13 @@ export function EditorialCtaBand() {
   const portrait = mediaAssets[homepageContent.cta.portraitKey];
 
   return (
-    <section aria-label="Start an engagement" className="w-full">
-      {/* Gutterless 3-Photo Edge-to-Edge Strip */}
-      <div className="grid grid-cols-2 md:grid-cols-3 gap-0 w-full">
-        {homepageContent.cta.stripImages.map((imgKey, idx) => {
-          const asset = mediaAssets[imgKey];
-          return (
-            <div
-              key={imgKey}
-              className={`relative h-[30svh] md:h-[38svh] overflow-clip bg-[var(--ink)] ${
-                idx === 0 ? "col-span-2 md:col-span-1" : "col-span-1"
-              }`}
-            >
-              <Image
-                src={asset.src}
-                alt={asset.alt}
-                fill
-                sizes="(max-width: 768px) 100vw, 34vw"
-                className="object-cover photo-archival"
-              />
-            </div>
-          );
-        })}
-      </div>
-
-      {/* Directly Beneath: Flat Mineral Field with Underlined Action + Partner Portrait */}
-      <div className="w-full bg-[var(--surface)] text-[var(--ink)] py-14 md:py-20">
-        <div className="editorial-frame grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
-          <div className="lg:col-span-8 flex flex-col gap-6">
-            <p className="type-lead font-medium max-w-[40ch] text-[var(--ink)]">
+    <section aria-label="Start an engagement" className="w-full pt-8 pb-20 md:pb-28">
+      <div className="editorial-frame">
+        <div className="paper-card-manilla p-8 sm:p-12 lg:p-16 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div className="lg:col-span-8 flex flex-col items-start gap-6">
+            <p className="type-head text-[var(--color-slate-dark)] max-w-[34ch]">
               {homepageContent.cta.statementBefore}
-              <Link
-                href="/contact"
-                className="text-[var(--accent)] underline decoration-4 underline-offset-[6px] hover:text-[var(--ink)] transition-colors"
-              >
+              <Link href="/contact" className="inline-print-link">
                 {homepageContent.cta.linkPhrase}
               </Link>
               {homepageContent.cta.statementAfter}
@@ -584,21 +543,36 @@ export function EditorialCtaBand() {
               <p>{homepageContent.cta.subline1}</p>
               <p>{homepageContent.cta.subline2}</p>
             </div>
+            <div className="flex flex-wrap items-center gap-5 pt-2">
+              <MagneticAction>
+                <Button asChild variant="default" size="lg" data-cursor="Audit">
+                  <Link href="/contact">Book an audit</Link>
+                </Button>
+              </MagneticAction>
+              <Button asChild variant="ivory" size="default">
+                <Link href="/tools">Try readiness grader</Link>
+              </Button>
+            </div>
           </div>
 
-          <div className="lg:col-start-11 lg:col-span-2 flex items-end justify-end">
-            <figure className="flex flex-col items-end gap-2">
-              <div className="relative w-28 sm:w-36 aspect-[3/4] overflow-clip bg-[var(--ink)]">
+          <div className="lg:col-span-4 flex justify-start lg:justify-end">
+            <figure className="paper-card p-3 flex flex-col gap-3 w-52 sm:w-60">
+              <div className="relative aspect-[3/4] w-full overflow-clip rounded-[16px]">
                 <Image
                   src={portrait.src}
                   alt={portrait.alt}
                   fill
-                  sizes="150px"
-                  className="object-cover photo-archival"
+                  sizes="240px"
+                  className="object-cover"
                 />
               </div>
-              <figcaption className="type-small text-[var(--muted)] text-right">
-                Claire Callahan
+              <figcaption className="px-2 pb-1 flex flex-col">
+                <span className="font-[family-name:var(--font-editorial-sans)] text-[14px] font-semibold text-[var(--color-slate-dark)]">
+                  Claire Callahan
+                </span>
+                <span className="font-[family-name:var(--font-editorial-sans)] text-[12px] text-[var(--muted)]">
+                  Managing Partner · Austin, TX
+                </span>
               </figcaption>
             </figure>
           </div>

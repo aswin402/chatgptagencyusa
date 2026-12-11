@@ -8,7 +8,7 @@ export const metadata = buildMetadata({
   description:
     "Explore our US engagement blueprints across B2B SaaS GEO, D2C ChatGPT Ads, zero-data-retention legal RAG, and multi-location healthcare citations.",
   path: "/work",
-  image: "/images/ai-saas-workstation.jpg",
+  image: "/images/plate-prompt-taxonomy.jpg",
 });
 
 export default function WorkPage() {

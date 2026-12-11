@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Hanken_Grotesk } from "next/font/google";
+import { DM_Sans, Source_Serif_4 } from "next/font/google";
 import "./globals.css";
 import { siteConfig } from "@/config/site";
 import { organizationJsonLd } from "@/lib/seo";
@@ -10,10 +10,17 @@ import { EditorialCursor } from "@/components/motion/editorial-cursor";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 
-const hankenGrotesk = Hanken_Grotesk({
+const sourceSerif = Source_Serif_4({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-hanken",
+  weight: ["400", "600"],
+  variable: "--font-source-serif",
+  display: "swap",
+});
+
+const dmSans = DM_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-dm-sans",
   display: "swap",
 });
 
@@ -57,11 +64,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={hankenGrotesk.variable}>
-      <body className="min-h-[100svh] flex flex-col bg-[var(--bg)] text-[var(--ink)] antialiased">
+    <html
+      lang="en"
+      className={`${sourceSerif.variable} ${dmSans.variable}`}
+    >
+      <body className="min-h-[100svh] flex flex-col bg-[var(--color-ivory-medium)] text-[var(--color-slate-dark)] antialiased">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:bg-[var(--accent)] focus:text-[var(--accent-ink)] focus:px-4 focus:py-2 type-small font-medium"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-4 focus:z-[100] focus:bg-[var(--color-ivory-light)] focus:text-[var(--color-slate-dark)] focus:border focus:border-[var(--color-stone)] focus:rounded-b-[8px] focus:px-4 focus:py-2 type-small font-medium"
         >
           Skip to main content
         </a>

@@ -15,93 +15,67 @@ export default function OpenGraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#E6E6E4",
-          color: "#161616",
-          padding: 0,
+          background: "#F0EEE6",
+          color: "#141413",
+          padding: 48,
         }}
       >
-        {/* Top Masthead Bar matching the live site's 60-30-10 identity */}
-        <div style={{ display: "flex", width: "100%", height: 76 }}>
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              padding: "0 36px",
-              background: "#161616",
-              color: "#E6E6E4",
-              fontSize: 22,
-              fontWeight: 600,
-            }}
-          >
-            {siteConfig.shortName}
-          </div>
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              padding: "0 36px",
-              width: 340,
-              background: "#8C141C",
-              color: "#F2F2F2",
-              fontSize: 20,
-              fontWeight: 500,
-            }}
-          >
-            chatgptagencyusa.com
-          </div>
-        </div>
-
-        {/* Center 42%-Axis Editorial Display */}
         <div
           style={{
             display: "flex",
-            padding: "48px 56px",
             justifyContent: "space-between",
-            alignItems: "flex-end",
-            flex: 1,
+            alignItems: "center",
+            borderBottom: "1px solid #CCCBC8",
+            paddingBottom: 20,
           }}
         >
-          <div
+          <span
             style={{
-              display: "flex",
-              flexDirection: "column",
-              width: 380,
-              gap: 16,
+              fontSize: 18,
+              fontWeight: 700,
+              letterSpacing: "0.12em",
+              textTransform: "uppercase",
             }}
           >
-            <div style={{ fontSize: 24, lineHeight: 1.35, color: "#3D3D3B" }}>
-              US ChatGPT SEO (GEO), Conversational Ads &amp; Zero-Data-Retention OpenAI Engineering.
-            </div>
-            <div style={{ fontSize: 20, color: "#8C141C", fontWeight: 600 }}>
-              Austin, TX &middot; New York, NY
-            </div>
-          </div>
-
-          <div
-            style={{
-              display: "flex",
-              flexDirection: "column",
-              width: 650,
-              fontSize: 96,
-              lineHeight: 0.94,
-              fontWeight: 600,
-              letterSpacing: "-0.04em",
-              color: "#161616",
-            }}
-          >
-            <span>Be the brand</span>
-            <span>ChatGPT cites.</span>
-          </div>
+            {siteConfig.wordmark}
+          </span>
+          <span style={{ fontSize: 18, color: "#5C5B56" }}>
+            Austin, TX &middot; New York, NY
+          </span>
         </div>
 
         <div
           style={{
             display: "flex",
-            width: "100%",
-            height: 22,
-            background: "#161616",
+            flexDirection: "column",
+            gap: 24,
+            background: "#F5E3C7",
+            borderRadius: 24,
+            padding: 48,
           }}
-        />
+        >
+          <span style={{ fontSize: 64, lineHeight: 1.08, fontWeight: 700 }}>
+            Be the brand ChatGPT cites.
+          </span>
+          <span style={{ fontSize: 26, lineHeight: 1.4, color: "#141413" }}>
+            US ChatGPT SEO (GEO), Conversational Ads &amp; Zero-Data-Retention OpenAI Engineering.
+          </span>
+          <div style={{ display: "flex", alignItems: "center", gap: 20, marginTop: 8 }}>
+            <span
+              style={{
+                background: "#D97757",
+                color: "#FAF9F5",
+                padding: "12px 28px",
+                borderBottomLeftRadius: 8,
+                borderBottomRightRadius: 8,
+                fontSize: 20,
+                fontWeight: 600,
+              }}
+            >
+              chatgptagencyusa.com
+            </span>
+          </div>
+        </div>
       </div>
     ),
     { ...size }

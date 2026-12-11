@@ -30,7 +30,7 @@ export function ScrollProgressRail() {
   return (
     <motion.div
       aria-hidden="true"
-      className="fixed top-0 left-0 right-0 z-50 h-[3px] origin-left bg-[var(--accent)] pointer-events-none"
+      className="fixed top-0 left-0 right-0 z-50 h-[2px] origin-left bg-[var(--color-slate-dark)] pointer-events-none"
       style={{ scaleX: scrollYProgress }}
     />
   );
@@ -45,7 +45,7 @@ interface MagneticActionProps {
 export function MagneticAction({
   children,
   className,
-  strength = 0.22,
+  strength = 0.18,
 }: MagneticActionProps) {
   const wrapRef = React.useRef<HTMLDivElement | null>(null);
 
@@ -107,16 +107,16 @@ export function MaskedHeadline({
   const Tag = as;
 
   return (
-    <Tag className={cn("type-display", className)}>
+    <Tag className={cn("type-heading-sans", className)}>
       {lines.map((line, index) => (
         <span key={line} className="masked-line-wrap">
           <motion.span
             className="block"
-            initial={prefersReduced ? false : { y: "106%" }}
+            initial={prefersReduced ? false : { y: "105%" }}
             animate={{ y: "0%" }}
             transition={{
-              duration: 0.9,
-              delay: 0.1 + index * 0.11,
+              duration: 0.85,
+              delay: 0.08 + index * 0.1,
               ease: EXPO_OUT,
             }}
           >
@@ -139,7 +139,7 @@ export function RevealBlock({
   children,
   className,
   delay = 0,
-  y = 22,
+  y = 18,
 }: RevealBlockProps) {
   const prefersReduced = useReducedMotion();
 
@@ -150,7 +150,7 @@ export function RevealBlock({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.14 }}
       transition={{
-        duration: 0.72,
+        duration: 0.7,
         delay,
         ease: QUINT_OUT,
       }}
@@ -169,21 +169,24 @@ interface ParallaxPhotoProps {
   sizes?: string;
   showCaption?: boolean;
   cursorLabel?: string;
+  plateBlend?: boolean;
+  roundedClass?: string;
 }
 
 /**
- * GSAP ScrollTrigger scrubbed parallax photograph container.
- * Uses GPU-only transform (yPercent + scale) inside overflow-clip.
+ * GSAP ScrollTrigger scrubbed parallax frame for scientific plates and editorial artwork.
  */
 export function ParallaxPhoto({
   assetKey,
   className,
   aspectClass = "aspect-[4/3]",
   priority = false,
-  travelPercent = 7,
+  travelPercent = 6,
   sizes = "(max-width: 768px) 100vw, 50vw",
   showCaption = false,
   cursorLabel,
+  plateBlend = false,
+  roundedClass = "",
 }: ParallaxPhotoProps) {
   const asset = mediaAssets[assetKey];
   const containerRef = React.useRef<HTMLElement | null>(null);
@@ -201,17 +204,17 @@ export function ParallaxPhoto({
         mediaRef.current,
         {
           yPercent: -travelPercent,
-          scale: 1.13,
+          scale: 1.1,
         },
         {
           yPercent: travelPercent,
-          scale: 1.05,
+          scale: 1.03,
           ease: "none",
           scrollTrigger: {
             trigger: containerRef.current,
             start: "top bottom",
             end: "bottom top",
-            scrub: 0.45,
+            scrub: 0.5,
           },
         }
       );
@@ -227,7 +230,8 @@ export function ParallaxPhoto({
     >
       <div
         className={cn(
-          "relative w-full overflow-clip bg-[var(--surface)]",
+          "relative w-full overflow-clip",
+          roundedClass,
           aspectClass
         )}
       >
@@ -241,7 +245,7 @@ export function ParallaxPhoto({
             fill
             priority={priority}
             sizes={sizes}
-            className="object-cover photo-archival"
+            className={cn("object-cover", plateBlend && "plate-parchment")}
           />
         </div>
       </div>
@@ -261,8 +265,7 @@ interface OpeningWindowSceneProps {
 }
 
 /**
- * GSAP ScrollTrigger scrubbed Opening Window architectural AI compute reveal.
- * Smoothly expands from an inset frame to full viewport bleed with counter-parallax zoom.
+ * GSAP ScrollTrigger scrubbed Scientific Monograph Showcase on Oat Warm (#e3dacc) 24px card.
  */
 export function OpeningWindowScene({
   assetKey,
@@ -293,13 +296,13 @@ export function OpeningWindowScene({
 
       tl.fromTo(
         frameRef.current,
-        { clipPath: "inset(10% 13% 10% 13%)" },
-        { clipPath: "inset(0% 0% 0% 0%)", ease: "none" },
+        { clipPath: "inset(6% 8% 6% 8% round 24px)" },
+        { clipPath: "inset(0% 0% 0% 0% round 20px)", ease: "none" },
         0
       ).fromTo(
         imgWrapRef.current,
-        { scale: 1.18, yPercent: -6 },
-        { scale: 1.02, yPercent: 5, ease: "none" },
+        { scale: 1.14, yPercent: -5 },
+        { scale: 1.02, yPercent: 4, ease: "none" },
         0
       );
     },
@@ -310,38 +313,47 @@ export function OpeningWindowScene({
     <section
       ref={sectionRef}
       aria-labelledby="opening-window-heading"
-      className="w-full bg-[var(--bg)] py-16 md:py-24"
+      className="w-full py-12 md:py-16"
     >
-      <div className="editorial-frame grid grid-cols-1 lg:grid-cols-12 gap-6 items-end pb-10">
-        <div className="lg:col-span-5">
-          <h2 id="opening-window-heading" className="type-head text-[var(--ink)]">
-            {heading}
-          </h2>
-        </div>
-        <div className="lg:col-start-6 lg:col-span-7">
-          <p className="type-lead max-w-[46ch] text-[var(--muted)]">{caption}</p>
-        </div>
-      </div>
+      <div className="editorial-frame">
+        <div className="paper-card-oat p-6 sm:p-10 lg:p-14 flex flex-col gap-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
+            <div className="lg:col-span-6">
+              <h2
+                id="opening-window-heading"
+                className="type-display-serif text-[var(--color-slate-dark)]"
+              >
+                {heading}
+              </h2>
+            </div>
+            <div className="lg:col-span-6">
+              <p className="type-body max-w-[46ch] text-[var(--color-slate-dark)]">
+                {caption}
+              </p>
+            </div>
+          </div>
 
-      <div
-        data-cursor="Explore"
-        className="relative w-full h-[56svh] sm:h-[68svh] lg:h-[82svh] overflow-clip"
-      >
-        <div
-          ref={frameRef}
-          className="relative size-full overflow-clip bg-[var(--ink)] will-change-transform"
-        >
           <div
-            ref={imgWrapRef}
-            className="relative size-full will-change-transform"
+            data-cursor="Explore"
+            className="relative w-full aspect-[16/9] md:aspect-[21/9] overflow-clip"
           >
-            <Image
-              src={asset.src}
-              alt={asset.alt}
-              fill
-              sizes="100vw"
-              className="object-cover photo-archival"
-            />
+            <div
+              ref={frameRef}
+              className="relative size-full overflow-clip rounded-[20px] bg-[var(--color-oat-warm)] will-change-transform"
+            >
+              <div
+                ref={imgWrapRef}
+                className="relative size-full will-change-transform"
+              >
+                <Image
+                  src={asset.src}
+                  alt={asset.alt}
+                  fill
+                  sizes="(max-width: 1280px) 100vw, 1200px"
+                  className="object-cover"
+                />
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -354,8 +366,7 @@ interface GsapCapabilityMarqueeProps {
 }
 
 /**
- * Smooth GPU-driven GSAP continuous capability ticker.
- * Pauses gently on hover and renders static readable flow under prefers-reduced-motion.
+ * Quiet Ivory-Light capability ribbon bordered in Stone (#cccbc8).
  */
 export function GsapCapabilityMarquee({ items }: GsapCapabilityMarqueeProps) {
   const trackRef = React.useRef<HTMLDivElement | null>(null);
@@ -371,7 +382,7 @@ export function GsapCapabilityMarquee({ items }: GsapCapabilityMarqueeProps) {
 
       tweenRef.current = gsap.to(trackRef.current, {
         xPercent: -50,
-        duration: 28,
+        duration: 32,
         ease: "none",
         repeat: -1,
       });
@@ -384,7 +395,7 @@ export function GsapCapabilityMarquee({ items }: GsapCapabilityMarqueeProps) {
       aria-label="Core AI and GEO capabilities"
       onMouseEnter={() => tweenRef.current?.timeScale(0.25)}
       onMouseLeave={() => tweenRef.current?.timeScale(1)}
-      className="w-full bg-[var(--ink)] text-[var(--bg)] py-4"
+      className="w-full bg-[var(--color-ivory-light)] border-y border-[var(--color-stone)] py-4"
     >
       <div className="editorial-frame">
         <div className="overflow-clip">
@@ -395,12 +406,12 @@ export function GsapCapabilityMarquee({ items }: GsapCapabilityMarqueeProps) {
             {[...items, ...items].map((item, index) => (
               <span
                 key={`${item}-${index}`}
-                className="inline-flex items-center gap-10 type-small font-medium text-[var(--field-dark-ink)]"
+                className="inline-flex items-center gap-10 font-[family-name:var(--font-editorial-sans)] text-[13px] font-medium tracking-[-0.01em] text-[var(--color-slate-dark)]"
               >
                 <span>{item}</span>
                 <span
                   aria-hidden="true"
-                  className="inline-block size-2 bg-[var(--accent)]"
+                  className="inline-block size-1.5 rounded-full bg-[var(--color-cloud-dark)]"
                 />
               </span>
             ))}
@@ -423,19 +434,19 @@ export function InkFillStatement({ text, className }: InkFillStatementProps) {
 
   const { scrollYProgress } = useScroll({
     target: ref,
-    offset: ["start 0.88", "end 0.48"],
+    offset: ["start 0.88", "end 0.5"],
   });
 
   if (prefersReduced) {
     return (
-      <p ref={ref} className={cn("text-[var(--ink)]", className)}>
+      <p ref={ref} className={cn("text-[var(--color-slate-dark)]", className)}>
         {text}
       </p>
     );
   }
 
   return (
-    <p ref={ref} className={cn("text-[var(--ink)]", className)}>
+    <p ref={ref} className={cn("text-[var(--color-slate-dark)]", className)}>
       {words.map((word, index) => {
         const start = index / words.length;
         const end = Math.min(1, start + 1.5 / words.length);
@@ -463,7 +474,7 @@ function InkWord({
   progress: ReturnType<typeof useScroll>["scrollYProgress"];
   range: [number, number];
 }) {
-  const opacity = useTransform(progress, range, [0.46, 1]);
+  const opacity = useTransform(progress, range, [0.52, 1]);
   return <motion.span style={{ opacity }}>{word}</motion.span>;
 }
 
@@ -490,7 +501,7 @@ export function RollingFigure({ value, className }: RollingFigureProps) {
     }
 
     const controls = animate(0, target, {
-      duration: 0.95,
+      duration: 0.9,
       ease: EXPO_OUT,
       onUpdate: (latest) => {
         setDisplay(`${prefix}${Math.round(latest)}`);
@@ -506,7 +517,7 @@ export function RollingFigure({ value, className }: RollingFigureProps) {
   return (
     <motion.span
       ref={ref}
-      initial={prefersReduced ? false : { opacity: 0.4, y: 14 }}
+      initial={prefersReduced ? false : { opacity: 0.45, y: 12 }}
       animate={isInView ? { opacity: 1, y: 0 } : undefined}
       transition={{ duration: 0.65, ease: EXPO_OUT }}
       className={cn("inline-block tabular-nums leading-none", className)}

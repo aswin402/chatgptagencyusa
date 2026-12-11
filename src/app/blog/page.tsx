@@ -8,7 +8,7 @@ export const metadata = buildMetadata({
   description:
     "Empirical US field studies, technical llms.txt and OAI-SearchBot guides, ChatGPT Ads economics, and enterprise RAG architecture math.",
   path: "/blog",
-  image: "/images/ai-silicon-wafer.jpg",
+  image: "/images/plate-hero-manilla.jpg",
   keywords: [
     "ChatGPT SEO blog",
     "Generative Engine Optimization guides",

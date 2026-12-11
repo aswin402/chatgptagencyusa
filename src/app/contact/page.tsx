@@ -32,37 +32,39 @@ export default function ContactPage() {
         standfirst="No SDR qualification loops. Send your domain and objective, and Claire Callahan replies within one US business day with initial retrieval notes."
       />
 
-      <section className="w-full bg-[var(--bg)] pb-24 md:pb-32">
-        <div className="editorial-frame grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-          {/* Left Office & Partner Sidebar */}
-          <div className="lg:col-span-4 flex flex-col gap-8">
-            <div className="bg-[var(--surface)] p-6 flex flex-col gap-5">
-              <div className="relative w-32 aspect-[3/4] overflow-clip bg-[var(--ink)]">
+      <section className="w-full pb-24 md:pb-32">
+        <div className="editorial-frame grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div className="lg:col-span-4 flex flex-col gap-6">
+            <div className="paper-card-oat p-6 flex flex-col gap-5">
+              <div className="relative w-32 aspect-[3/4] overflow-clip rounded-[16px]">
                 <Image
                   src={portrait.src}
                   alt={portrait.alt}
                   fill
                   sizes="128px"
-                  className="object-cover photo-archival"
+                  className="object-cover"
                 />
               </div>
               <div className="flex flex-col gap-1">
-                <p className="type-lead font-medium text-[var(--ink)]">
+                <p className="type-subheading-sans text-[var(--color-slate-dark)]">
                   Claire Callahan
                 </p>
                 <p className="type-small text-[var(--muted)]">
                   Managing Partner · Austin, TX
                 </p>
-                <p className="type-small text-[var(--ink)] pt-2">
+                <p className="type-small text-[var(--color-slate-dark)] pt-2">
                   Before our first 30-minute call, we test five commercial prompts for your category and inspect your live robots.txt so the meeting starts with real evidence.
                 </p>
               </div>
             </div>
 
-            <div className="flex flex-col gap-5 type-small text-[var(--muted)]">
+            <div className="paper-card p-6 flex flex-col gap-5 type-small text-[var(--muted)]">
               {siteConfig.offices.map((office) => (
-                <address key={office.city} className="not-italic flex flex-col gap-0.5">
-                  <span className="font-medium text-[var(--ink)]">
+                <address
+                  key={office.city}
+                  className="not-italic flex flex-col gap-0.5"
+                >
+                  <span className="font-semibold text-[var(--color-slate-dark)]">
                     {office.city}, {office.state} ({office.timezone})
                   </span>
                   <span>{office.street}</span>
@@ -75,11 +77,10 @@ export default function ContactPage() {
             </div>
           </div>
 
-          {/* Right Form */}
           <div className="lg:col-span-8">
             <Suspense
               fallback={
-                <div className="bg-[var(--surface)] p-10 type-body text-[var(--muted)]">
+                <div className="paper-card p-10 type-body text-[var(--muted)]">
                   Loading intake form...
                 </div>
               }

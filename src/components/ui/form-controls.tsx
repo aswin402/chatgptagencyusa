@@ -11,7 +11,7 @@ export function Input({
       type={type}
       data-slot="input"
       className={cn(
-        "w-full min-h-12 bg-[var(--surface)] px-4 py-3 type-body text-[var(--ink)] placeholder:text-[var(--muted)] transition-colors duration-150 focus-visible:bg-[var(--bg)] focus-visible:outline-2 focus-visible:outline-[var(--accent)] focus-visible:outline-offset-0 disabled:cursor-not-allowed disabled:opacity-50 aria-[invalid=true]:outline-2 aria-[invalid=true]:outline-[var(--accent)]",
+        "w-full min-h-12 rounded-[12px] border border-[var(--color-stone)] bg-[var(--color-ivory-light)] px-4 py-3 font-[family-name:var(--font-editorial-sans)] text-[15px] text-[var(--color-slate-dark)] placeholder:text-[var(--color-cloud-dark)] transition-colors duration-150 focus-visible:border-[var(--color-slate-dark)] focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 aria-[invalid=true]:border-[var(--color-clay-deep)]",
         className
       )}
       {...props}
@@ -27,7 +27,7 @@ export function Textarea({
     <textarea
       data-slot="textarea"
       className={cn(
-        "w-full min-h-32 bg-[var(--surface)] px-4 py-3 type-body text-[var(--ink)] placeholder:text-[var(--muted)] transition-colors duration-150 focus-visible:bg-[var(--bg)] focus-visible:outline-2 focus-visible:outline-[var(--accent)] focus-visible:outline-offset-0 disabled:cursor-not-allowed disabled:opacity-50 aria-[invalid=true]:outline-2 aria-[invalid=true]:outline-[var(--accent)]",
+        "w-full min-h-32 rounded-[12px] border border-[var(--color-stone)] bg-[var(--color-ivory-light)] px-4 py-3 font-[family-name:var(--font-editorial-serif)] text-[18px] text-[var(--color-slate-dark)] placeholder:text-[var(--color-cloud-dark)] transition-colors duration-150 focus-visible:border-[var(--color-slate-dark)] focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 aria-[invalid=true]:border-[var(--color-clay-deep)]",
         className
       )}
       {...props}
@@ -43,7 +43,7 @@ export function Label({
     <label
       data-slot="label"
       className={cn(
-        "block type-small font-medium text-[var(--ink)]",
+        "block type-small font-medium text-[var(--color-slate-dark)]",
         className
       )}
       {...props}

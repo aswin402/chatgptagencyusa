@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { blogPosts, getBlogPostBySlug } from "@/data/blog";
 import { getTeamMemberById } from "@/data/team";
 import { getServiceBySlug } from "@/data/services";
@@ -53,9 +54,7 @@ export default async function BlogPostPage({
 
   const author = getTeamMemberById(post.authorId);
   const relatedService = getServiceBySlug(post.relatedServiceSlug);
-  const otherPosts = blogPosts
-    .filter((p) => p.slug !== post.slug)
-    .slice(0, 3);
+  const otherPosts = blogPosts.filter((p) => p.slug !== post.slug).slice(0, 3);
 
   return (
     <>
@@ -82,36 +81,55 @@ export default async function BlogPostPage({
         ]}
       />
 
-      <article className="w-full bg-[var(--bg)] pb-24">
-        {/* Editorial Article Masthead */}
-        <header className="editorial-frame pt-10 sm:pt-14 pb-12">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            <div className="lg:col-span-4 flex flex-col gap-4">
-              <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 type-small text-[var(--muted)]">
-                <Link href="/" className="editorial-link hover:text-[var(--ink)]">
-                  Home
-                </Link>
-                <span aria-hidden="true">/</span>
-                <Link href="/blog" className="editorial-link hover:text-[var(--ink)]">
-                  Blog
-                </Link>
-                <span aria-hidden="true">/</span>
-                <span className="text-[var(--ink)] font-medium">
-                  {post.category}
-                </span>
-              </nav>
+      <article className="w-full pb-20">
+        <header className="editorial-frame pt-12 sm:pt-16 pb-12">
+          <div className="flex flex-col gap-8 pb-10 border-b border-[var(--color-stone)]">
+            <nav
+              aria-label="Breadcrumb"
+              className="flex flex-wrap items-center gap-2 font-[family-name:var(--font-editorial-sans)] text-[13px] text-[var(--muted)]"
+            >
+              <Link
+                href="/"
+                className="editorial-link hover:text-[var(--color-slate-dark)]"
+              >
+                Home
+              </Link>
+              <span aria-hidden="true">/</span>
+              <Link
+                href="/blog"
+                className="editorial-link hover:text-[var(--color-slate-dark)]"
+              >
+                Blog
+              </Link>
+              <span aria-hidden="true">/</span>
+              <span className="text-[var(--color-slate-dark)] font-medium">
+                {post.category}
+              </span>
+            </nav>
 
-              <div className="flex flex-col gap-1 type-small text-[var(--muted)] pt-2">
-                <p className="font-medium text-[var(--ink)]">{author.name}</p>
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+              <div className="lg:col-span-8 flex flex-col gap-5">
+                <h1 className="type-display-serif text-[var(--color-slate-dark)]">
+                  {post.title}
+                </h1>
+                <p className="type-lead max-w-[54ch] text-[var(--muted)]">
+                  {post.excerpt}
+                </p>
+              </div>
+
+              <div className="lg:col-span-4 paper-card p-6 flex flex-col gap-1.5 font-[family-name:var(--font-editorial-sans)] text-[13px] text-[var(--muted)]">
+                <p className="font-semibold text-[var(--color-slate-dark)]">
+                  {author.name}
+                </p>
                 <p>{author.role}</p>
-                <p>
+                <p className="pt-2">
                   Published{" "}
                   <time dateTime={post.publishedAt}>
                     {formatDate(post.publishedAt)}
                   </time>
                 </p>
                 <p>
-                  Last updated{" "}
+                  Updated{" "}
                   <time dateTime={post.updatedAt}>
                     {formatDate(post.updatedAt)}
                   </time>{" "}
@@ -119,40 +137,32 @@ export default async function BlogPostPage({
                 </p>
               </div>
             </div>
-
-            <div className="lg:col-start-5 lg:col-span-8 flex flex-col gap-6">
-              <h1 className="text-[clamp(2.1rem,4.5vw,4.25rem)] font-medium leading-[1.02] tracking-[-0.04em] text-[var(--ink)]">
-                {post.title}
-              </h1>
-              <p className="type-lead max-w-[54ch] text-[var(--muted)]">
-                {post.excerpt}
-              </p>
-            </div>
           </div>
 
-          <div className="mt-10">
+          <div className="mt-10 rounded-[24px] overflow-clip border border-[var(--color-stone)] bg-[var(--color-ivory-light)]">
             <ParallaxPhoto
               assetKey={post.coverImage}
               aspectClass="aspect-[16/9] md:aspect-[21/9]"
               priority
               travelPercent={4}
-              sizes="100vw"
-              showCaption
+              sizes="(max-width: 1280px) 100vw, 1280px"
             />
           </div>
         </header>
 
-        {/* Body Grid: Sticky TOC Left, Article Prose + TL;DR Right */}
         <div className="editorial-frame grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-          {/* Sticky TOC & Related Practice Rail */}
-          <aside className="lg:col-span-4 lg:sticky lg:top-24 flex flex-col gap-8">
-            <div className="bg-[var(--surface)] p-6 flex flex-col gap-4">
-              <p className="type-small font-medium text-[var(--ink)]">
+          {/* Sticky TOC Rail */}
+          <aside className="lg:col-span-4 lg:sticky lg:top-24 flex flex-col gap-6">
+            <div className="paper-card p-6 flex flex-col gap-4">
+              <p className="font-[family-name:var(--font-editorial-sans)] text-[13px] font-semibold text-[var(--color-slate-dark)]">
                 In this guide
               </p>
               <ol className="flex flex-col gap-2.5 type-small text-[var(--muted)]">
                 <li>
-                  <a href="#tldr" className="editorial-link hover:text-[var(--ink)]">
+                  <a
+                    href="#tldr"
+                    className="editorial-link hover:text-[var(--color-slate-dark)]"
+                  >
                     Executive summary (TL;DR)
                   </a>
                 </li>
@@ -160,14 +170,17 @@ export default async function BlogPostPage({
                   <li key={section.id}>
                     <a
                       href={`#${section.id}`}
-                      className="editorial-link hover:text-[var(--ink)]"
+                      className="editorial-link hover:text-[var(--color-slate-dark)]"
                     >
                       {section.heading}
                     </a>
                   </li>
                 ))}
                 <li>
-                  <a href="#article-faq" className="editorial-link hover:text-[var(--ink)]">
+                  <a
+                    href="#article-faq"
+                    className="editorial-link hover:text-[var(--color-slate-dark)]"
+                  >
                     Common questions
                   </a>
                 </li>
@@ -175,17 +188,17 @@ export default async function BlogPostPage({
             </div>
 
             {relatedService ? (
-              <div className="bg-[var(--ink)] text-[var(--bg)] p-6 flex flex-col gap-4">
-                <p className="type-small text-[var(--field-dark-muted)]">
+              <div className="paper-card-oat p-6 flex flex-col gap-4">
+                <p className="font-[family-name:var(--font-editorial-sans)] text-[12px] font-semibold text-[var(--muted)]">
                   Related practice
                 </p>
-                <p className="type-lead font-medium leading-tight">
+                <p className="type-subheading-sans text-[var(--color-slate-dark)]">
                   {relatedService.name}
                 </p>
-                <p className="type-small text-[var(--field-dark-muted)]">
+                <p className="type-small text-[var(--color-slate-dark)]">
                   {relatedService.summary}
                 </p>
-                <Button asChild size="default">
+                <Button asChild variant="ivory" size="sm" className="w-fit">
                   <Link href={`/services/${relatedService.slug}`}>
                     View {relatedService.shortName}
                   </Link>
@@ -194,46 +207,47 @@ export default async function BlogPostPage({
             ) : null}
           </aside>
 
-          {/* Main Reading Column */}
-          <div className="lg:col-start-5 lg:col-span-8 flex flex-col gap-12 max-w-[68ch]">
-            {/* Answer-First TL;DR Block (GEO + ADHD scannable) */}
+          {/* Main Serif Reading Column */}
+          <div className="lg:col-span-8 flex flex-col gap-12 max-w-[66ch]">
             <section
               id="tldr"
               aria-labelledby="tldr-heading"
-              className="bg-[var(--surface)] p-6 sm:p-8 flex flex-col gap-4 border-l-4 border-[var(--accent)]"
+              className="paper-card-manilla p-6 sm:p-8 flex flex-col gap-4"
             >
               <h2
                 id="tldr-heading"
-                className="type-lead font-medium text-[var(--ink)]"
+                className="type-subheading-sans text-[var(--color-slate-dark)]"
               >
                 Summary (30-second readout)
               </h2>
-              <ul className="flex flex-col gap-3 type-body text-[var(--ink)] list-disc pl-5">
+              <ul className="flex flex-col gap-3 type-body text-[var(--color-slate-dark)] list-disc pl-5">
                 {post.tldr.map((bullet) => (
                   <li key={bullet}>{bullet}</li>
                 ))}
               </ul>
             </section>
 
-            {/* Long-Form Sections */}
             {post.sections.map((section) => (
               <section
                 key={section.id}
                 id={section.id}
                 className="flex flex-col gap-5 scroll-mt-24"
               >
-                <h2 className="text-[clamp(1.6rem,2.6vw,2.35rem)] font-medium leading-[1.1] tracking-[-0.03em] text-[var(--ink)]">
+                <h2 className="type-head text-[var(--color-slate-dark)]">
                   {section.heading}
                 </h2>
 
                 {section.paragraphs.map((paragraph) => (
-                  <p key={paragraph} className="type-body text-[var(--ink)]">
+                  <p
+                    key={paragraph}
+                    className="type-body text-[var(--color-slate-dark)]"
+                  >
                     {paragraph}
                   </p>
                 ))}
 
                 {section.bullets ? (
-                  <ul className="flex flex-col gap-3 type-body text-[var(--ink)] list-disc pl-5">
+                  <ul className="flex flex-col gap-3 type-body text-[var(--color-slate-dark)] list-disc pl-5">
                     {section.bullets.map((item) => (
                       <li key={item}>{item}</li>
                     ))}
@@ -241,18 +255,18 @@ export default async function BlogPostPage({
                 ) : null}
 
                 {section.table ? (
-                  <div className="overflow-x-auto bg-[var(--surface)] p-4 sm:p-6 my-2">
+                  <div className="overflow-x-auto paper-card p-5 sm:p-6 my-2">
                     <table className="w-full text-left border-collapse type-small">
                       <caption className="text-left font-medium text-[var(--muted)] pb-4">
                         {section.table.caption}
                       </caption>
                       <thead>
-                        <tr className="bg-[var(--ink)] text-[var(--bg)]">
+                        <tr className="border-b border-[var(--color-slate-dark)]">
                           {section.table.headers.map((header) => (
                             <th
                               key={header}
                               scope="col"
-                              className="py-3 px-4 font-medium"
+                              className="py-3 pr-4 font-semibold text-[var(--color-slate-dark)]"
                             >
                               {header}
                             </th>
@@ -263,18 +277,14 @@ export default async function BlogPostPage({
                         {section.table.rows.map((row, rowIdx) => (
                           <tr
                             key={rowIdx}
-                            className={
-                              rowIdx % 2 === 0
-                                ? "bg-[var(--bg)] align-top"
-                                : "bg-[var(--surface)] align-top"
-                            }
+                            className="border-b border-[var(--color-stone)] last:border-b-0 align-top"
                           >
                             {row.map((cell, cellIdx) => (
                               <td
                                 key={cellIdx}
-                                className={`py-3.5 px-4 ${
+                                className={`py-3.5 pr-4 ${
                                   cellIdx === 0
-                                    ? "font-medium text-[var(--ink)]"
+                                    ? "font-medium text-[var(--color-slate-dark)]"
                                     : "text-[var(--muted)]"
                                 }`}
                               >
@@ -289,9 +299,9 @@ export default async function BlogPostPage({
                 ) : null}
 
                 {section.codeBlock ? (
-                  <div className="bg-[var(--ink)] text-[var(--bg)] my-2 overflow-hidden">
+                  <div className="rounded-[18px] bg-[var(--color-slate-dark)] text-[var(--color-ivory-light)] my-2 overflow-hidden">
                     {section.codeBlock.filename ? (
-                      <div className="bg-[var(--field-dark-surface)] px-5 py-2.5 type-small text-[var(--field-dark-muted)]">
+                      <div className="border-b border-[var(--color-slate-medium)] px-5 py-3 type-small text-[var(--color-cloud-medium)]">
                         {section.codeBlock.filename}
                       </div>
                     ) : null}
@@ -302,28 +312,27 @@ export default async function BlogPostPage({
                 ) : null}
 
                 {section.callout ? (
-                  <blockquote className="bg-[var(--surface)] p-6 type-lead font-medium leading-snug text-[var(--ink)] border-l-4 border-[var(--ink)]">
+                  <blockquote className="paper-card-oat p-6 sm:p-7 type-lead text-[var(--color-slate-dark)]">
                     {section.callout}
                   </blockquote>
                 ) : null}
               </section>
             ))}
 
-            {/* Article FAQs */}
             <section
               id="article-faq"
               className="flex flex-col gap-6 pt-6 scroll-mt-24"
             >
-              <h2 className="text-[clamp(1.6rem,2.4vw,2.15rem)] font-medium text-[var(--ink)]">
+              <h2 className="type-head text-[var(--color-slate-dark)]">
                 Questions readers ask
               </h2>
-              <div className="flex flex-col gap-6">
+              <div className="flex flex-col gap-5">
                 {post.faqs.map((faq) => (
                   <div
                     key={faq.question}
-                    className="bg-[var(--surface)] p-6 flex flex-col gap-2"
+                    className="paper-card p-6 flex flex-col gap-2"
                   >
-                    <h3 className="type-lead font-medium text-[var(--ink)]">
+                    <h3 className="type-subheading-sans text-[var(--color-slate-dark)]">
                       {faq.question}
                     </h3>
                     <p className="type-body text-[var(--muted)]">{faq.answer}</p>
@@ -332,40 +341,37 @@ export default async function BlogPostPage({
               </div>
             </section>
 
-            {/* Author Credentials Card (GEO Authority Signal) */}
             <section
               aria-label="About the author"
-              className="bg-[var(--ink)] text-[var(--bg)] p-6 sm:p-8 flex flex-col gap-3"
+              className="paper-card-oat p-6 sm:p-8 flex flex-col gap-3"
             >
-              <p className="type-small text-[var(--field-dark-muted)]">
+              <p className="font-[family-name:var(--font-editorial-sans)] text-[12px] font-semibold text-[var(--muted)]">
                 Written and reviewed by
               </p>
-              <p className="type-lead font-medium">
+              <p className="type-subheading-sans text-[var(--color-slate-dark)]">
                 {author.name}: {author.role}
               </p>
-              <p className="type-small text-[var(--field-dark-ink)]">
+              <p className="type-small text-[var(--color-slate-dark)]">
                 {author.credentials}
               </p>
-              <p className="type-small text-[var(--field-dark-muted)]">
-                {author.bio}
-              </p>
+              <p className="type-small text-[var(--muted)]">{author.bio}</p>
             </section>
           </div>
         </div>
       </article>
 
-      {/* Further Reading */}
-      <section className="w-full bg-[var(--surface)] py-16 md:py-24">
-        <div className="editorial-frame flex flex-col gap-8">
+      <section className="w-full pb-24">
+        <div className="editorial-frame pt-12 border-t border-[var(--color-stone)] flex flex-col gap-8">
           <div className="flex items-baseline justify-between gap-4">
-            <h2 className="type-lead font-medium text-[var(--ink)]">
+            <h2 className="type-subheading-sans text-[var(--color-slate-dark)]">
               More field studies
             </h2>
             <Link
               href="/blog"
-              className="editorial-link type-small font-medium text-[var(--ink)]"
+              className="inline-print-link inline-flex items-center gap-1.5 font-[family-name:var(--font-editorial-sans)] text-[14px] font-medium text-[var(--color-slate-dark)]"
             >
-              All articles
+              <span>All articles</span>
+              <ArrowRight size={14} strokeWidth={1.75} aria-hidden="true" />
             </Link>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -373,15 +379,17 @@ export default async function BlogPostPage({
               <Link
                 key={other.slug}
                 href={`/blog/${other.slug}`}
-                className="bg-[var(--bg)] p-6 flex flex-col justify-between gap-4 hover:bg-[var(--ink)] hover:text-[var(--bg)] transition-colors"
+                className="paper-card p-6 flex flex-col justify-between gap-4 hover:bg-[var(--color-oat-warm)]/45 transition-colors"
               >
                 <div className="flex flex-col gap-2">
-                  <span className="type-small opacity-75">{other.category}</span>
-                  <h3 className="type-lead font-medium leading-tight">
+                  <span className="font-[family-name:var(--font-editorial-sans)] text-[12px] text-[var(--muted)]">
+                    {other.category}
+                  </span>
+                  <h3 className="type-subheading-sans text-[var(--color-slate-dark)]">
                     {other.title}
                   </h3>
                 </div>
-                <span className="type-small tabular-nums opacity-75">
+                <span className="font-[family-name:var(--font-editorial-sans)] text-[13px] tabular-nums text-[var(--muted)]">
                   {other.readingTimeMinutes} min read
                 </span>
               </Link>

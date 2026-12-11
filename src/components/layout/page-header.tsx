@@ -23,55 +23,61 @@ export function EditorialPageHeader({
   heroImage,
 }: EditorialPageHeaderProps) {
   return (
-    <section className="w-full bg-[var(--bg)] pt-10 sm:pt-14 pb-16 md:pb-24">
-      <div className="editorial-frame flex flex-col gap-10 md:gap-14">
-        {/* Top Row: Breadcrumb left, Editorial 42%-Axis Title right */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <div className="lg:col-span-5 flex flex-col gap-5 lg:pr-8">
-            <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 type-small text-[var(--muted)]">
-              {breadcrumbs.map((crumb, idx) => (
-                <span key={crumb.label} className="inline-flex items-center gap-2">
-                  {idx > 0 ? <span aria-hidden="true">/</span> : null}
-                  {crumb.href ? (
-                    <Link href={crumb.href} className="editorial-link hover:text-[var(--ink)]">
-                      {crumb.label}
-                    </Link>
-                  ) : (
-                    <span className="text-[var(--ink)] font-medium">{crumb.label}</span>
-                  )}
+    <section className="w-full bg-[var(--color-ivory-medium)] pt-14 sm:pt-20 pb-16 md:pb-20">
+      <div className="editorial-frame flex flex-col gap-10 md:gap-12">
+        <nav
+          aria-label="Breadcrumb"
+          className="flex flex-wrap items-center gap-2 font-[family-name:var(--font-editorial-sans)] text-[13px] text-[var(--muted)]"
+        >
+          {breadcrumbs.map((crumb, idx) => (
+            <span key={crumb.label} className="inline-flex items-center gap-2">
+              {idx > 0 ? <span aria-hidden="true">/</span> : null}
+              {crumb.href ? (
+                <Link
+                  href={crumb.href}
+                  className="editorial-link hover:text-[var(--color-slate-dark)]"
+                >
+                  {crumb.label}
+                </Link>
+              ) : (
+                <span className="text-[var(--color-slate-dark)] font-medium">
+                  {crumb.label}
                 </span>
-              ))}
-            </nav>
+              )}
+            </span>
+          ))}
+        </nav>
 
-            <p className="type-lead max-w-[34ch] text-[var(--ink)]">
-              {standfirst}
-            </p>
-
-            {metaNote ? (
-              <p className="type-small text-[var(--muted)] max-w-[34ch]">
-                {metaNote}
-              </p>
-            ) : null}
-          </div>
-
-          <div className="lg:col-start-6 lg:col-span-7">
+        {/* Anthropic Dual-Column Header: Bold Sans Heading Left, 20px Serif Standfirst Right */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start pb-10 border-b border-[var(--color-stone)]">
+          <div className="lg:col-span-7">
             <MaskedHeadline
               as="h1"
               lines={titleLines}
-              className="text-[clamp(2.4rem,5.4vw,5.25rem)] text-[var(--ink)]"
+              className="type-heading-sans text-[var(--color-slate-dark)]"
             />
+          </div>
+
+          <div className="lg:col-span-5 flex flex-col gap-4 lg:pt-2">
+            <p className="type-body text-[var(--color-slate-dark)]">
+              {standfirst}
+            </p>
+            {metaNote ? (
+              <p className="type-small text-[var(--muted)]">{metaNote}</p>
+            ) : null}
           </div>
         </div>
 
         {heroImage ? (
-          <ParallaxPhoto
-            assetKey={heroImage}
-            aspectClass="aspect-[16/9] md:aspect-[21/9]"
-            priority
-            travelPercent={5}
-            sizes="100vw"
-            showCaption
-          />
+          <div className="rounded-[24px] overflow-clip border border-[var(--color-stone)] bg-[var(--color-ivory-light)]">
+            <ParallaxPhoto
+              assetKey={heroImage}
+              aspectClass="aspect-[16/9] md:aspect-[21/9]"
+              priority
+              travelPercent={4}
+              sizes="(max-width: 1280px) 100vw, 1280px"
+            />
+          </div>
         ) : null}
       </div>
     </section>

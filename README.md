@@ -5,7 +5,7 @@ Production Next.js 15 website for **ChatGPT Agency USA** — a US ChatGPT SEO (G
 ## Tech Stack
 - **Framework:** Next.js 15 (App Router, React 19, TypeScript)
 - **Runtime & Package Manager:** Bun
-- **Styling:** Tailwind CSS v4 + shadcn/ui-compatible primitives (60-30-10 Editorial Print palette: `#E6E6E4` / `#161616` / `#8C141C`)
+- **Styling:** Tailwind CSS v4 + shadcn/ui-compatible primitives — Scientific Field Journal on Warm Parchment (`#F0EEE6` Ivory Medium canvas, `#FAF9F5` Ivory Light 24px cards, `#F5E3C7` Manilla hero spread, `#E3DACC` Oat Warm panels, `#141413` Slate Dark ink & footer, `#D97757` Clay primary CTAs, `Source Serif 4` body + `DM Sans` UI chrome)
 - **Motion & Parallax:** GSAP 3 + ScrollTrigger + `@gsap/react`, Lenis smooth scroll, Framer Motion, and a custom GSAP `quickTo` context-aware editorial cursor
 - **Validation & SEO:** Zod intake API, Schema.org JSON-LD (`Organization`, `WebSite`, `Service`, `BlogPosting`, `Person`, `FAQPage`, `BreadcrumbList`, `DefinedTermSet`), dynamic `/sitemap.xml`, `/robots.txt`, `/llms.txt`, `/rss.xml`, and auto-generated OG / Twitter / icon cards
 

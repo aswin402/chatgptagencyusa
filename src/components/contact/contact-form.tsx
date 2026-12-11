@@ -100,36 +100,44 @@ export function ContactForm() {
     )}`;
 
     return (
-      <div className="bg-[var(--ink)] text-[var(--bg)] p-8 sm:p-10 flex flex-col gap-6">
-        <p className="type-small text-[var(--field-dark-muted)] tabular-nums">
+      <div className="paper-card-manilla p-8 sm:p-10 flex flex-col gap-6">
+        <p className="type-small font-semibold text-[var(--color-slate-dark)] tabular-nums">
           Reference {submittedRef}
         </p>
-        <h2 className="type-head text-[var(--bg)]">Inquiry logged.</h2>
-        <p className="type-lead max-w-[46ch] text-[var(--field-dark-ink)]">
+        <h2 className="type-display-serif text-[var(--color-slate-dark)]">
+          Inquiry logged.
+        </h2>
+        <p className="type-body max-w-[46ch] text-[var(--color-slate-dark)]">
           Claire Callahan reviews every new domain personally and replies within one US business day with initial crawler observations and available call windows.
         </p>
-        <div className="bg-[var(--field-dark-surface)] p-5 type-small text-[var(--field-dark-muted)] flex flex-col gap-1">
+        <div className="paper-card p-5 type-small text-[var(--muted)] flex flex-col gap-1">
           <p>
-            <strong className="text-[var(--bg)] font-medium">Domain:</strong>{" "}
+            <strong className="text-[var(--color-slate-dark)] font-semibold">
+              Domain:
+            </strong>{" "}
             {website}
           </p>
           <p>
-            <strong className="text-[var(--bg)] font-medium">Company:</strong>{" "}
+            <strong className="text-[var(--color-slate-dark)] font-semibold">
+              Company:
+            </strong>{" "}
             {company}
           </p>
           <p>
-            <strong className="text-[var(--bg)] font-medium">Primary scope:</strong>{" "}
+            <strong className="text-[var(--color-slate-dark)] font-semibold">
+              Primary scope:
+            </strong>{" "}
             {focusOptions.find((f) => f.value === focus)?.label}
           </p>
         </div>
-        <div className="flex flex-wrap items-center gap-4">
-          <Button asChild variant="paper">
+        <div className="flex flex-wrap items-center gap-5">
+          <Button asChild variant="ivory">
             <a href={mailtoHref}>Send copy via email client</a>
           </Button>
           <button
             type="button"
             onClick={() => setSubmittedRef(null)}
-            className="editorial-link type-small text-[var(--field-dark-ink)] cursor-pointer"
+            className="inline-print-link type-small font-medium text-[var(--color-slate-dark)] cursor-pointer"
           >
             Submit another domain
           </button>
@@ -142,12 +150,12 @@ export function ContactForm() {
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="bg-[var(--surface)] p-6 sm:p-10 flex flex-col gap-6"
+      className="paper-card p-6 sm:p-10 flex flex-col gap-6"
     >
       {errorMessage ? (
         <div
           role="alert"
-          className="bg-[var(--accent)] text-[var(--accent-ink)] p-4 type-small font-medium"
+          className="rounded-[12px] bg-[var(--color-clay)] text-[var(--color-ivory-light)] p-4 type-small font-medium"
         >
           {errorMessage}
         </div>
@@ -163,10 +171,11 @@ export function ContactForm() {
             onChange={(e) => setName(e.target.value)}
             aria-invalid={Boolean(fieldErrors.name)}
             placeholder="Jordan Alvarez"
-            className="bg-[var(--bg)]"
           />
           {fieldErrors.name ? (
-            <p className="type-small text-[var(--accent)]">{fieldErrors.name[0]}</p>
+            <p className="type-small text-[var(--color-clay-deep)]">
+              {fieldErrors.name[0]}
+            </p>
           ) : null}
         </div>
 
@@ -180,10 +189,11 @@ export function ContactForm() {
             onChange={(e) => setEmail(e.target.value)}
             aria-invalid={Boolean(fieldErrors.email)}
             placeholder="jordan@company.com"
-            className="bg-[var(--bg)]"
           />
           {fieldErrors.email ? (
-            <p className="type-small text-[var(--accent)]">{fieldErrors.email[0]}</p>
+            <p className="type-small text-[var(--color-clay-deep)]">
+              {fieldErrors.email[0]}
+            </p>
           ) : null}
         </div>
       </div>
@@ -198,10 +208,9 @@ export function ContactForm() {
             onChange={(e) => setCompany(e.target.value)}
             aria-invalid={Boolean(fieldErrors.company)}
             placeholder="Meridian Cloud Systems"
-            className="bg-[var(--bg)]"
           />
           {fieldErrors.company ? (
-            <p className="type-small text-[var(--accent)]">
+            <p className="type-small text-[var(--color-clay-deep)]">
               {fieldErrors.company[0]}
             </p>
           ) : null}
@@ -216,10 +225,9 @@ export function ContactForm() {
             onChange={(e) => setWebsite(e.target.value)}
             aria-invalid={Boolean(fieldErrors.website)}
             placeholder="company.com"
-            className="bg-[var(--bg)]"
           />
           {fieldErrors.website ? (
-            <p className="type-small text-[var(--accent)]">
+            <p className="type-small text-[var(--color-clay-deep)]">
               {fieldErrors.website[0]}
             </p>
           ) : null}
@@ -233,7 +241,7 @@ export function ContactForm() {
             id="contact-focus"
             value={focus}
             onChange={(e) => setFocus(e.target.value as FocusValue)}
-            className="w-full min-h-12 bg-[var(--bg)] px-4 py-3 type-body text-[var(--ink)] focus-visible:outline-2 focus-visible:outline-[var(--accent)]"
+            className="w-full min-h-12 rounded-[12px] border border-[var(--color-stone)] bg-[var(--color-ivory-light)] px-4 py-3 font-[family-name:var(--font-editorial-sans)] text-[15px] text-[var(--color-slate-dark)] focus-visible:border-[var(--color-slate-dark)] focus-visible:outline-none"
           >
             {focusOptions.map((option) => (
               <option key={option.value} value={option.value}>
@@ -249,7 +257,7 @@ export function ContactForm() {
             id="contact-budget"
             value={monthlyBudget}
             onChange={(e) => setMonthlyBudget(e.target.value)}
-            className="w-full min-h-12 bg-[var(--bg)] px-4 py-3 type-body text-[var(--ink)] focus-visible:outline-2 focus-visible:outline-[var(--accent)]"
+            className="w-full min-h-12 rounded-[12px] border border-[var(--color-stone)] bg-[var(--color-ivory-light)] px-4 py-3 font-[family-name:var(--font-editorial-sans)] text-[15px] text-[var(--color-slate-dark)] focus-visible:border-[var(--color-slate-dark)] focus-visible:outline-none"
           >
             {budgetOptions.map((band) => (
               <option key={band} value={band}>
@@ -271,22 +279,23 @@ export function ContactForm() {
           onChange={(e) => setNotes(e.target.value)}
           aria-invalid={Boolean(fieldErrors.notes)}
           placeholder="Example: We rank top 5 on Google for enterprise compliance software, but ChatGPT recommends two legacy competitors instead. We want a baseline citation audit and llms.txt plan."
-          className="bg-[var(--bg)]"
         />
         {fieldErrors.notes ? (
-          <p className="type-small text-[var(--accent)]">{fieldErrors.notes[0]}</p>
+          <p className="type-small text-[var(--color-clay-deep)]">
+            {fieldErrors.notes[0]}
+          </p>
         ) : null}
       </div>
 
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
-        <Button type="submit" size="lg" disabled={submitting}>
+        <Button type="submit" variant="default" size="lg" disabled={submitting}>
           {submitting ? "Submitting request..." : "Request audit & call"}
         </Button>
         <p className="type-small text-[var(--muted)]">
           Prefer direct email?{" "}
           <a
             href={`mailto:${siteConfig.email}`}
-            className="editorial-link text-[var(--ink)] font-medium"
+            className="inline-print-link text-[var(--color-slate-dark)] font-medium"
           >
             {siteConfig.email}
           </a>

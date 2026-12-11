@@ -11,15 +11,14 @@ export default function AppleIcon() {
           width: "100%",
           height: "100%",
           display: "flex",
-          flexDirection: "column",
           alignItems: "center",
           justifyContent: "center",
-          background: "#161616",
-          color: "#F2F2F2",
+          background: "#F5E3C7",
+          color: "#141413",
           fontSize: 78,
           fontWeight: 700,
-          letterSpacing: "-0.05em",
-          borderBottom: "24px solid #8C141C",
+          borderRadius: 36,
+          borderBottom: "22px solid #D97757",
         }}
       >
         CA

@@ -88,7 +88,7 @@ export const homepageContent = {
     imageKey: "parallaxCorridor" as MediaAssetKey,
   },
   process: {
-    heading: "How an engagement runs",
+    heading: "How engagements run",
     stages: [
       {
         line: "First we audit the prompts.",
@@ -114,8 +114,8 @@ export const homepageContent = {
     ],
   },
   stats: {
-    headingLine1: "Measured across",
-    headingLine2: "US engagements",
+    headingLine1: "Measured US",
+    headingLine2: "results",
     footnote:
       "Figures represent documented benchmark targets and modeled client blueprints across our Austin and New York practice areas.",
     rows: [

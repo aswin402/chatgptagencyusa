@@ -1,20 +1,18 @@
 "use client";
 
 import * as React from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
+import { ArrowRight } from "lucide-react";
 import { caseStudies, type CaseStudy } from "@/data/work";
-import { mediaAssets } from "@/data/media";
 import { cn } from "@/lib/utils";
-import { RevealBlock } from "@/components/motion/primitives";
+import { ParallaxPhoto, RevealBlock } from "@/components/motion/primitives";
 
 const filters = ["All", "GEO & Search", "ChatGPT Ads", "Enterprise RAG"] as const;
 type FilterOption = (typeof filters)[number];
 
 export function WorkStripsSection() {
   const [activeFilter, setActiveFilter] = React.useState<FilterOption>("All");
-  const [hoveredSlug, setHoveredSlug] = React.useState<string | null>(null);
 
   const visibleStudies: CaseStudy[] =
     activeFilter === "All"
@@ -24,115 +22,101 @@ export function WorkStripsSection() {
   return (
     <section
       aria-labelledby="work-section-heading"
-      className="w-full bg-[var(--bg)] py-20 md:py-32"
+      className="w-full py-16 md:py-24"
     >
-      <div className="editorial-frame grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-start">
-        {/* Sticky Left Rail */}
-        <div className="lg:col-span-3 lg:sticky lg:top-24 flex flex-col gap-6">
-          <div className="flex flex-wrap items-baseline justify-between lg:flex-col lg:items-start gap-4">
-            <h2 id="work-section-heading" className="type-head text-[var(--ink)]">
-              Selected work
-            </h2>
-            <nav
-              aria-label="Filter case blueprints by discipline"
-              className="flex flex-wrap lg:flex-col gap-x-4 gap-y-2"
+      <div className="editorial-frame flex flex-col gap-10">
+        <div className="pt-10 border-t border-[var(--color-stone)] flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+          <div className="flex flex-col gap-3 max-w-[48ch]">
+            <h2
+              id="work-section-heading"
+              className="type-display-serif text-[var(--color-slate-dark)]"
             >
-              {filters.map((filter) => {
-                const isActive = activeFilter === filter;
-                return (
-                  <button
-                    key={filter}
-                    type="button"
-                    onClick={() => setActiveFilter(filter)}
-                    aria-pressed={isActive}
-                    className={cn(
-                      "relative text-left type-small transition-colors cursor-pointer py-1 w-fit",
-                      isActive
-                        ? "text-[var(--ink)] font-medium"
-                        : "text-[var(--muted)] hover:text-[var(--ink)]"
-                    )}
-                  >
-                    <span>{filter}</span>
-                    {isActive ? (
-                      <motion.span
-                        layoutId="work-filter-bar"
-                        className="absolute left-0 right-0 bottom-0 h-[2px] bg-[var(--accent)]"
-                        transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-                      />
-                    ) : null}
-                  </button>
-                );
-              })}
-            </nav>
+              Selected blueprints
+            </h2>
+            <p className="type-body text-[var(--muted)]">
+              Modeled US engagement blueprints documenting our retrieval architecture, OpenAI stack, and measurement rigor.
+            </p>
           </div>
 
-          <p className="type-small text-[var(--muted)] max-w-[24ch] hidden lg:block">
-            Modeled US engagement blueprints documenting our exact technical architecture and measurement standards.
-          </p>
-
-          <Link
-            href="/work"
-            className="editorial-link type-small font-medium text-[var(--ink)] w-fit"
+          <nav
+            aria-label="Filter case blueprints by discipline"
+            className="flex flex-wrap items-center gap-2 rounded-[14px] bg-[var(--color-oat-warm)] p-1.5 w-fit"
           >
-            All case blueprints
-          </Link>
+            {filters.map((filter) => {
+              const isActive = activeFilter === filter;
+              return (
+                <button
+                  key={filter}
+                  type="button"
+                  onClick={() => setActiveFilter(filter)}
+                  aria-pressed={isActive}
+                  className={cn(
+                    "relative px-4 py-2 rounded-[10px] font-[family-name:var(--font-editorial-sans)] text-[13px] font-medium transition-colors cursor-pointer",
+                    isActive
+                      ? "text-[var(--color-slate-dark)]"
+                      : "text-[var(--muted)] hover:text-[var(--color-slate-dark)]"
+                  )}
+                >
+                  {isActive ? (
+                    <motion.span
+                      layoutId="work-filter-pill"
+                      className="absolute inset-0 rounded-[10px] bg-[var(--color-ivory-light)]"
+                      transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+                    />
+                  ) : null}
+                  <span className="relative z-10">{filter}</span>
+                </button>
+              );
+            })}
+          </nav>
         </div>
 
-        {/* Right 4-Frame Strips */}
-        <div
-          className="lg:col-span-9 flex flex-col gap-12"
-          onMouseLeave={() => setHoveredSlug(null)}
-        >
-          {visibleStudies.map((study, index) => {
-            const dimmed = hoveredSlug !== null && hoveredSlug !== study.slug;
-            return (
-              <RevealBlock key={study.slug} delay={index * 0.06}>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {visibleStudies.map((study, index) => (
+            <RevealBlock key={study.slug} delay={index * 0.06}>
+              <article className="paper-card h-full overflow-clip flex flex-col justify-between">
                 <Link
                   href={`/work/${study.slug}`}
                   data-cursor="Inspect"
-                  onMouseEnter={() => setHoveredSlug(study.slug)}
-                  onFocus={() => setHoveredSlug(study.slug)}
-                  onBlur={() => setHoveredSlug(null)}
-                  className={cn(
-                    "group block transition-opacity duration-200",
-                    dimmed ? "opacity-60" : "opacity-100"
-                  )}
+                  className="group block"
                 >
-                  <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
-                    {study.stripImages.map((imgKey, imgIdx) => {
-                      const asset = mediaAssets[imgKey];
-                      return (
-                        <div
-                          key={`${study.slug}-${imgKey}-${imgIdx}`}
-                          className="relative aspect-[4/3] overflow-clip bg-[var(--surface)]"
-                        >
-                          <Image
-                            src={asset.src}
-                            alt={asset.alt}
-                            fill
-                            sizes="(max-width: 768px) 48vw, 22vw"
-                            className="object-cover photo-archival transition-transform duration-500 ease-out group-hover:scale-[1.06]"
-                          />
-                        </div>
-                      );
-                    })}
+                  <div className="p-3 pb-0">
+                    <ParallaxPhoto
+                      assetKey={study.heroImage}
+                      aspectClass="aspect-[16/10]"
+                      roundedClass="rounded-[18px]"
+                      travelPercent={4}
+                      sizes="(max-width: 768px) 100vw, 48vw"
+                    />
                   </div>
-
-                  <div className="mt-3 flex items-baseline justify-between gap-4 type-small">
-                    <span className="font-medium text-[var(--ink)] group-hover:text-[var(--accent)] transition-colors">
+                  <div className="p-6 sm:p-7 flex flex-col gap-3">
+                    <div className="flex items-center justify-between gap-2 font-[family-name:var(--font-editorial-sans)] text-[13px] text-[var(--muted)]">
+                      <span>{study.category}</span>
+                      <span className="tabular-nums">{study.year}</span>
+                    </div>
+                    <h3 className="type-subheading-sans text-[var(--color-slate-dark)]">
                       {study.clientLabel}: {study.title}
-                    </span>
-                    <span className="hidden sm:inline text-[var(--muted)]">
-                      {study.descriptor}
-                    </span>
-                    <span className="tabular-nums text-[var(--muted)] shrink-0">
-                      {study.year}
-                    </span>
+                    </h3>
+                    <p className="type-body text-[var(--muted)]">
+                      {study.summary}
+                    </p>
                   </div>
                 </Link>
-              </RevealBlock>
-            );
-          })}
+                <div className="px-6 sm:px-7 pb-7 pt-2 flex items-center justify-between gap-4">
+                  <span className="font-[family-name:var(--font-editorial-sans)] text-[13px] text-[var(--muted)]">
+                    {study.engagementType}
+                  </span>
+                  <Link
+                    href={`/work/${study.slug}`}
+                    className="inline-print-link inline-flex items-center gap-1.5 font-[family-name:var(--font-editorial-sans)] text-[14px] font-medium text-[var(--color-slate-dark)] shrink-0"
+                  >
+                    <span>Inspect details</span>
+                    <ArrowRight size={14} strokeWidth={1.75} aria-hidden="true" />
+                  </Link>
+                </div>
+              </article>
+            </RevealBlock>
+          ))}
         </div>
       </div>
     </section>

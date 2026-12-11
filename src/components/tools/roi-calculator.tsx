@@ -27,7 +27,6 @@ export function RoiCalculator() {
     roiDefaults.aiCitationLeadLiftPercent
   );
 
-  // Clean deterministic math
   const weeklyHoursSaved = Math.round(
     weeklyManualHours * (automationPercent / 100)
   );
@@ -45,35 +44,33 @@ export function RoiCalculator() {
       ? Math.max(
           2,
           Math.round(
-           (roiDefaults.pilotInvestment /
-             (weeklyHoursSaved * hourlyRate + annualIncrementalRevenue / 50)) *
+            (roiDefaults.pilotInvestment /
+              (weeklyHoursSaved * hourlyRate + annualIncrementalRevenue / 50)) *
               10
           ) / 10
         )
       : 12;
 
   return (
-    <div
-      data-ui="roi-calculator"
-      className="bg-[var(--surface)] text-[var(--ink)] p-6 sm:p-8 lg:p-10"
-    >
+    <div className="paper-card-oat p-6 sm:p-8 lg:p-10">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
-        {/* Left Interactive Sliders */}
         <div className="lg:col-span-7 flex flex-col gap-7">
           <div className="flex flex-col gap-2">
-            <h2 className="type-lead font-medium">
-              ChatGPT Automation & GEO Pipeline Estimator
+            <h2 className="type-subheading-sans text-[var(--color-slate-dark)]">
+              ChatGPT Automation &amp; GEO Pipeline Estimator
             </h2>
-            <p className="type-small text-[var(--muted)] max-w-[54ch]">
-              Adjust weekly manual queue hours and inbound pipeline assumptions to model recovered staff capacity and incremental AI-search revenue against a standard ${formatCompactNumber(roiDefaults.pilotInvestment)} US pilot.
+            <p className="type-body text-[var(--muted)] max-w-[54ch]">
+              Adjust weekly manual queue hours and inbound pipeline assumptions to model recovered capacity and incremental AI-search revenue against a standard ${formatCompactNumber(roiDefaults.pilotInvestment)} US pilot.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-            <div className="bg-[var(--bg)] p-5 flex flex-col gap-2">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div className="paper-card p-5 flex flex-col gap-2">
               <div className="flex items-baseline justify-between gap-2 type-small">
-                <span className="font-medium">Weekly manual queue hours</span>
-                <span className="tabular-nums font-medium text-[var(--accent)]">
+                <span className="font-medium text-[var(--color-slate-dark)]">
+                  Weekly manual hours
+                </span>
+                <span className="tabular-nums font-semibold text-[var(--color-slate-dark)]">
                   {weeklyManualHours} hrs
                 </span>
               </div>
@@ -90,10 +87,12 @@ export function RoiCalculator() {
               </span>
             </div>
 
-            <div className="bg-[var(--bg)] p-5 flex flex-col gap-2">
+            <div className="paper-card p-5 flex flex-col gap-2">
               <div className="flex items-baseline justify-between gap-2 type-small">
-                <span className="font-medium">Blended US staff rate</span>
-                <span className="tabular-nums font-medium text-[var(--accent)]">
+                <span className="font-medium text-[var(--color-slate-dark)]">
+                  Blended US staff rate
+                </span>
+                <span className="tabular-nums font-semibold text-[var(--color-slate-dark)]">
                   {formatCurrency(hourlyRate)}/hr
                 </span>
               </div>
@@ -110,10 +109,12 @@ export function RoiCalculator() {
               </span>
             </div>
 
-            <div className="bg-[var(--bg)] p-5 flex flex-col gap-2">
+            <div className="paper-card p-5 flex flex-col gap-2">
               <div className="flex items-baseline justify-between gap-2 type-small">
-                <span className="font-medium">Safe HITL automation share</span>
-                <span className="tabular-nums font-medium text-[var(--accent)]">
+                <span className="font-medium text-[var(--color-slate-dark)]">
+                  Safe HITL automation
+                </span>
+                <span className="tabular-nums font-semibold text-[var(--color-slate-dark)]">
                   {automationPercent}%
                 </span>
               </div>
@@ -130,10 +131,12 @@ export function RoiCalculator() {
               </span>
             </div>
 
-            <div className="bg-[var(--bg)] p-5 flex flex-col gap-2">
+            <div className="paper-card p-5 flex flex-col gap-2">
               <div className="flex items-baseline justify-between gap-2 type-small">
-                <span className="font-medium">Monthly qualified leads</span>
-                <span className="tabular-nums font-medium text-[var(--accent)]">
+                <span className="font-medium text-[var(--color-slate-dark)]">
+                  Monthly qualified leads
+                </span>
+                <span className="tabular-nums font-semibold text-[var(--color-slate-dark)]">
                   {formatCompactNumber(monthlyLeads)}
                 </span>
               </div>
@@ -150,10 +153,12 @@ export function RoiCalculator() {
               </span>
             </div>
 
-            <div className="bg-[var(--bg)] p-5 flex flex-col gap-2">
+            <div className="paper-card p-5 flex flex-col gap-2">
               <div className="flex items-baseline justify-between gap-2 type-small">
-                <span className="font-medium">Average contract / LTV</span>
-                <span className="tabular-nums font-medium text-[var(--accent)]">
+                <span className="font-medium text-[var(--color-slate-dark)]">
+                  Average contract / LTV
+                </span>
+                <span className="tabular-nums font-semibold text-[var(--color-slate-dark)]">
                   {formatCurrency(avgDealValue)}
                 </span>
               </div>
@@ -170,10 +175,12 @@ export function RoiCalculator() {
               </span>
             </div>
 
-            <div className="bg-[var(--bg)] p-5 flex flex-col gap-2">
+            <div className="paper-card p-5 flex flex-col gap-2">
               <div className="flex items-baseline justify-between gap-2 type-small">
-                <span className="font-medium">Target GEO citation lift</span>
-                <span className="tabular-nums font-medium text-[var(--accent)]">
+                <span className="font-medium text-[var(--color-slate-dark)]">
+                  Target GEO citation lift
+                </span>
+                <span className="tabular-nums font-semibold text-[var(--color-slate-dark)]">
                   +{citationLiftPercent}%
                 </span>
               </div>
@@ -192,58 +199,57 @@ export function RoiCalculator() {
           </div>
         </div>
 
-        {/* Right Live Projection Ledger */}
-        <div className="lg:col-span-5 bg-[var(--ink)] text-[var(--bg)] p-6 sm:p-8 flex flex-col justify-between gap-8">
+        <div className="lg:col-span-5 paper-card p-6 sm:p-8 flex flex-col justify-between gap-8">
           <div className="flex flex-col gap-6">
-            <span className="type-small text-[var(--field-dark-muted)]">
+            <span className="type-small font-medium text-[var(--muted)]">
               Modeled 12-month combined impact
             </span>
 
             <div>
-              <p className="text-[clamp(2.5rem,4.8vw,4.25rem)] font-medium leading-none tracking-[-0.045em] tabular-nums">
+              <p className="font-[family-name:var(--font-editorial-serif)] text-[clamp(2.5rem,4.2vw,3.75rem)] leading-none tabular-nums text-[var(--color-slate-dark)]">
                 {formatCurrency(totalAnnualImpact)}
               </p>
-              <p className="type-small text-[var(--field-dark-muted)] mt-2">
-                Estimated payback window on a {formatCurrency(roiDefaults.pilotInvestment)} pilot:{" "}
-                <strong className="text-[var(--bg)] font-medium tabular-nums">
+              <p className="type-small text-[var(--muted)] mt-2">
+                Estimated payback on a {formatCurrency(roiDefaults.pilotInvestment)} pilot:{" "}
+                <strong className="text-[var(--color-slate-dark)] font-semibold tabular-nums">
                   ~{paybackWeeks} weeks
                 </strong>
               </p>
             </div>
 
             <div className="grid grid-cols-2 gap-3">
-              <div className="bg-[var(--field-dark-surface)] p-4 flex flex-col gap-1">
-                <span className="type-small text-[var(--field-dark-muted)]">
+              <div className="rounded-[14px] bg-[var(--color-ivory-medium)] p-4 flex flex-col gap-1">
+                <span className="type-small text-[var(--muted)]">
                   Quarterly hours saved
                 </span>
-                <span className="type-lead font-medium tabular-nums">
+                <span className="type-subheading-sans tabular-nums text-[var(--color-slate-dark)]">
                   {formatCompactNumber(quarterlyHoursSaved)} hrs
                 </span>
               </div>
-              <div className="bg-[var(--field-dark-surface)] p-4 flex flex-col gap-1">
-                <span className="type-small text-[var(--field-dark-muted)]">
+              <div className="rounded-[14px] bg-[var(--color-ivory-medium)] p-4 flex flex-col gap-1">
+                <span className="type-small text-[var(--muted)]">
                   Annual labor value
                 </span>
-                <span className="type-lead font-medium tabular-nums">
+                <span className="type-subheading-sans tabular-nums text-[var(--color-slate-dark)]">
                   {formatCurrency(annualLaborValue)}
                 </span>
               </div>
-              <div className="col-span-2 bg-[var(--field-dark-surface)] p-4 flex flex-col gap-1">
-                <span className="type-small text-[var(--field-dark-muted)]">
+              <div className="col-span-2 rounded-[14px] bg-[var(--color-manilla)] p-4 flex flex-col gap-1">
+                <span className="type-small text-[var(--color-slate-dark)]">
                   Modeled annual GEO pipeline revenue ({Math.round(extraMonthlyLeads)} extra leads/mo)
                 </span>
-                <span className="type-lead font-medium tabular-nums">
+                <span className="type-subheading-sans tabular-nums text-[var(--color-slate-dark)]">
                   {formatCurrency(annualIncrementalRevenue)}
                 </span>
               </div>
             </div>
 
-            <p className="type-small text-[var(--field-dark-muted)]">
-              Planning estimate only, not a revenue guarantee. Request a 10-day audit for verified domain-specific baselines.
+            <p className="type-small text-[var(--muted)]">
+              Planning estimate only, not a revenue guarantee. Request a 10-day audit for verified domain baselines.
             </p>
           </div>
 
-          <Button asChild size="lg" className="w-full">
+          <Button asChild variant="default" size="lg" className="w-full">
             <Link href="/contact?plan=enterprise">
               Review this model with an engineer
             </Link>

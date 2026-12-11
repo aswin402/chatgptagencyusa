@@ -3,7 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X } from "lucide-react";
+import { ChevronDown, Menu, X } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -24,69 +24,64 @@ export function SiteHeader() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
 
-  return (
-    <header className="sticky top-0 z-40 w-full bg-[var(--bg)]">
-      <div className="flex w-full items-stretch justify-between min-h-14">
-        {/* Far-left solid ink wordmark block + oxblood accent navigation tab to the 42% editorial axis */}
-        <div className="flex items-stretch lg:min-w-[42%]">
-          <Link
-            href="/"
-            className="flex items-center bg-[var(--ink)] px-4 sm:px-6 text-[var(--bg)] type-small font-medium tracking-[-0.02em] transition-colors duration-150 hover:bg-[var(--accent)] hover:text-[var(--accent-ink)]"
-          >
-            {siteConfig.shortName}
-          </Link>
+  const desktopLinks = [
+    ...siteConfig.navPrimary,
+    { label: "Industries", href: "/industries" },
+    { label: "Glossary", href: "/glossary" },
+    { label: "About", href: "/about" },
+  ];
 
+  return (
+    <header className="sticky top-0 z-40 w-full bg-[var(--color-ivory-medium)] border-b border-[var(--color-stone)]">
+      <div className="editorial-frame flex items-center justify-between gap-6 min-h-[72px]">
+        {/* Left Wordmark — Sans 12px/13px weight 700 all-caps letter-spaced */}
+        <Link
+          href="/"
+          className="font-[family-name:var(--font-editorial-sans)] text-[13px] font-bold uppercase tracking-[0.11em] text-[var(--color-slate-dark)] whitespace-nowrap py-2"
+        >
+          {siteConfig.wordmark}
+        </Link>
+
+        {/* Right-aligned Navigation + Signature Filled Ivory Button (bottom-only 8px radius) */}
+        <div className="flex items-center gap-6 lg:gap-7">
           <nav
             aria-label="Primary navigation"
-            className="hidden lg:flex flex-1 items-center gap-6 bg-[var(--accent)] px-6 text-[var(--accent-ink)]"
+            className="hidden lg:flex items-center gap-5 xl:gap-6"
           >
-            {siteConfig.navPrimary.map((item) => {
+            {desktopLinks.map((item) => {
               const active =
                 pathname === item.href ||
                 (item.href !== "/" && pathname.startsWith(`${item.href}/`));
+              const showChevron =
+                item.href === "/services" || item.href === "/industries";
               return (
                 <Link
                   key={item.href}
                   href={item.href}
                   aria-current={active ? "page" : undefined}
                   className={cn(
-                    "py-2 type-small font-medium transition-opacity duration-150",
+                    "inline-flex items-center gap-1 font-[family-name:var(--font-editorial-sans)] text-[13px] font-medium tracking-[-0.015em] py-2 transition-colors duration-150",
                     active
-                      ? "underline underline-offset-4 decoration-2"
-                      : "hover:underline hover:underline-offset-4"
+                      ? "text-[var(--color-slate-dark)] underline underline-offset-4 decoration-1"
+                      : "text-[#6c6b65] hover:text-[var(--color-slate-dark)]"
                   )}
                 >
-                  {item.label}
+                  <span>{item.label}</span>
+                  {showChevron ? (
+                    <ChevronDown size={12} strokeWidth={1.75} aria-hidden="true" />
+                  ) : null}
                 </Link>
               );
             })}
           </nav>
-        </div>
 
-        {/* Right secondary links & single primary action */}
-        <div className="flex items-stretch">
-          <div className="hidden xl:flex items-center gap-6 px-6 text-[var(--ink)]">
-            <Link
-              href="/industries"
-              className="editorial-link type-small text-[var(--muted)] hover:text-[var(--ink)]"
-            >
-              Industries
-            </Link>
-            <Link
-              href="/glossary"
-              className="editorial-link type-small text-[var(--muted)] hover:text-[var(--ink)]"
-            >
-              Glossary
-            </Link>
-            <Link
-              href="/about"
-              className="editorial-link type-small text-[var(--muted)] hover:text-[var(--ink)]"
-            >
-              About
-            </Link>
-          </div>
-
-          <Button asChild variant="ink" className="hidden sm:inline-flex min-h-14 px-6">
+          {/* Signature Filled Ivory Button (#faf9f5, sharp top, 8px bottom radius, no shadow) */}
+          <Button
+            asChild
+            variant="ivory"
+            size="sm"
+            className="hidden sm:inline-flex px-6 py-2.5 text-[13px] font-medium"
+          >
             <Link href={siteConfig.primaryAction.href}>
               {siteConfig.primaryAction.label}
             </Link>
@@ -98,21 +93,21 @@ export function SiteHeader() {
             aria-expanded={menuOpen}
             aria-controls="mobile-site-menu"
             aria-label={menuOpen ? "Close menu" : "Open menu"}
-            className="flex lg:hidden items-center justify-center gap-2 bg-[var(--accent)] px-4 min-h-14 text-[var(--accent-ink)] type-small font-medium cursor-pointer"
+            className="flex lg:hidden items-center justify-center gap-2 bg-[var(--color-ivory-light)] rounded-t-none rounded-b-[8px] px-4 min-h-10 font-[family-name:var(--font-editorial-sans)] text-[13px] font-medium text-[var(--color-slate-dark)] cursor-pointer"
           >
-            {menuOpen ? <X size={18} /> : <Menu size={18} />}
+            {menuOpen ? <X size={16} /> : <Menu size={16} />}
             <span>{menuOpen ? "Close" : "Menu"}</span>
           </button>
         </div>
       </div>
 
-      {/* Responsive full-panel mobile navigation */}
+      {/* Calm Warm Parchment Mobile Drawer */}
       {menuOpen ? (
         <div
           id="mobile-site-menu"
-          className="lg:hidden bg-[var(--ink)] text-[var(--bg)] editorial-frame py-8"
+          className="lg:hidden bg-[var(--color-ivory-light)] border-t border-[var(--color-stone)] editorial-frame py-8"
         >
-          <nav aria-label="Mobile navigation" className="flex flex-col gap-4">
+          <nav aria-label="Mobile navigation" className="flex flex-col gap-3">
             {siteConfig.navExtended.map((item) => {
               const active =
                 pathname === item.href ||
@@ -122,15 +117,17 @@ export function SiteHeader() {
                   key={item.href}
                   href={item.href}
                   className={cn(
-                    "flex flex-col gap-0.5 py-1.5 transition-colors",
-                    active ? "text-[var(--accent-ink)] underline underline-offset-4" : "text-[var(--bg)] hover:text-[var(--field-dark-muted)]"
+                    "flex flex-col gap-0.5 py-2 border-b border-[var(--color-stone)]/60 last:border-b-0",
+                    active
+                      ? "text-[var(--color-slate-dark)]"
+                      : "text-[var(--color-slate-dark)]"
                   )}
                 >
-                  <span className="type-lead font-medium">
+                  <span className="font-[family-name:var(--font-editorial-sans)] text-[16px] font-semibold">
                     {item.label}
                   </span>
                   {item.description ? (
-                    <span className="type-small text-[var(--field-dark-muted)]">
+                    <span className="type-small text-[var(--muted)]">
                       {item.description}
                     </span>
                   ) : null}
@@ -138,7 +135,7 @@ export function SiteHeader() {
               );
             })}
             <div className="pt-4">
-              <Button asChild size="lg" className="w-full">
+              <Button asChild variant="default" size="lg" className="w-full">
                 <Link href={siteConfig.primaryAction.href}>
                   {siteConfig.primaryAction.label}
                 </Link>

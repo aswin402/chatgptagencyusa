@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { industries } from "@/data/industries";
 import { buildMetadata, breadcrumbJsonLd } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/json-ld";
@@ -27,39 +28,45 @@ export default function IndustriesPage() {
         standfirst="Buyer prompt syntax, regulatory walls, and third-party citation sources differ sharply by industry. We build vertical-specific architectures instead of generic templates."
       />
 
-      <section className="w-full bg-[var(--surface)] py-16 md:py-24">
-        <div className="editorial-frame grid grid-cols-1 lg:grid-cols-2 gap-8">
+      <section className="w-full pb-24">
+        <div className="editorial-frame grid grid-cols-1 lg:grid-cols-2 gap-6">
           {industries.map((vertical, idx) => (
             <RevealBlock key={vertical.slug} delay={idx * 0.06}>
-              <article className="bg-[var(--bg)] h-full flex flex-col justify-between">
-                <Link href={`/industries/${vertical.slug}`} className="group block">
-                  <ParallaxPhoto
-                    assetKey={vertical.heroImage}
-                    aspectClass="aspect-[16/10]"
-                    travelPercent={4}
-                    sizes="(max-width: 1024px) 100vw, 48vw"
-                  />
-                  <div className="p-6 sm:p-8 flex flex-col gap-4">
-                    <h2 className="text-[clamp(1.6rem,2.4vw,2.25rem)] font-medium leading-[1.08] tracking-[-0.03em] text-[var(--ink)] group-hover:text-[var(--accent)] transition-colors">
-                      {vertical.name}
-                    </h2>
-                    <p className="type-body text-[var(--muted)]">
-                      {vertical.summary}
-                    </p>
-                    <p className="type-small bg-[var(--surface)] p-4 text-[var(--ink)]">
-                      <span className="font-medium">Compliance scope: </span>
-                      {vertical.complianceNotes}
-                    </p>
-                  </div>
-                </Link>
-                <div className="px-6 sm:px-8 pb-8">
-                  <Link
-                    href={`/industries/${vertical.slug}`}
-                    className="editorial-link type-small font-medium text-[var(--accent)]"
-                  >
-                    Read {vertical.shortName} playbook
+              <article className="paper-card h-full p-6 sm:p-8 flex flex-col justify-between gap-6">
+                <div className="flex flex-col gap-5">
+                  <Link href={`/industries/${vertical.slug}`} className="block">
+                    <ParallaxPhoto
+                      assetKey={vertical.heroImage}
+                      aspectClass="aspect-[16/10]"
+                      roundedClass="rounded-[18px]"
+                      travelPercent={4}
+                      sizes="(max-width: 1024px) 100vw, 48vw"
+                    />
                   </Link>
+                  <h2 className="type-subheading-sans text-[var(--color-slate-dark)]">
+                    <Link
+                      href={`/industries/${vertical.slug}`}
+                      className="hover:underline underline-offset-4 decoration-1"
+                    >
+                      {vertical.name}
+                    </Link>
+                  </h2>
+                  <p className="type-body text-[var(--muted)]">
+                    {vertical.summary}
+                  </p>
+                  <p className="type-small rounded-[14px] bg-[var(--color-ivory-medium)] p-4 text-[var(--color-slate-dark)]">
+                    <strong className="font-semibold">Compliance scope: </strong>
+                    {vertical.complianceNotes}
+                  </p>
                 </div>
+
+                <Link
+                  href={`/industries/${vertical.slug}`}
+                  className="inline-print-link inline-flex items-center gap-1.5 font-[family-name:var(--font-editorial-sans)] text-[14px] font-medium text-[var(--color-slate-dark)] w-fit"
+                >
+                  <span>Read {vertical.shortName} playbook</span>
+                  <ArrowRight size={14} strokeWidth={1.75} aria-hidden="true" />
+                </Link>
               </article>
             </RevealBlock>
           ))}

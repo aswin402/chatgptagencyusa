@@ -124,20 +124,23 @@ export const siteConfig = {
   ],
   themePalette: {
     dominant60: {
-      name: "Archival Mineral Paper",
-      bg: "#E6E6E4",
-      surface: "#D8D8D5",
+      name: "Warm Parchment Ivory",
+      bg: "#F0EEE6",
+      surface: "#FAF9F5",
+      manilla: "#F5E3C7",
+      oatWarm: "#E3DACC",
     },
     secondary30: {
-      name: "Editorial Print Ink",
-      ink: "#161616",
-      muted: "#3D3D3B",
+      name: "Slate Dark Ink",
+      ink: "#141413",
+      muted: "#5C5B56",
+      stone: "#CCCBC8",
     },
     accent10: {
-      name: "Oxblood Print Red",
-      accent: "#8C141C",
-      accentStrong: "#6E0E15",
-      accentInk: "#F2F2F2",
+      name: "Terracotta Clay",
+      accent: "#D97757",
+      accentStrong: "#C6613F",
+      accentInk: "#FAF9F5",
     },
   },
 } as const;

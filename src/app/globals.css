@@ -2,105 +2,124 @@
 @import "tw-animate-css";
 
 /*
- * ChatGPT Agency USA: 60-30-10 Editorial Print Design System
- * 60% Dominant Ground: Archival Mineral Paper (#E6E6E4 / #D8D8D5)
- * 30% Secondary Structural Contrast: Editorial Print Ink (#161616 / #4F4F4C)
- * 10% Signature Accent: Oxblood Print Red (#8C141C)
+ * ChatGPT Agency USA — Scientific Field Journal on Warm Parchment
+ * Exact Anthropic-inspired warm parchment design tokens:
+ * Canvas #f0eee6 -> Ivory Light #faf9f5 -> Manilla #f5e3c7 -> Oat Warm #e3dacc -> Slate Dark #141413
+ * Single chromatic accent: Clay #d97757 / Clay Deep #c6613f reserved exclusively for primary action CTAs.
  */
 
 :root {
-  /* 60% Dominant Paper */
-  --bg: #e6e6e4;
-  --surface: #d8d8d5;
-  --surface-strong: #cbcbc7;
+  /* Core Palette Tokens */
+  --color-slate-dark: #141413;
+  --color-ivory-medium: #f0eee6;
+  --color-ivory-light: #faf9f5;
+  --color-cloud-medium: #b0aea5;
+  --color-cloud-dark: #87867f;
+  --color-stone: #cccbc8;
+  --color-slate-medium: #3d3d3a;
+  --color-oat-warm: #e3dacc;
+  --color-manilla: #f5e3c7;
+  --color-clay: #d97757;
+  --color-clay-deep: #c6613f;
 
-  /* 30% Structural Ink */
-  --ink: #161616;
-  --muted: #3d3d3b;
-  --field-dark: #161616;
-  --field-dark-surface: #232321;
-  --field-dark-ink: #e6e6e4;
-  --field-dark-muted: #b5b5b0;
+  /* Semantic Aliases */
+  --bg: var(--color-ivory-medium);
+  --surface: var(--color-ivory-light);
+  --surface-warm: var(--color-oat-warm);
+  --surface-manilla: var(--color-manilla);
+  --surface-strong: var(--color-oat-warm);
 
-  /* 10% Oxblood Accent */
-  --accent: #8c141c;
-  --accent-strong: #6e0e15;
-  --accent-ink: #f2f2f2;
+  --ink: var(--color-slate-dark);
+  --muted: #5c5b56;
+  --muted-light: var(--color-cloud-medium);
+  --border: var(--color-stone);
+  --border-strong: var(--color-cloud-dark);
 
-  /* Semantic tokens for shadcn/ui primitives */
-  --background: var(--bg);
-  --foreground: var(--ink);
-  --card: var(--surface);
-  --card-foreground: var(--ink);
-  --popover: var(--bg);
-  --popover-foreground: var(--ink);
-  --primary: var(--accent);
-  --primary-foreground: var(--accent-ink);
-  --secondary: var(--surface);
-  --secondary-foreground: var(--ink);
-  --muted-bg: var(--surface);
+  --field-dark: var(--color-slate-dark);
+  --field-dark-surface: #1f1f1d;
+  --field-dark-border: var(--color-slate-medium);
+  --field-dark-ink: var(--color-ivory-light);
+  --field-dark-muted: var(--color-cloud-medium);
+
+  --accent: var(--color-clay);
+  --accent-strong: var(--color-clay-deep);
+  --accent-ink: var(--color-ivory-light);
+
+  /* shadcn/ui Compatibility Tokens */
+  --background: var(--color-ivory-medium);
+  --foreground: var(--color-slate-dark);
+  --card: var(--color-ivory-light);
+  --card-foreground: var(--color-slate-dark);
+  --popover: var(--color-ivory-light);
+  --popover-foreground: var(--color-slate-dark);
+  --primary: var(--color-clay);
+  --primary-foreground: var(--color-ivory-light);
+  --secondary: var(--color-oat-warm);
+  --secondary-foreground: var(--color-slate-dark);
+  --muted-bg: var(--color-oat-warm);
   --muted-foreground: var(--muted);
-  --border: #bfbfb9;
-  --input: var(--surface);
-  --ring: var(--accent);
-  --radius: 0rem;
+  --input: var(--color-ivory-light);
+  --ring: var(--color-slate-dark);
 
-  /* Fluid Editorial Type Scale (strictly 5 steps, body >= 16px, small >= 13px) */
-  --step-small: clamp(0.84375rem, 0.81rem + 0.12vw, 0.9375rem);
-  --step-body: clamp(1.0625rem, 1rem + 0.2vw, 1.15625rem);
-  --step-lead: clamp(1.25rem, 1.08rem + 0.65vw, 1.5625rem);
-  --step-head: clamp(2rem, 1.35rem + 2.8vw, 3.75rem);
-  --step-display: clamp(2.85rem, 6.4vw, 6.75rem);
+  /* Typography — Font Families */
+  --font-editorial-serif: var(--font-source-serif), "Source Serif 4", Georgia, Cambria, "Times New Roman", serif;
+  --font-editorial-sans: var(--font-dm-sans), "DM Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-editorial-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  /* Layout Rhythm & Fixed Editorial Axis */
-  --margin: clamp(1rem, 2.6vw, 2.25rem);
-  --gutter: clamp(1rem, 1.8vw, 1.75rem);
-  --axis: 42%;
+  /* Typography — Scale */
+  --text-caption: 0.75rem;
+  --text-ui-sm: 0.875rem;
+  --text-body-sm: 1rem;
+  --text-body: clamp(1.0625rem, 1rem + 0.28vw, 1.25rem);
+  --text-subheading: clamp(1.25rem, 1.15rem + 0.35vw, 1.5rem);
+  --text-heading: clamp(2.125rem, 1.5rem + 2.8vw, 3.8125rem);
+  --text-display: clamp(2.4rem, 1.7rem + 3.1vw, 4.25rem);
+
+  /* Radii */
+  --radius-card: 24px;
+  --radius-button-filled: 8px;
+  --radius-button-outlined: 12px;
+
+  /* Layout Rhythm */
+  --page-max-width: 1280px;
+  --margin: clamp(1.25rem, 3vw, 2.5rem);
 
   /* Motion Choreography Tokens */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
-  --ease-soft: cubic-bezier(0.33, 1, 0.68, 1);
-  --t-press: 140ms;
-  --t-hover: 180ms;
-  --t-ui: 240ms;
-  --t-reveal: 800ms;
 }
 
 @theme inline {
+  --color-slate-dark: var(--color-slate-dark);
+  --color-ivory-medium: var(--color-ivory-medium);
+  --color-ivory-light: var(--color-ivory-light);
+  --color-cloud-medium: var(--color-cloud-medium);
+  --color-cloud-dark: var(--color-cloud-dark);
+  --color-stone: var(--color-stone);
+  --color-slate-medium: var(--color-slate-medium);
+  --color-oat-warm: var(--color-oat-warm);
+  --color-manilla: var(--color-manilla);
+  --color-clay: var(--color-clay);
+  --color-clay-deep: var(--color-clay-deep);
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-surface: var(--surface);
-  --color-surface-strong: var(--surface-strong);
-  --color-ink: var(--ink);
-  --color-muted: var(--muted-bg);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
-  --color-accent-strong: var(--accent-strong);
-  --color-accent-ink: var(--accent-ink);
-  --color-field-dark: var(--field-dark);
-  --color-field-dark-surface: var(--field-dark-surface);
-  --color-field-dark-ink: var(--field-dark-ink);
-  --color-field-dark-muted: var(--field-dark-muted);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-border: var(--border);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-border: var(--border);
-  --color-input: var(--input);
+  --color-muted: var(--muted-bg);
+  --color-muted-foreground: var(--muted-foreground);
   --color-ring: var(--ring);
-  --font-sans: var(--font-hanken), "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
+
+  --font-serif: var(--font-editorial-serif);
+  --font-sans: var(--font-editorial-sans);
 }
 
-pre,
-code {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-}
-
-/* Cross-document view transitions */
 @view-transition {
   navigation: auto;
 }
@@ -112,8 +131,8 @@ code {
 }
 
 html {
-  background-color: var(--bg);
-  color: var(--ink);
+  background-color: var(--color-ivory-medium);
+  color: var(--color-slate-dark);
   font-size: 16px;
   scroll-behavior: smooth;
   text-rendering: optimizeLegibility;
@@ -121,86 +140,161 @@ html {
 }
 
 body {
-  background-color: var(--bg);
-  color: var(--ink);
-  font-family: var(--font-sans);
-  font-size: var(--step-body);
-  line-height: 1.5;
-  letter-spacing: -0.005em;
+  background-color: var(--color-ivory-medium);
+  color: var(--color-slate-dark);
+  font-family: var(--font-editorial-serif);
+  font-size: var(--text-body);
+  line-height: 1.43;
   overflow-x: clip;
 }
 
+pre,
+code {
+  font-family: var(--font-editorial-mono);
+}
+
 ::selection {
-  background-color: var(--accent);
-  color: var(--accent-ink);
+  background-color: var(--color-manilla);
+  color: var(--color-slate-dark);
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--color-slate-dark);
   outline-offset: 2px;
 }
 
-/* Editorial Typographic Helpers */
-.type-display {
-  font-size: var(--step-display);
-  font-weight: 500;
-  line-height: 0.92;
-  letter-spacing: -0.05em;
+/* Centered Editorial Frame (1280px max-width per spec) */
+.editorial-frame {
+  width: 100%;
+  max-width: var(--page-max-width);
+  margin-inline: auto;
+  padding-inline: var(--margin);
+}
+
+/* Dual-System Typography Utilities */
+.type-display-serif {
+  font-family: var(--font-editorial-serif);
+  font-size: var(--text-display);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: 0;
+  text-wrap: balance;
+}
+
+.type-heading-sans {
+  font-family: var(--font-editorial-sans);
+  font-size: var(--text-heading);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.015em;
   text-wrap: balance;
 }
 
 .type-head {
-  font-size: var(--step-head);
-  font-weight: 500;
-  line-height: 0.98;
-  letter-spacing: -0.04em;
+  font-family: var(--font-editorial-serif);
+  font-size: clamp(1.85rem, 1.35rem + 1.9vw, 2.85rem);
+  font-weight: 400;
+  line-height: 1.14;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.type-subheading-sans {
+  font-family: var(--font-editorial-sans);
+  font-size: var(--text-subheading);
+  font-weight: 600;
+  line-height: 1.28;
+  letter-spacing: -0.005em;
   text-wrap: balance;
 }
 
 .type-lead {
-  font-size: var(--step-lead);
+  font-family: var(--font-editorial-serif);
+  font-size: clamp(1.1875rem, 1.08rem + 0.42vw, 1.4375rem);
   font-weight: 400;
-  line-height: 1.32;
-  letter-spacing: -0.02em;
+  line-height: 1.4;
   text-wrap: pretty;
 }
 
 .type-body {
-  font-size: var(--step-body);
+  font-family: var(--font-editorial-serif);
+  font-size: var(--text-body);
   font-weight: 400;
-  line-height: 1.55;
+  line-height: 1.45;
   text-wrap: pretty;
 }
 
-.type-small {
-  font-size: var(--step-small);
+.type-ui {
+  font-family: var(--font-editorial-sans);
+  font-size: 0.9375rem;
   font-weight: 400;
-  line-height: 1.45;
+  line-height: 1.35;
+  letter-spacing: -0.005em;
 }
 
-.editorial-frame {
-  width: 100%;
-  padding-inline: var(--margin);
+.type-small {
+  font-family: var(--font-editorial-sans);
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: -0.005em;
+}
+
+.type-caption {
+  font-family: var(--font-editorial-sans);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+}
+
+/* Signature Surfaces — strictly flat, zero shadows */
+.paper-card {
+  background-color: var(--color-ivory-light);
+  border: 1px solid var(--color-stone);
+  border-radius: var(--radius-card);
+}
+
+.paper-card-oat {
+  background-color: var(--color-oat-warm);
+  border-radius: var(--radius-card);
+}
+
+.paper-card-manilla {
+  background-color: var(--color-manilla);
+  border-radius: var(--radius-card);
 }
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
 
-/* Unified Editorial AI Photography Treatment (preserves subtle oxblood-crimson optical accents) */
-.photo-archival {
-  filter: contrast(1.04) saturate(0.92);
+/* Persistent Editorial Print Inline Underline (always visible, print convention) */
+.inline-print-link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  text-decoration-color: currentColor;
+  transition: opacity 180ms ease;
 }
 
-/* Editorial Underline Link */
+@media (hover: hover) and (pointer: fine) {
+  .inline-print-link:hover {
+    opacity: 0.72;
+  }
+}
+
+/* Nav / UI Text Link (underline on hover) */
 .editorial-link {
+  font-family: var(--font-editorial-sans);
   text-decoration: underline;
   text-decoration-color: transparent;
   text-underline-offset: 0.22em;
-  text-decoration-thickness: 0.08em;
+  text-decoration-thickness: 1px;
   transition:
-    text-decoration-color var(--t-hover) ease,
-    color var(--t-hover) ease;
+    text-decoration-color 180ms ease,
+    color 180ms ease;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -209,28 +303,31 @@ body {
   }
 }
 
-/* Masked Headline Animation */
+/* Subtle warm paper integration for scientific plates */
+.plate-parchment {
+  mix-blend-mode: multiply;
+}
+
 .masked-line-wrap {
   display: block;
   overflow: hidden;
-  padding-bottom: 0.09em;
-  margin-bottom: -0.09em;
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
 }
 
-/* Clean custom scrollbars */
 ::-webkit-scrollbar {
   width: 10px;
   height: 10px;
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--surface);
+  background: var(--color-ivory-medium);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--ink);
+  background: var(--color-cloud-dark);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--accent);
+  background: var(--color-slate-dark);
 }

@@ -9,7 +9,7 @@ import { homepageContent } from "@/data/homepage";
 gsap.registerPlugin(ScrollTrigger);
 
 /**
- * GSAP ScrollTrigger counter-drift showcase comparing legacy 10 blue links against 1 synthesized AI answer.
+ * GSAP ScrollTrigger counter-drift comparison on calm Ivory Light (#faf9f5) 24px cards.
  */
 export function GsapComparisonShowcase() {
   const sectionRef = React.useRef<HTMLElement | null>(null);
@@ -24,9 +24,9 @@ export function GsapComparisonShowcase() {
 
       gsap.fromTo(
         "[data-specimen-left]",
-        { yPercent: -6 },
+        { yPercent: -5 },
         {
-          yPercent: 12,
+          yPercent: 7,
           ease: "none",
           scrollTrigger: {
             trigger: sectionRef.current,
@@ -39,9 +39,9 @@ export function GsapComparisonShowcase() {
 
       gsap.fromTo(
         "[data-specimen-right]",
-        { yPercent: 14 },
+        { yPercent: 7 },
         {
-          yPercent: -6,
+          yPercent: -5,
           ease: "none",
           scrollTrigger: {
             trigger: sectionRef.current,
@@ -59,50 +59,57 @@ export function GsapComparisonShowcase() {
     <section
       ref={sectionRef}
       aria-labelledby="comparison-heading"
-      className="w-full bg-[var(--surface)] pt-20 md:pt-28 overflow-clip"
+      className="w-full py-16 md:py-24"
     >
-      <div className="editorial-frame grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <div className="lg:col-span-5">
-          <h2 id="comparison-heading" className="type-head text-[var(--ink)]">
-            {homepageContent.showcase.heading}
-          </h2>
+      <div className="editorial-frame flex flex-col gap-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start pt-10 border-t border-[var(--color-stone)]">
+          <div className="lg:col-span-5">
+            <h2
+              id="comparison-heading"
+              className="type-display-serif text-[var(--color-slate-dark)]"
+            >
+              {homepageContent.showcase.heading}
+            </h2>
+          </div>
+          <div className="lg:col-span-7">
+            <p className="type-body max-w-[56ch] text-[var(--color-slate-dark)]">
+              {homepageContent.showcase.paragraph}
+            </p>
+          </div>
         </div>
-        <div className="lg:col-start-6 lg:col-span-7">
-          <p className="type-body max-w-[58ch] text-[var(--ink)]">
-            {homepageContent.showcase.paragraph}
-          </p>
-        </div>
-      </div>
 
-      <div className="editorial-frame mt-14 md:mt-20 grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-6 items-end">
-        <div className="md:col-span-5 flex flex-col gap-4 overflow-clip">
-          <div className="h-[22svh] sm:h-[26svh] md:h-[32svh] overflow-clip">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="paper-card p-8 sm:p-10 flex flex-col justify-between gap-6 overflow-clip">
+            <span className="font-[family-name:var(--font-editorial-sans)] text-[14px] font-medium text-[var(--muted)]">
+              {homepageContent.showcase.leftCaption}
+            </span>
             <span
               data-specimen-left
               aria-hidden="true"
-              className="block text-[clamp(10rem,25vw,22rem)] font-medium leading-[0.8] tracking-[-0.06em] tabular-nums text-[var(--muted)] select-none will-change-transform"
+              className="block font-[family-name:var(--font-editorial-serif)] text-[clamp(6.5rem,14vw,11rem)] leading-[0.88] tracking-[-0.03em] tabular-nums text-[var(--color-cloud-dark)] select-none will-change-transform"
             >
               {homepageContent.showcase.leftSpecimen}
             </span>
+            <p className="type-body text-[var(--muted)]">
+              Ten blue links on a ranked list where position four still received predictable evaluation traffic.
+            </p>
           </div>
-          <p className="type-small font-medium text-[var(--muted)] pb-6">
-            {homepageContent.showcase.leftCaption}
-          </p>
-        </div>
 
-        <div className="md:col-start-6 md:col-span-7 flex flex-col gap-4 overflow-clip bg-[var(--ink)] md:bg-transparent px-6 pt-6 md:p-0 text-[var(--bg)] md:text-[var(--ink)]">
-          <div className="h-[22svh] sm:h-[26svh] md:h-[32svh] overflow-clip">
+          <div className="paper-card-manilla p-8 sm:p-10 flex flex-col justify-between gap-6 overflow-clip">
+            <span className="font-[family-name:var(--font-editorial-sans)] text-[14px] font-semibold text-[var(--color-slate-dark)]">
+              {homepageContent.showcase.rightCaption}
+            </span>
             <span
               data-specimen-right
               aria-hidden="true"
-              className="block text-[clamp(10rem,25vw,22rem)] font-medium leading-[0.8] tracking-[-0.06em] tabular-nums text-[var(--bg)] md:text-[var(--ink)] select-none will-change-transform"
+              className="block font-[family-name:var(--font-editorial-serif)] text-[clamp(6.5rem,14vw,11rem)] leading-[0.88] tracking-[-0.03em] tabular-nums text-[var(--color-slate-dark)] select-none will-change-transform"
             >
               {homepageContent.showcase.rightSpecimen}
             </span>
+            <p className="type-body text-[var(--color-slate-dark)]">
+              One synthesized ChatGPT recommendation naming three trusted brands and sending zero clicks to unlisted vendors.
+            </p>
           </div>
-          <p className="type-small font-medium text-[var(--field-dark-ink)] md:text-[var(--accent)] pb-6">
-            {homepageContent.showcase.rightCaption}
-          </p>
         </div>
       </div>
     </section>
@@ -110,17 +117,10 @@ export function GsapComparisonShowcase() {
 }
 
 /**
- * GSAP ScrollTrigger staggered diagonal reveal for the 4-stage process staircase.
+ * GSAP ScrollTrigger staggered 4-stage methodology grid on Oat Warm (#e3dacc) 24px surface.
  */
 export function GsapProcessStaircase() {
   const sectionRef = React.useRef<HTMLElement | null>(null);
-  const columnStarts = [
-    "lg:col-start-1 lg:col-span-6",
-    "lg:col-start-3 lg:col-span-6",
-    "lg:col-start-5 lg:col-span-6",
-    "lg:col-start-7 lg:col-span-6",
-  ];
-  const mobileIndents = ["pl-0", "pl-3 sm:pl-8", "pl-6 sm:pl-14", "pl-9 sm:pl-20"];
 
   useGSAP(
     () => {
@@ -130,24 +130,23 @@ export function GsapProcessStaircase() {
       ).matches;
       if (reduced) return;
 
-      const rows = gsap.utils.toArray<HTMLElement>("[data-stair-step]");
-      rows.forEach((row) => {
-        gsap.fromTo(
-          row,
-          { opacity: 0.25, y: 20 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.85,
-            ease: "power3.out",
-            scrollTrigger: {
-              trigger: row,
-              start: "top 86%",
-              once: true,
-            },
-          }
-        );
-      });
+      const cards = gsap.utils.toArray<HTMLElement>("[data-stair-step]");
+      gsap.fromTo(
+        cards,
+        { opacity: 0.3, y: 20 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.75,
+          stagger: 0.1,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: "top 80%",
+            once: true,
+          },
+        }
+      );
     },
     { scope: sectionRef }
   );
@@ -156,36 +155,41 @@ export function GsapProcessStaircase() {
     <section
       ref={sectionRef}
       aria-labelledby="process-heading"
-      className="w-full bg-[var(--surface)] py-20 md:py-32 overflow-clip"
+      className="w-full py-16 md:py-24"
     >
       <div className="editorial-frame">
-        <ol className="flex flex-col gap-10 md:gap-14">
-          {homepageContent.process.stages.map((stage, idx) => (
-            <li key={stage.line} className="grid grid-cols-1 lg:grid-cols-12">
-              <div
-                data-stair-step
-                className={`${columnStarts[idx]} ${mobileIndents[idx]} lg:pl-0 flex flex-col gap-3 will-change-transform`}
+        <div className="paper-card-oat p-8 sm:p-10 lg:p-14 flex flex-col gap-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
+            <div className="lg:col-span-6">
+              <h2
+                id="process-heading"
+                className="type-display-serif text-[var(--color-slate-dark)]"
               >
-                {idx === 0 ? (
-                  <h2 id="process-heading" className="type-head text-[var(--ink)]">
-                    {stage.line}
-                  </h2>
-                ) : (
-                  <p
-                    className={`type-head ${
-                      stage.accent ? "text-[var(--accent)]" : "text-[var(--ink)]"
-                    }`}
-                  >
-                    {stage.line}
-                  </p>
-                )}
-                <p className="type-body max-w-[38ch] text-[var(--muted)]">
-                  {stage.detail}
-                </p>
-              </div>
-            </li>
-          ))}
-        </ol>
+                {homepageContent.process.heading}
+              </h2>
+            </div>
+            <div className="lg:col-span-6">
+              <p className="type-body text-[var(--color-slate-dark)] max-w-[46ch]">
+                Every US engagement follows four clear, auditable milestones from initial prompt baseline to weekly pipeline telemetry.
+              </p>
+            </div>
+          </div>
+
+          <ol className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+            {homepageContent.process.stages.map((stage) => (
+              <li
+                key={stage.line}
+                data-stair-step
+                className="paper-card p-6 sm:p-7 flex flex-col justify-between gap-4 will-change-transform"
+              >
+                <h3 className="type-subheading-sans text-[var(--color-slate-dark)]">
+                  {stage.line}
+                </h3>
+                <p className="type-body text-[var(--muted)]">{stage.detail}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
       </div>
     </section>
   );

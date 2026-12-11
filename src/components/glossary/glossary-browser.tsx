@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { Search } from "lucide-react";
+import { ArrowRight, Search } from "lucide-react";
 import { glossaryTerms, type GlossaryTerm } from "@/data/glossary";
 import { cn } from "@/lib/utils";
 import { Input } from "@/components/ui/form-controls";
@@ -39,7 +39,7 @@ export function GlossaryBrowser() {
 
   return (
     <div className="flex flex-col gap-10">
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center bg-[var(--surface)] p-5 sm:p-6">
+      <div className="paper-card-oat p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
         <div
           className="lg:col-span-8 flex flex-wrap gap-2"
           role="group"
@@ -54,10 +54,10 @@ export function GlossaryBrowser() {
                 onClick={() => setSelectedCategory(cat)}
                 aria-pressed={active}
                 className={cn(
-                  "min-h-11 px-4 py-2 type-small font-medium transition-colors cursor-pointer",
+                  "min-h-10 rounded-[10px] px-4 py-2 font-[family-name:var(--font-editorial-sans)] text-[13px] font-medium transition-colors cursor-pointer",
                   active
-                    ? "bg-[var(--ink)] text-[var(--bg)]"
-                    : "bg-[var(--bg)] text-[var(--muted)] hover:text-[var(--ink)]"
+                    ? "bg-[var(--color-slate-dark)] text-[var(--color-ivory-light)]"
+                    : "bg-[var(--color-ivory-light)] text-[var(--muted)] border border-[var(--color-stone)] hover:text-[var(--color-slate-dark)]"
                 )}
               >
                 {cat}
@@ -68,7 +68,7 @@ export function GlossaryBrowser() {
 
         <div className="lg:col-span-4 relative">
           <Search
-            size={18}
+            size={16}
             aria-hidden="true"
             className="absolute left-4 top-1/2 -translate-y-1/2 text-[var(--muted)] pointer-events-none"
           />
@@ -78,7 +78,7 @@ export function GlossaryBrowser() {
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Filter 20 definitions..."
             aria-label="Search glossary terms"
-            className="bg-[var(--bg)] pl-11"
+            className="pl-11"
           />
         </div>
       </div>
@@ -87,37 +87,38 @@ export function GlossaryBrowser() {
         {filtered.length} of {glossaryTerms.length} reference definitions
       </p>
 
-      <dl className="flex flex-col gap-6">
+      <dl className="flex flex-col gap-5">
         {filtered.map((item) => (
           <div
             key={item.slug}
             id={item.slug}
-            className="scroll-mt-24 bg-[var(--surface)] p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start"
+            className="scroll-mt-24 paper-card p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start"
           >
             <dt className="lg:col-span-4 flex flex-col gap-1.5">
-              <span className="type-small text-[var(--accent)] font-medium">
+              <span className="font-[family-name:var(--font-editorial-sans)] text-[12px] font-medium text-[var(--muted)]">
                 {item.category}
               </span>
-              <span className="text-[clamp(1.35rem,2vw,1.8rem)] font-medium leading-tight tracking-[-0.025em] text-[var(--ink)]">
+              <span className="type-subheading-sans text-[var(--color-slate-dark)]">
                 {item.term}
                 {item.acronym ? ` (${item.acronym})` : ""}
               </span>
             </dt>
 
-            <dd className="lg:col-start-5 lg:col-span-8 flex flex-col gap-4">
-              <p className="type-body text-[var(--ink)]">{item.definition}</p>
-              <p className="type-small text-[var(--muted)] bg-[var(--bg)] p-4">
-                <strong className="font-medium text-[var(--ink)]">
-                  Why it matters:{" "}
-                </strong>
+            <dd className="lg:col-span-8 flex flex-col gap-4">
+              <p className="type-body text-[var(--color-slate-dark)]">
+                {item.definition}
+              </p>
+              <p className="type-small rounded-[14px] bg-[var(--color-ivory-medium)] p-4 text-[var(--color-slate-dark)]">
+                <strong className="font-semibold">Why it matters: </strong>
                 {item.whyItMatters}
               </p>
               {item.relatedHref && item.relatedLabel ? (
                 <Link
                   href={item.relatedHref}
-                  className="editorial-link type-small font-medium text-[var(--accent)] w-fit"
+                  className="inline-print-link inline-flex items-center gap-1.5 font-[family-name:var(--font-editorial-sans)] text-[14px] font-medium text-[var(--color-slate-dark)] w-fit"
                 >
-                  {item.relatedLabel}
+                  <span>{item.relatedLabel}</span>
+                  <ArrowRight size={14} strokeWidth={1.75} aria-hidden="true" />
                 </Link>
               ) : null}
             </dd>

@@ -66,41 +66,45 @@ export default async function IndustryDetailPage({
         heroImage={vertical.heroImage}
       />
 
-      {/* How Buyers Search in This Vertical */}
-      <section className="w-full bg-[var(--surface)] py-20 md:py-28">
-        <div className="editorial-frame grid grid-cols-1 lg:grid-cols-12 gap-10">
-          <div className="lg:col-span-5 flex flex-col gap-4">
-            <h2 className="type-head text-[var(--ink)]">How buyers prompt</h2>
-            <p className="type-body text-[var(--muted)]">
-              {vertical.buyerBehavior}
-            </p>
-          </div>
-          <div className="lg:col-start-6 lg:col-span-7 flex flex-col gap-4">
-            <p className="type-small font-medium text-[var(--muted)]">
-              Real commercial prompt structures we track
-            </p>
-            {vertical.samplePrompts.map((prompt) => (
-              <blockquote
-                key={prompt}
-                className="bg-[var(--bg)] p-6 type-lead font-normal leading-snug text-[var(--ink)] border-l-4 border-[var(--accent)]"
-              >
-                &ldquo;{prompt}&rdquo;
-              </blockquote>
-            ))}
+      <section className="w-full pb-12">
+        <div className="editorial-frame">
+          <div className="paper-card-oat p-8 sm:p-12 grid grid-cols-1 lg:grid-cols-12 gap-10">
+            <div className="lg:col-span-5 flex flex-col gap-4">
+              <h2 className="type-display-serif text-[var(--color-slate-dark)]">
+                How buyers prompt
+              </h2>
+              <p className="type-body text-[var(--muted)]">
+                {vertical.buyerBehavior}
+              </p>
+            </div>
+            <div className="lg:col-span-7 flex flex-col gap-4">
+              <p className="font-[family-name:var(--font-editorial-sans)] text-[13px] font-semibold text-[var(--muted)]">
+                Real commercial prompt structures we track
+              </p>
+              {vertical.samplePrompts.map((prompt) => (
+                <blockquote
+                  key={prompt}
+                  className="paper-card p-6 type-lead text-[var(--color-slate-dark)]"
+                >
+                  &ldquo;{prompt}&rdquo;
+                </blockquote>
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Architectural Priorities */}
-      <section className="w-full bg-[var(--bg)] py-20 md:py-28">
+      <section className="w-full py-12 md:py-16">
         <div className="editorial-frame grid grid-cols-1 lg:grid-cols-12 gap-10">
-          <div className="lg:col-span-5 flex flex-col gap-4">
-            <h2 className="type-head text-[var(--ink)]">First 90-day focus</h2>
+          <div className="lg:col-span-5 flex flex-col items-start gap-4">
+            <h2 className="type-display-serif text-[var(--color-slate-dark)]">
+              First 90-day focus
+            </h2>
             <p className="type-body text-[var(--muted)] max-w-[40ch]">
               Concrete technical and editorial workstreams that move qualified pipeline in {vertical.name}.
             </p>
             <div className="pt-2">
-              <Button asChild size="lg">
+              <Button asChild variant="default" size="lg">
                 <Link href={`/contact?industry=${vertical.slug}`}>
                   Scope {vertical.shortName} audit
                 </Link>
@@ -108,63 +112,68 @@ export default async function IndustryDetailPage({
             </div>
           </div>
 
-          <div className="lg:col-start-6 lg:col-span-7 flex flex-col gap-5">
+          <div className="lg:col-span-7 flex flex-col gap-5">
             {vertical.priorities.map((priority) => (
               <div
                 key={priority.title}
-                className="bg-[var(--surface)] p-6 sm:p-8 flex flex-col gap-2"
+                className="paper-card p-6 sm:p-8 flex flex-col gap-2"
               >
-                <h3 className="type-lead font-medium text-[var(--ink)]">
+                <h3 className="type-subheading-sans text-[var(--color-slate-dark)]">
                   {priority.title}
                 </h3>
-                <p className="type-body text-[var(--muted)]">{priority.detail}</p>
+                <p className="type-body text-[var(--muted)]">
+                  {priority.detail}
+                </p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Recommended Services & Case Blueprint */}
-      <section className="w-full bg-[var(--ink)] text-[var(--bg)] py-20">
-        <div className="editorial-frame grid grid-cols-1 lg:grid-cols-12 gap-10">
-          <div className="lg:col-span-6 flex flex-col gap-4">
-            <h2 className="type-lead font-medium">
-              Recommended services
-            </h2>
-            <div className="flex flex-col gap-3">
-              {recommendedServices.map((srv) => (
-                <Link
-                  key={srv.slug}
-                  href={`/services/${srv.slug}`}
-                  className="bg-[var(--field-dark-surface)] p-5 flex items-baseline justify-between gap-4 hover:bg-[var(--accent)] transition-colors"
-                >
-                  <span className="font-medium">{srv.name}</span>
-                  <span className="type-small tabular-nums opacity-80">
-                    {srv.startingPrice}
-                  </span>
-                </Link>
-              ))}
-            </div>
-          </div>
-
-          {relatedWork ? (
+      <section className="w-full pb-24">
+        <div className="editorial-frame">
+          <div className="paper-card-manilla p-8 sm:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8">
             <div className="lg:col-span-6 flex flex-col gap-4">
-              <h2 className="type-lead font-medium">
-                Matching case blueprint
+              <h2 className="type-subheading-sans text-[var(--color-slate-dark)]">
+                Recommended services
               </h2>
-              <Link
-                href={`/work/${relatedWork.slug}`}
-                className="bg-[var(--field-dark-surface)] p-6 flex flex-col gap-3 hover:bg-[var(--accent)] transition-colors"
-              >
-                <span className="type-lead font-medium">
-                  {relatedWork.clientLabel}: {relatedWork.title}
-                </span>
-                <p className="type-small text-[var(--field-dark-ink)]">
-                  {relatedWork.summary}
-                </p>
-              </Link>
+              <div className="flex flex-col gap-3">
+                {recommendedServices.map((srv) => (
+                  <Link
+                    key={srv.slug}
+                    href={`/services/${srv.slug}`}
+                    className="paper-card p-5 flex items-baseline justify-between gap-4 hover:bg-[var(--color-oat-warm)]/60 transition-colors"
+                  >
+                    <span className="font-[family-name:var(--font-editorial-sans)] font-semibold text-[var(--color-slate-dark)]">
+                      {srv.name}
+                    </span>
+                    <span className="type-small tabular-nums text-[var(--muted)]">
+                      {srv.startingPrice}
+                    </span>
+                  </Link>
+                ))}
+              </div>
             </div>
-          ) : null}
+
+            {relatedWork ? (
+              <div className="lg:col-span-6 flex flex-col gap-4">
+                <h2 className="type-subheading-sans text-[var(--color-slate-dark)]">
+                  Matching case blueprint
+                </h2>
+                <Link
+                  href={`/work/${relatedWork.slug}`}
+                  className="paper-card p-6 flex flex-col gap-3 hover:bg-[var(--color-oat-warm)]/60 transition-colors"
+                >
+                  <span className="type-subheading-sans text-[var(--color-slate-dark)]">
+                    {relatedWork.clientLabel}: {relatedWork.title}
+                  </span>
+                  <p className="type-body text-[var(--muted)]">
+                    {relatedWork.summary}
+                  </p>
+                </Link>
+              </div>
+            ) : null}
+          </div>
         </div>
       </section>
     </>

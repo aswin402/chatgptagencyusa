@@ -4,9 +4,9 @@ import * as React from "react";
 import gsap from "gsap";
 
 /**
- * Context-aware Editorial Cursor powered by GSAP quickTo (zero React re-renders per frame).
- * Active strictly on fine-pointer desktop viewports; automatically bypassed on touch devices,
- * text input controls, and prefers-reduced-motion.
+ * Quiet Scientific-Journal Editorial Cursor powered by GSAP quickTo.
+ * Keeps Slate Dark (#141413) neutral tone everywhere and avoids decorative Clay washes;
+ * gently morphs into a Slate Dark pill with Ivory text on labeled editorial cards.
  */
 export function EditorialCursor() {
   const dotRef = React.useRef<HTMLDivElement | null>(null);
@@ -30,13 +30,12 @@ export function EditorialCursor() {
     const labelEl = labelRef.current;
     if (!dot || !ring || !labelEl) return;
 
-    // Position centered on cursor coordinate
     gsap.set([dot, ring], { xPercent: -50, yPercent: -50, opacity: 0 });
 
-    const dotX = gsap.quickTo(dot, "x", { duration: 0.11, ease: "power3.out" });
-    const dotY = gsap.quickTo(dot, "y", { duration: 0.11, ease: "power3.out" });
-    const ringX = gsap.quickTo(ring, "x", { duration: 0.36, ease: "power3.out" });
-    const ringY = gsap.quickTo(ring, "y", { duration: 0.36, ease: "power3.out" });
+    const dotX = gsap.quickTo(dot, "x", { duration: 0.12, ease: "power3.out" });
+    const dotY = gsap.quickTo(dot, "y", { duration: 0.12, ease: "power3.out" });
+    const ringX = gsap.quickTo(ring, "x", { duration: 0.38, ease: "power3.out" });
+    const ringY = gsap.quickTo(ring, "y", { duration: 0.38, ease: "power3.out" });
 
     let isVisible = false;
     let activeMode: "default" | "interactive" | "labeled" | "text" = "default";
@@ -60,10 +59,10 @@ export function EditorialCursor() {
         gsap.to(dot, { opacity: 0, scale: 0.4, duration: 0.18, ease: "power2.out" });
         gsap.to(ring, {
           opacity: 1,
-          width: 82,
-          height: 82,
-          backgroundColor: "var(--accent)",
-          borderColor: "var(--accent)",
+          width: 78,
+          height: 78,
+          backgroundColor: "#141413",
+          borderColor: "#141413",
           scale: 1,
           duration: 0.28,
           ease: "power3.out",
@@ -77,17 +76,17 @@ export function EditorialCursor() {
         gsap.to(labelEl, { opacity: 0, scale: 0.8, duration: 0.12 });
         gsap.to(dot, {
           opacity: 1,
-          scale: 1.4,
-          backgroundColor: "var(--accent)",
+          scale: 1.35,
+          backgroundColor: "#141413",
           duration: 0.2,
           ease: "power2.out",
         });
         gsap.to(ring, {
-          opacity: 0.9,
-          width: 48,
-          height: 48,
-          backgroundColor: "rgba(140, 20, 28, 0.08)",
-          borderColor: "var(--accent)",
+          opacity: 0.8,
+          width: 44,
+          height: 44,
+          backgroundColor: "rgba(20, 20, 19, 0.05)",
+          borderColor: "#141413",
           scale: 1,
           duration: 0.26,
           ease: "power3.out",
@@ -95,22 +94,21 @@ export function EditorialCursor() {
         return;
       }
 
-      // Default neutral editorial state
       labelEl.textContent = "";
       gsap.to(labelEl, { opacity: 0, scale: 0.8, duration: 0.12 });
       gsap.to(dot, {
-        opacity: 1,
+        opacity: 0.9,
         scale: 1,
-        backgroundColor: "var(--accent)",
+        backgroundColor: "#141413",
         duration: 0.2,
         ease: "power2.out",
       });
       gsap.to(ring, {
-        opacity: 0.65,
-        width: 34,
-        height: 34,
+        opacity: 0.45,
+        width: 32,
+        height: 32,
         backgroundColor: "transparent",
-        borderColor: "var(--ink)",
+        borderColor: "#87867f",
         scale: 1,
         duration: 0.28,
         ease: "power3.out",
@@ -154,7 +152,7 @@ export function EditorialCursor() {
 
     const onPointerDown = () => {
       if (!isVisible || activeMode === "text") return;
-      gsap.to(ring, { scale: 0.84, duration: 0.12, ease: "power2.out" });
+      gsap.to(ring, { scale: 0.86, duration: 0.12, ease: "power2.out" });
       gsap.to(dot, { scale: 0.75, duration: 0.12, ease: "power2.out" });
     };
 
@@ -162,7 +160,7 @@ export function EditorialCursor() {
       if (!isVisible || activeMode === "text") return;
       gsap.to(ring, { scale: 1, duration: 0.22, ease: "power3.out" });
       gsap.to(dot, {
-        scale: activeMode === "interactive" ? 1.4 : 1,
+        scale: activeMode === "interactive" ? 1.35 : 1,
         duration: 0.22,
         ease: "power3.out",
       });
@@ -196,18 +194,18 @@ export function EditorialCursor() {
       <div
         ref={ringRef}
         aria-hidden="true"
-        className="pointer-events-none fixed top-0 left-0 z-[90] hidden lg:flex items-center justify-center rounded-full border-2 border-[var(--ink)] will-change-transform"
-        style={{ width: 34, height: 34 }}
+        className="pointer-events-none fixed top-0 left-0 z-[90] hidden lg:flex items-center justify-center rounded-full border border-[var(--color-cloud-dark)] opacity-0 will-change-transform"
+        style={{ width: 32, height: 32 }}
       >
         <span
           ref={labelRef}
-          className="text-[13px] font-medium tracking-[-0.01em] text-[var(--accent-ink)] opacity-0 select-none"
+          className="font-[family-name:var(--font-editorial-sans)] text-[13px] font-medium tracking-[-0.01em] text-[var(--color-ivory-light)] opacity-0 select-none"
         />
       </div>
       <div
         ref={dotRef}
         aria-hidden="true"
-        className="pointer-events-none fixed top-0 left-0 z-[91] hidden lg:block size-2 rounded-full bg-[var(--accent)] will-change-transform"
+        className="pointer-events-none fixed top-0 left-0 z-[91] hidden lg:block size-1.5 rounded-full bg-[var(--color-slate-dark)] opacity-0 will-change-transform"
       />
     </>
   );

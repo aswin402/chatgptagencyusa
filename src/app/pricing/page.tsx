@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { pricingTiers, pricingTransparencyPolicies } from "@/data/pricing";
 import { buildMetadata, breadcrumbJsonLd } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/json-ld";
@@ -33,81 +34,54 @@ export default function PricingPage() {
         standfirst="Every engagement is quoted up front with onshore Austin and New York leadership, quarterly terms, and direct client billing for OpenAI API tokens and media."
       />
 
-      {/* Three Engagement Tiers */}
-      <section className="w-full bg-[var(--bg)] pb-20 md:pb-28">
-        <div className="editorial-frame grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+      <section className="w-full pb-20">
+        <div className="editorial-frame grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
           {pricingTiers.map((tier) => {
             const isFeatured = Boolean(tier.featured);
             return (
               <article
                 key={tier.id}
-                className={`p-8 sm:p-10 flex flex-col justify-between gap-10 lg:col-span-4 ${
-                  isFeatured
-                    ? "bg-[var(--accent)] text-[var(--accent-ink)]"
-                    : "bg-[var(--surface)] text-[var(--ink)]"
+                className={`p-8 sm:p-9 flex flex-col justify-between gap-10 ${
+                  isFeatured ? "paper-card-manilla" : "paper-card"
                 }`}
               >
                 <div className="flex flex-col gap-5">
                   <div className="flex flex-col gap-2">
-                    <h2 className="text-[clamp(1.75rem,2.6vw,2.5rem)] font-medium leading-[1.02] tracking-[-0.035em]">
+                    <h2 className="type-subheading-sans text-[var(--color-slate-dark)]">
                       {tier.name}
                     </h2>
-                    <p
-                      className={`type-body ${
-                        isFeatured
-                          ? "text-[var(--accent-ink)]"
-                          : "text-[var(--ink)]"
-                      }`}
-                    >
+                    <p className="type-body text-[var(--color-slate-dark)]">
                       {tier.tagline}
                     </p>
                   </div>
 
-                  <div className="flex items-baseline gap-2 pt-2">
-                    <span className="text-[clamp(2.6rem,4.5vw,4.25rem)] font-medium leading-none tracking-[-0.05em] tabular-nums">
+                  <div className="flex items-baseline gap-2.5 pt-2">
+                    <span className="font-[family-name:var(--font-editorial-serif)] text-[clamp(2.5rem,4vw,3.5rem)] leading-none tabular-nums text-[var(--color-slate-dark)]">
                       {tier.price}
                     </span>
-                    <span
-                      className={`type-small ${
-                        isFeatured
-                          ? "text-[var(--accent-ink)]/85"
-                          : "text-[var(--muted)]"
-                      }`}
-                    >
+                    <span className="type-small text-[var(--muted)]">
                       {tier.period}
                     </span>
                   </div>
 
-                  <p
-                    className={`type-small ${
-                      isFeatured
-                        ? "text-[var(--accent-ink)]/90"
-                        : "text-[var(--muted)]"
-                    }`}
-                  >
+                  <p className="type-small text-[var(--muted)]">
                     {tier.description}
                   </p>
 
-                  <ul className="flex flex-col gap-2.5 type-small pt-2 list-disc pl-5">
+                  <ul className="flex flex-col gap-2.5 type-small text-[var(--color-slate-dark)] pt-2 list-disc pl-5">
                     {tier.deliverables.map((item) => (
                       <li key={item}>{item}</li>
                     ))}
                   </ul>
                 </div>
 
-                <div className="flex flex-col gap-3">
-                  <p
-                    className={`type-small ${
-                      isFeatured
-                        ? "text-[var(--accent-ink)]/80"
-                        : "text-[var(--muted)]"
-                    }`}
-                  >
+                <div className="flex flex-col gap-4 pt-4 border-t border-[var(--color-stone)]">
+                  <p className="type-small text-[var(--muted)]">
                     Best for: {tier.idealFor}
                   </p>
                   <Button
                     asChild
-                    variant={isFeatured ? "paper" : "ink"}
+                    variant={isFeatured ? "default" : "ink"}
                     size="lg"
                     className="w-full"
                   >
@@ -120,37 +94,39 @@ export default function PricingPage() {
         </div>
       </section>
 
-      {/* Commercial Policies */}
-      <section className="w-full bg-[var(--ink)] text-[var(--bg)] py-20 md:py-28">
-        <div className="editorial-frame grid grid-cols-1 lg:grid-cols-12 gap-10">
-          <div className="lg:col-span-5 flex flex-col gap-4">
-            <h2 className="type-head text-[var(--bg)]">
-              Commercial ground rules
-            </h2>
-            <p className="type-body text-[var(--field-dark-muted)] max-w-[38ch]">
-              How we keep engineering incentives clean and predictable for CFOs and general counsel.
-            </p>
-            <Link
-              href="/tools"
-              className="editorial-link type-small font-medium text-[var(--bg)] w-fit pt-2"
-            >
-              Model payback in our ROI calculator
-            </Link>
-          </div>
-          <div className="lg:col-start-6 lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
-            {pricingTransparencyPolicies.map((policy) => (
-              <div
-                key={policy.title}
-                className="bg-[var(--field-dark-surface)] p-6 flex flex-col gap-2"
+      <section className="w-full pb-24">
+        <div className="editorial-frame">
+          <div className="paper-card-oat p-8 sm:p-12 grid grid-cols-1 lg:grid-cols-12 gap-10">
+            <div className="lg:col-span-5 flex flex-col gap-4">
+              <h2 className="type-display-serif text-[var(--color-slate-dark)]">
+                Commercial ground rules
+              </h2>
+              <p className="type-body text-[var(--muted)] max-w-[38ch]">
+                How we keep engineering incentives clean and predictable for CFOs and general counsel.
+              </p>
+              <Link
+                href="/tools"
+                className="inline-print-link inline-flex items-center gap-1.5 font-[family-name:var(--font-editorial-sans)] text-[14px] font-medium text-[var(--color-slate-dark)] w-fit pt-2"
               >
-                <h3 className="type-lead font-medium text-[var(--bg)]">
-                  {policy.title}
-                </h3>
-                <p className="type-small text-[var(--field-dark-muted)]">
-                  {policy.detail}
-                </p>
-              </div>
-            ))}
+                <span>Model payback in our ROI calculator</span>
+                <ArrowRight size={14} strokeWidth={1.75} aria-hidden="true" />
+              </Link>
+            </div>
+            <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
+              {pricingTransparencyPolicies.map((policy) => (
+                <div
+                  key={policy.title}
+                  className="paper-card p-6 flex flex-col gap-2"
+                >
+                  <h3 className="font-[family-name:var(--font-editorial-sans)] text-[17px] font-semibold text-[var(--color-slate-dark)]">
+                    {policy.title}
+                  </h3>
+                  <p className="type-small text-[var(--muted)]">
+                    {policy.detail}
+                  </p>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
